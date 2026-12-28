@@ -20,12 +20,13 @@ push to `main` that touches `magazine/` or `lib/*.js`, and on demand (Actions > 
    Nothing is committed back, so the job never sets off a Vercel build;
 2. puts the site together with `tools/build-site.mjs`: the page, `data/`, `img/`, `reels/`, plus `live.js`,
    `derive.js` and the ESPN parsers from `lib/` that `live.js` uses, and the link-preview tags;
-3. deploys it.
+3. deploys it, in a job of its own (in one job, deploy-pages can ask for the stored site before GitHub lists it).
 
 If every feed is down the run fails and the site keeps its last good scores.
 
-One-time setup: **Settings > Pages > Build and deployment > Source: "GitHub Actions"**. Until that is set, each run
-ends with a warning and publishes nothing.
+Live at https://nxtdelhi123-del.github.io/Sportsnews/ (the capital S matters). One-time setup, done on 28 December 2026:
+**Settings > Pages > Build and deployment > Source: "GitHub Actions"**. If that is ever switched off, each run ends with
+a warning and publishes nothing.
 
 ## How the scores stay live
 
