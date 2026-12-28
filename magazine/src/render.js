@@ -23,6 +23,7 @@ const ps=a=>a.map(p=>`<p>${esc(p)}</p>`).join('');
 /* cover */
 $('#issue').innerHTML=`<b>${esc(I.day)}</b> ${esc(I.dmy)}<br>Sports beyond the game`;
 $('#spine-d').textContent=I.date; $('#bar-d').textContent=I.date;
+{const sd=$('#splash-d');if(sd)sd.textContent=I.day+' '+I.dmy}
 const C=I.cover,cs=st[C.story];
 function overRow(){let run=0;return C.over.map(([r,v,t])=>{run+=v;const k=r==='6'?'six':r==='4'?'four':r==='Wd'?'wd':'';
  return `<li><span class="ball ${k}">${esc(r)}</span>${/No-ball/.test(t)?'<i class="nb">nb</i>':''}<span class="run">${run}</span></li>`}).join('')}
@@ -116,6 +117,7 @@ $('#oao').innerHTML=`<div class="sec-head"><div><h2 class="big">Over and Out</h2
 <div class="balls">${O.balls.slice(1).map(b=>`<a href="#${ballId(b.b)}"><span class="k">${esc(b.b)}</span><strong>${esc(b.hl)}</strong><span>${esc([b.chip,b.when.replace(/^Ball [\d.]+,?\s*/,'')].filter(Boolean).join('. '))}</span></a>`).join('')}</div>`;
 
 /* article pages */
+const SND=`<button type="button" class="snd" aria-pressed="true" aria-label="Page-turn sound" title="Sound is on"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.6h2.8L10 4v12l-4.2-3.6H3z"/><path class="w" d="M12.8 7.3c.9.7 1.4 1.6 1.4 2.7s-.5 2-1.4 2.7M15 5.1c1.5 1.3 2.3 2.9 2.3 4.9s-.8 3.6-2.3 4.9"/><path class="x" d="m13.2 7.6 4.8 4.8m0-4.8-4.8 4.8"/></svg></button>`;
 const mag=$('#mag'),art=$('#art'),bar=$('#bar');
 const mark=`<a href="#cover" aria-label="Back to the cover"><img class="d-only" src="img/wordmark.png" alt="The Sports Binge" width="544" height="363"><img class="n-only" src="img/wordmark-night.png" alt="The Sports Binge" width="544" height="363"></a>`;
 function page(h){
@@ -130,13 +132,71 @@ function page(h){
  else{back='#over-and-out';
   body=`<h1>${esc(b.hl)}</h1>${meta('Over and Out',b.chip+'. '+b.when)}<div class="art-body${b.img?'':' one'}"><div class="prose">${b.clues?`<ol class="clues">${b.clues.map(c=>`<li><span>${esc(c)}</span></li>`).join('')}</ol>`:''}${ps(b.body)}<p class="srcline">Sources: ${esc(b.src)}</p></div>${b.img?`<div class="side"><figure>${img(b.img,'Cover of ball '+b.b)}</figure></div>`:''}</div>`}
  const more=I.features.concat(I.briefing,[C.story]).filter(id=>id!==h).slice(0,6);
- return `<div class="wrap"><div class="art-top">${mark}<a class="go" href="${back}">Back to the issue</a></div><div class="art-in">${body}<div class="more"><h3>More in this issue</h3><ul>${more.map(id=>`<li><a href="#${id}">${esc(st[id].hl)}</a></li>`).join('')}</ul></div></div></div>`}
+ return `<div class="wrap"><div class="art-top">${mark}<span class="art-r">${SND}<a class="go" href="${back}">Back to the issue</a></span></div><div class="art-in">${body}<div class="more"><h3>More in this issue</h3><ul>${more.map(id=>`<li><a href="#${id}">${esc(st[id].hl)}</a></li>`).join('')}</ul></div></div></div>`}
+const root=document.documentElement,plate=$('#plate');
+const isArt=h=>!!(st[h]||ui[h]||balls[h]);
+const hashNow=()=>{try{return decodeURIComponent(location.hash.slice(1))}catch(e){return ''}};
+const jump=y=>scrollTo({top:y,left:0,behavior:'instant'});
+function setBar(on){bar.classList.add('cut');bar.classList.toggle('on',on);requestAnimationFrame(()=>requestAnimationFrame(()=>bar.classList.remove('cut')))}
+let prevH=hashNow(),leftH='',leftY=0;
 function route(){
- let h='';try{h=decodeURIComponent(location.hash.slice(1))}catch(e){}
- if(st[h]||ui[h]||balls[h]){stopAll();mag.hidden=true;art.hidden=false;art.innerHTML=page(h);bar.classList.remove('on');scrollTo(0,0);return}
+ const h=hashNow();
+ if(isArt(h)){if(!mag.hidden){leftY=scrollY;leftH=prevH}
+  stopAll();mag.hidden=true;art.hidden=false;art.innerHTML=page(h);paintSnd();setBar(false);jump(0);root.classList.add('opened');prevH=h;return}
  const was=mag.hidden;art.hidden=true;mag.hidden=false;
- const t=h&&document.getElementById(h);
- if(t&&was)t.scrollIntoView();else if(was)scrollTo(0,0)}
-addEventListener('hashchange',route);route();
+ if(was){const t=h&&h!==leftH&&document.getElementById(h);
+  if(t)t.scrollIntoView({behavior:'instant'});else jump(h===leftH?leftY:0);
+  setBar(plate.getBoundingClientRect().bottom<0)}
+ prevH=h}
+
+/* sound: recorded page turns, played only when a page is turned. The switch is the speaker button. */
+const CLIPS={turn:'sfx/turn.mp3',back:'sfx/turn-back.mp3',leaf:'sfx/leaf.mp3'},VOL={turn:.7,back:.62,leaf:.5};
+let quiet=false,ac=null;const raw={},buf={};
+try{quiet=localStorage.getItem('tsb-sound')==='off'}catch(e){}
+function fetchClips(){for(const k in CLIPS)raw[k]=raw[k]||fetch(CLIPS[k]).then(x=>x.ok?x.arrayBuffer():Promise.reject(new Error(k)))}
+function arm(){
+ if(quiet)return;
+ if(!ac){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+  try{ac=new AC()}catch(e){return}
+  fetchClips();for(const k in CLIPS)buf[k]=raw[k].then(b=>new Promise((ok,no)=>ac.decodeAudioData(b,ok,no))).catch(()=>null)}
+ if(ac.state!=='running')ac.resume().catch(()=>{})}
+function sfx(k){
+ if(quiet||!ac||!buf[k])return;const t=performance.now();
+ const play=b=>{if(quiet||performance.now()-t>320)return;
+  const s=ac.createBufferSource(),g=ac.createGain();s.buffer=b;s.playbackRate.value=.94+Math.random()*.12;g.gain.value=VOL[k];s.connect(g);g.connect(ac.destination);s.start()};
+ buf[k].then(b=>{if(!b)return;if(ac.state==='running')play(b);else ac.resume().then(()=>play(b)).catch(()=>{})})}
+['pointerup','touchend','click','keydown'].forEach(ev=>addEventListener(ev,arm,{capture:true,passive:true}));
+function paintSnd(){document.querySelectorAll('.snd').forEach(b=>{b.setAttribute('aria-pressed',String(!quiet));b.title=quiet?'Sound is off':'Sound is on'})}
+addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.snd');if(!b)return;
+ quiet=!quiet;try{localStorage.setItem('tsb-sound',quiet?'off':'on')}catch(e){}
+ paintSnd();if(!quiet){arm();sfx('leaf')}});
+paintSnd();
+if(!quiet)setTimeout(()=>{try{fetchClips()}catch(e){}},1500);
+
+/* a page turn: opening a story turns the page forward, going back turns it back; a jump to a section only rustles */
+const calm=matchMedia('(prefers-reduced-motion: reduce)');let turnNo=0;
+function turn(){
+ const h=hashNow(),to=isArt(h),from=mag.hidden;
+ if(!to&&!from){if(h!==prevH&&document.getElementById(h||'cover'))sfx('leaf');route();return}
+ sfx(to?'turn':'back');
+ if(!document.startViewTransition||calm.matches){route();return}
+ const n=++turnNo;root.dataset.turn=to?'fwd':'back';
+ const done=()=>{if(n===turnNo)delete root.dataset.turn};
+ try{document.startViewTransition(route).finished.then(done,done)}catch(e){done();route()}}
+addEventListener('hashchange',turn);route();
+
+/* opening: the closed magazine opens on its spine. A tap opens it at once, with the sound. */
+const splash=$('#splash');
+if(splash){
+ if(getComputedStyle(splash).display==='none'){splash.remove();root.classList.add('opened')}
+ else{
+  /* the cover waits, closed, until this script has drawn the issue; time already spent waiting comes off the pause */
+  const lag=Math.min(620,Math.max(0,performance.now()-(window.TSB_T0||performance.now())));
+  root.style.setProperty('--t0',(.95-lag/1000).toFixed(2)+'s');root.classList.remove('hold');
+  const opening=()=>splash.getAnimations().find(x=>x.animationName==='open');
+  {const a=opening();if(a&&lag>40)a.currentTime=lag}
+  splash.addEventListener('animationend',e=>{if(e.animationName==='open')splash.remove()});
+  splash.addEventListener('pointerup',()=>{const a=opening();if(a&&a.currentTime<620){a.currentTime=620;sfx('turn')}});
+  setTimeout(()=>root.classList.add('opened'),3600)}}
 if('IntersectionObserver' in window)new IntersectionObserver(([e])=>bar.classList.toggle('on',!e.isIntersecting&&!mag.hidden&&e.boundingClientRect.top<0)).observe($('#plate'));
 })();

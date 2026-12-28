@@ -66,6 +66,26 @@ Opening `magazine/index.html` as it is in the repo shows the page without the li
 - **The design:** edit the parts in `src/`, then rebuild the page:
   `cd magazine/src && { cat head.html style.css body.html render.js; printf '\n</script>\n</body>\n</html>\n'; } > ../index.html`
 
+## Effects and sound
+
+- **Opening.** The site opens on the closed magazine (red spine, nameplate, the date). It waits until the issue
+  has been drawn, then swings open on the spine, and the cover draws itself in: the big figure, the photo, the
+  marker ring, the balls of the over one by one. A tap opens it at once. It is all CSS (`.splash` and the
+  `:root:not(.opened)` rules in `src/style.css`), so it still opens if a script fails.
+- **Page turns.** Opening a story turns the page forward and going back turns it back, hinged on the left edge.
+  This uses the browser's View Transitions (`turn()` in `src/render.js`); a browser without them swaps the page
+  at once. Going back with the browser's own button returns the reader to where they were in the issue.
+- **Sound.** Three short recordings of a page being turned, in `sfx/`: `turn.mp3` (a story opens),
+  `turn-back.mp3` (back to the issue) and `leaf.mp3` (a jump to a section). They play only on those actions,
+  never on their own, and browsers allow no sound before the reader's first tap, so the opening is silent
+  unless they tap it. The speaker button in the top strip, the sticky bar and each story turns sound off and
+  the choice is remembered. On an iPhone the silent switch also mutes them.
+- **Calm mode.** A reader who has asked their device for less motion gets no opening and no page turn, only
+  the sound.
+
+The recordings are bookFlip1 to 3 from Kenney's "RPG Audio" pack (kenney.nl), released under CC0, trimmed and
+levelled with ffmpeg.
+
 ## What goes on the site
 
 Only posts that went out or are cleared to go out. Reported, Developing and Unverified stories wait for the

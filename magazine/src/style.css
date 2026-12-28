@@ -12,7 +12,7 @@
  --ft:"Newsreader",Georgia,serif;
  --fu:"Archivo","Helvetica Neue",Arial,sans-serif;
  --fh:"Kalam","Comic Sans MS",cursive;
- --out:cubic-bezier(.23,1,.32,1); --inout:cubic-bezier(.77,0,.175,1);
+ --out:cubic-bezier(.23,1,.32,1); --inout:cubic-bezier(.77,0,.175,1); --page:cubic-bezier(.66,0,.3,1); --t0:.95s;
 }
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
@@ -68,6 +68,7 @@ button{font:inherit;color:inherit}
 .overbox .lab{color:var(--ink-3)}
 .over{display:flex;gap:clamp(4px,.9vw,11px);margin-top:.6rem}
 .over li{display:grid;justify-items:center;gap:6px;position:relative}
+.over li:nth-child(2){--i:1}.over li:nth-child(3){--i:2}.over li:nth-child(4){--i:3}.over li:nth-child(5){--i:4}.over li:nth-child(6){--i:5}.over li:nth-child(7){--i:6}.over li:nth-child(8){--i:7}.over li:nth-child(9){--i:8}.over li:nth-child(10){--i:9}.over li:nth-child(11){--i:10}.over li:nth-child(12){--i:11}.over li:nth-child(n+13){--i:12}
 .ball{width:clamp(30px,4.1vw,52px);aspect-ratio:1;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font:800 clamp(.8125rem,1.5vw,1.25rem)/1 var(--fu);font-stretch:80%}
 .ball.six{background:#C8281C;border-color:#C8281C;color:#fff}
 .ball.four{background:var(--ink);color:var(--paper)}
@@ -287,6 +288,22 @@ details.arch li span{color:var(--ink-3)}
 .bar nav a:hover{color:var(--red)}
 .bar .d{font:600 .8125rem/1 var(--fu);color:var(--ink-3);white-space:nowrap}
 
+/* sound switch */
+.snd{flex:none;width:44px;height:44px;margin-inline:-8px -12px;display:grid;place-items:center;background:none;border:0;border-radius:50%;cursor:pointer}
+.snd svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.snd path:first-child{fill:currentColor;stroke-width:1.2}
+.snd[aria-pressed=true] .x,.snd[aria-pressed=false] .w{display:none}
+.snd[aria-pressed=false]{opacity:.55}
+.bar.cut{transition:none}
+.art-r{display:flex;align-items:center;gap:20px}
+
+/* opening: the closed magazine, shown only where motion is welcome (see the motion block below) */
+.splash{display:none}
+.splash>i{width:36px;background:#C8281C}
+.splash>div{display:grid;place-content:center;justify-items:center;gap:16px;padding:24px}
+.splash img{width:clamp(220px,34vw,460px);height:auto}
+.splash p{font:600 clamp(.875rem,1.15vw,1.0625rem)/1.3 var(--fu)}
+
 /* article */
 .art{padding-block:0 clamp(40px,6vw,80px)}
 .art-top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:14px;border-bottom:4px double var(--ink)}
@@ -330,6 +347,7 @@ details.arch li span{color:var(--ink-3)}
 }
 @media (max-width:640px){
  .spine{width:12px;font-size:0;padding:0}
+ .splash>i{width:12px}
  .plate{grid-template-columns:minmax(0,1fr);justify-items:start}
  .plate-r{justify-items:start}
  .issue{text-align:left}
@@ -344,11 +362,34 @@ details.arch li span{color:var(--ink-3)}
 }
 @media (prefers-reduced-motion:no-preference){
  html{scroll-behavior:smooth}
- .ring path{animation:draw 1s var(--inout) .35s both}
- .note{animation:pop .5s var(--out) 1.2s both}
+ :root:not(.opened) .cover .fig{animation:stampin .45s var(--out) var(--t0) both}
+ :root:not(.opened) .cover .rest{animation:rise .5s var(--out) calc(var(--t0) + .12s) both}
+ :root:not(.opened) .cover .deck{animation:rise .5s var(--out) calc(var(--t0) + .2s) both}
+ :root:not(.opened) .cover-photo img{animation:develop .85s var(--out) var(--t0) both}
+ :root:not(.opened) .ring path{animation:draw .9s var(--inout) calc(var(--t0) + .4s) both}
+ :root:not(.opened) .over li{animation:bowl .3s var(--out) calc(var(--t0) + .55s + var(--i,0)*65ms) both}
+ :root:not(.opened) .note{animation:pop .45s var(--out) calc(var(--t0) + 1.25s) both}
+ .splash{display:grid;grid-template-columns:auto minmax(0,1fr);position:fixed;inset:0;z-index:90;background:var(--paper);transform-origin:0 50%;box-shadow:30px 0 80px rgba(0,0,0,.28);animation:open .64s var(--page) .62s both}
+ :root.hold .splash{animation-play-state:paused}
+ .splash img{animation:stampin .45s var(--out) both}
+ .splash p{animation:rise .45s var(--out) .14s both}
+ :root[data-turn]::view-transition-old(root),:root[data-turn]::view-transition-new(root){mix-blend-mode:normal;transform-origin:0 50%}
+ :root[data-turn=fwd]::view-transition-old(root){z-index:2;animation:turn-away .58s var(--page) both}
+ :root[data-turn=fwd]::view-transition-new(root){z-index:1;animation:lit .58s ease-out both}
+ :root[data-turn=back]::view-transition-new(root){z-index:2;animation:turn-over .5s var(--out) both}
+ :root[data-turn=back]::view-transition-old(root){z-index:1;animation:dim .5s ease-in both}
  .stamp i,.nav .live i{animation:pulse 2.2s ease-in-out infinite}
 }
 @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes stampin{from{opacity:0;transform:scale(1.07)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes develop{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+@keyframes bowl{from{opacity:0;transform:translateY(-8px) scale(.6)}to{opacity:1;transform:none}}
+@keyframes open{0%{transform:perspective(220vw) rotateY(0)}70%{opacity:1}100%{transform:perspective(220vw) rotateY(-86deg);opacity:0;visibility:hidden}}
+@keyframes turn-away{0%{transform:perspective(220vw) rotateY(0)}72%{opacity:1}100%{transform:perspective(220vw) rotateY(-84deg);opacity:0}}
+@keyframes turn-over{0%{transform:perspective(220vw) rotateY(-84deg);opacity:0}28%{opacity:1}100%{transform:perspective(220vw) rotateY(0)}}
+@keyframes lit{from{filter:brightness(.8)}to{filter:brightness(1)}}
+@keyframes dim{from{filter:brightness(1)}to{filter:brightness(.8)}}
 @keyframes pop{from{opacity:0;transform:rotate(-5deg) translateX(-8px)}to{opacity:1;transform:rotate(-5deg)}}
 @keyframes pulse{50%{opacity:.35}}
 @media (prefers-reduced-motion:reduce){.bar{transition:none}.play i{transition:none}}

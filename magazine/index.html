@@ -30,7 +30,7 @@
  --ft:"Newsreader",Georgia,serif;
  --fu:"Archivo","Helvetica Neue",Arial,sans-serif;
  --fh:"Kalam","Comic Sans MS",cursive;
- --out:cubic-bezier(.23,1,.32,1); --inout:cubic-bezier(.77,0,.175,1);
+ --out:cubic-bezier(.23,1,.32,1); --inout:cubic-bezier(.77,0,.175,1); --page:cubic-bezier(.66,0,.3,1); --t0:.95s;
 }
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
@@ -86,6 +86,7 @@ button{font:inherit;color:inherit}
 .overbox .lab{color:var(--ink-3)}
 .over{display:flex;gap:clamp(4px,.9vw,11px);margin-top:.6rem}
 .over li{display:grid;justify-items:center;gap:6px;position:relative}
+.over li:nth-child(2){--i:1}.over li:nth-child(3){--i:2}.over li:nth-child(4){--i:3}.over li:nth-child(5){--i:4}.over li:nth-child(6){--i:5}.over li:nth-child(7){--i:6}.over li:nth-child(8){--i:7}.over li:nth-child(9){--i:8}.over li:nth-child(10){--i:9}.over li:nth-child(11){--i:10}.over li:nth-child(12){--i:11}.over li:nth-child(n+13){--i:12}
 .ball{width:clamp(30px,4.1vw,52px);aspect-ratio:1;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font:800 clamp(.8125rem,1.5vw,1.25rem)/1 var(--fu);font-stretch:80%}
 .ball.six{background:#C8281C;border-color:#C8281C;color:#fff}
 .ball.four{background:var(--ink);color:var(--paper)}
@@ -305,6 +306,22 @@ details.arch li span{color:var(--ink-3)}
 .bar nav a:hover{color:var(--red)}
 .bar .d{font:600 .8125rem/1 var(--fu);color:var(--ink-3);white-space:nowrap}
 
+/* sound switch */
+.snd{flex:none;width:44px;height:44px;margin-inline:-8px -12px;display:grid;place-items:center;background:none;border:0;border-radius:50%;cursor:pointer}
+.snd svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.snd path:first-child{fill:currentColor;stroke-width:1.2}
+.snd[aria-pressed=true] .x,.snd[aria-pressed=false] .w{display:none}
+.snd[aria-pressed=false]{opacity:.55}
+.bar.cut{transition:none}
+.art-r{display:flex;align-items:center;gap:20px}
+
+/* opening: the closed magazine, shown only where motion is welcome (see the motion block below) */
+.splash{display:none}
+.splash>i{width:36px;background:#C8281C}
+.splash>div{display:grid;place-content:center;justify-items:center;gap:16px;padding:24px}
+.splash img{width:clamp(220px,34vw,460px);height:auto}
+.splash p{font:600 clamp(.875rem,1.15vw,1.0625rem)/1.3 var(--fu)}
+
 /* article */
 .art{padding-block:0 clamp(40px,6vw,80px)}
 .art-top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:14px;border-bottom:4px double var(--ink)}
@@ -348,6 +365,7 @@ details.arch li span{color:var(--ink-3)}
 }
 @media (max-width:640px){
  .spine{width:12px;font-size:0;padding:0}
+ .splash>i{width:12px}
  .plate{grid-template-columns:minmax(0,1fr);justify-items:start}
  .plate-r{justify-items:start}
  .issue{text-align:left}
@@ -362,26 +380,51 @@ details.arch li span{color:var(--ink-3)}
 }
 @media (prefers-reduced-motion:no-preference){
  html{scroll-behavior:smooth}
- .ring path{animation:draw 1s var(--inout) .35s both}
- .note{animation:pop .5s var(--out) 1.2s both}
+ :root:not(.opened) .cover .fig{animation:stampin .45s var(--out) var(--t0) both}
+ :root:not(.opened) .cover .rest{animation:rise .5s var(--out) calc(var(--t0) + .12s) both}
+ :root:not(.opened) .cover .deck{animation:rise .5s var(--out) calc(var(--t0) + .2s) both}
+ :root:not(.opened) .cover-photo img{animation:develop .85s var(--out) var(--t0) both}
+ :root:not(.opened) .ring path{animation:draw .9s var(--inout) calc(var(--t0) + .4s) both}
+ :root:not(.opened) .over li{animation:bowl .3s var(--out) calc(var(--t0) + .55s + var(--i,0)*65ms) both}
+ :root:not(.opened) .note{animation:pop .45s var(--out) calc(var(--t0) + 1.25s) both}
+ .splash{display:grid;grid-template-columns:auto minmax(0,1fr);position:fixed;inset:0;z-index:90;background:var(--paper);transform-origin:0 50%;box-shadow:30px 0 80px rgba(0,0,0,.28);animation:open .64s var(--page) .62s both}
+ :root.hold .splash{animation-play-state:paused}
+ .splash img{animation:stampin .45s var(--out) both}
+ .splash p{animation:rise .45s var(--out) .14s both}
+ :root[data-turn]::view-transition-old(root),:root[data-turn]::view-transition-new(root){mix-blend-mode:normal;transform-origin:0 50%}
+ :root[data-turn=fwd]::view-transition-old(root){z-index:2;animation:turn-away .58s var(--page) both}
+ :root[data-turn=fwd]::view-transition-new(root){z-index:1;animation:lit .58s ease-out both}
+ :root[data-turn=back]::view-transition-new(root){z-index:2;animation:turn-over .5s var(--out) both}
+ :root[data-turn=back]::view-transition-old(root){z-index:1;animation:dim .5s ease-in both}
  .stamp i,.nav .live i{animation:pulse 2.2s ease-in-out infinite}
 }
 @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes stampin{from{opacity:0;transform:scale(1.07)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes develop{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+@keyframes bowl{from{opacity:0;transform:translateY(-8px) scale(.6)}to{opacity:1;transform:none}}
+@keyframes open{0%{transform:perspective(220vw) rotateY(0)}70%{opacity:1}100%{transform:perspective(220vw) rotateY(-86deg);opacity:0;visibility:hidden}}
+@keyframes turn-away{0%{transform:perspective(220vw) rotateY(0)}72%{opacity:1}100%{transform:perspective(220vw) rotateY(-84deg);opacity:0}}
+@keyframes turn-over{0%{transform:perspective(220vw) rotateY(-84deg);opacity:0}28%{opacity:1}100%{transform:perspective(220vw) rotateY(0)}}
+@keyframes lit{from{filter:brightness(.8)}to{filter:brightness(1)}}
+@keyframes dim{from{filter:brightness(1)}to{filter:brightness(.8)}}
 @keyframes pop{from{opacity:0;transform:rotate(-5deg) translateX(-8px)}to{opacity:1;transform:rotate(-5deg)}}
 @keyframes pulse{50%{opacity:.35}}
 @media (prefers-reduced-motion:reduce){.bar{transition:none}.play i{transition:none}}
 </style>
 </head>
 <body>
+<div class="splash" id="splash" aria-hidden="true"><i></i><div><img class="d-only" src="img/wordmark.png" alt="" width="544" height="363"><img class="n-only" src="img/wordmark-night.png" alt="" width="544" height="363"><p id="splash-d"></p></div></div>
+<script>document.documentElement.classList.add('hold');window.TSB_T0=performance.now();setTimeout(function(){document.documentElement.classList.remove('hold')},4000)</script>
 <div class="bar" id="bar"><div class="wrap bar-in">
  <a href="#cover" aria-label="Back to the cover"><img src="img/logo.png" alt="" width="34" height="34"></a>
  <nav aria-label="Sections"><a href="#live">Live desk</a><a href="#cover-story">Cover story</a><a href="#watch">The reels</a><a href="#features">Features</a><a href="#briefing">The briefing</a><a href="#unseen-india">Unseen India</a><a href="#over-and-out">Over and Out</a></nav>
- <span class="d" id="bar-d"></span>
+ <span class="d" id="bar-d"></span><button type="button" class="snd" aria-pressed="true" aria-label="Page-turn sound" title="Sound is on"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.6h2.8L10 4v12l-4.2-3.6H3z"/><path class="w" d="M12.8 7.3c.9.7 1.4 1.6 1.4 2.7s-.5 2-1.4 2.7M15 5.1c1.5 1.3 2.3 2.9 2.3 4.9s-.8 3.6-2.3 4.9"/><path class="x" d="m13.2 7.6 4.8 4.8m0-4.8-4.8 4.8"/></svg></button>
 </div></div>
 
 <main id="mag">
 <section class="tick" aria-label="Latest scores"><div class="wrap tick-in">
- <span class="lab">Stop press</span><ul id="tick"></ul><a class="all" href="#live">All scores</a>
+ <span class="lab">Stop press</span><ul id="tick"></ul><a class="all" href="#live">All scores</a><button type="button" class="snd" aria-pressed="true" aria-label="Page-turn sound" title="Sound is on"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.6h2.8L10 4v12l-4.2-3.6H3z"/><path class="w" d="M12.8 7.3c.9.7 1.4 1.6 1.4 2.7s-.5 2-1.4 2.7M15 5.1c1.5 1.3 2.3 2.9 2.3 4.9s-.8 3.6-2.3 4.9"/><path class="x" d="m13.2 7.6 4.8 4.8m0-4.8-4.8 4.8"/></svg></button>
 </div></section>
 
 <header class="cover" id="cover">
@@ -471,6 +514,7 @@ const ps=a=>a.map(p=>`<p>${esc(p)}</p>`).join('');
 /* cover */
 $('#issue').innerHTML=`<b>${esc(I.day)}</b> ${esc(I.dmy)}<br>Sports beyond the game`;
 $('#spine-d').textContent=I.date; $('#bar-d').textContent=I.date;
+{const sd=$('#splash-d');if(sd)sd.textContent=I.day+' '+I.dmy}
 const C=I.cover,cs=st[C.story];
 function overRow(){let run=0;return C.over.map(([r,v,t])=>{run+=v;const k=r==='6'?'six':r==='4'?'four':r==='Wd'?'wd':'';
  return `<li><span class="ball ${k}">${esc(r)}</span>${/No-ball/.test(t)?'<i class="nb">nb</i>':''}<span class="run">${run}</span></li>`}).join('')}
@@ -564,6 +608,7 @@ $('#oao').innerHTML=`<div class="sec-head"><div><h2 class="big">Over and Out</h2
 <div class="balls">${O.balls.slice(1).map(b=>`<a href="#${ballId(b.b)}"><span class="k">${esc(b.b)}</span><strong>${esc(b.hl)}</strong><span>${esc([b.chip,b.when.replace(/^Ball [\d.]+,?\s*/,'')].filter(Boolean).join('. '))}</span></a>`).join('')}</div>`;
 
 /* article pages */
+const SND=`<button type="button" class="snd" aria-pressed="true" aria-label="Page-turn sound" title="Sound is on"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.6h2.8L10 4v12l-4.2-3.6H3z"/><path class="w" d="M12.8 7.3c.9.7 1.4 1.6 1.4 2.7s-.5 2-1.4 2.7M15 5.1c1.5 1.3 2.3 2.9 2.3 4.9s-.8 3.6-2.3 4.9"/><path class="x" d="m13.2 7.6 4.8 4.8m0-4.8-4.8 4.8"/></svg></button>`;
 const mag=$('#mag'),art=$('#art'),bar=$('#bar');
 const mark=`<a href="#cover" aria-label="Back to the cover"><img class="d-only" src="img/wordmark.png" alt="The Sports Binge" width="544" height="363"><img class="n-only" src="img/wordmark-night.png" alt="The Sports Binge" width="544" height="363"></a>`;
 function page(h){
@@ -578,14 +623,72 @@ function page(h){
  else{back='#over-and-out';
   body=`<h1>${esc(b.hl)}</h1>${meta('Over and Out',b.chip+'. '+b.when)}<div class="art-body${b.img?'':' one'}"><div class="prose">${b.clues?`<ol class="clues">${b.clues.map(c=>`<li><span>${esc(c)}</span></li>`).join('')}</ol>`:''}${ps(b.body)}<p class="srcline">Sources: ${esc(b.src)}</p></div>${b.img?`<div class="side"><figure>${img(b.img,'Cover of ball '+b.b)}</figure></div>`:''}</div>`}
  const more=I.features.concat(I.briefing,[C.story]).filter(id=>id!==h).slice(0,6);
- return `<div class="wrap"><div class="art-top">${mark}<a class="go" href="${back}">Back to the issue</a></div><div class="art-in">${body}<div class="more"><h3>More in this issue</h3><ul>${more.map(id=>`<li><a href="#${id}">${esc(st[id].hl)}</a></li>`).join('')}</ul></div></div></div>`}
+ return `<div class="wrap"><div class="art-top">${mark}<span class="art-r">${SND}<a class="go" href="${back}">Back to the issue</a></span></div><div class="art-in">${body}<div class="more"><h3>More in this issue</h3><ul>${more.map(id=>`<li><a href="#${id}">${esc(st[id].hl)}</a></li>`).join('')}</ul></div></div></div>`}
+const root=document.documentElement,plate=$('#plate');
+const isArt=h=>!!(st[h]||ui[h]||balls[h]);
+const hashNow=()=>{try{return decodeURIComponent(location.hash.slice(1))}catch(e){return ''}};
+const jump=y=>scrollTo({top:y,left:0,behavior:'instant'});
+function setBar(on){bar.classList.add('cut');bar.classList.toggle('on',on);requestAnimationFrame(()=>requestAnimationFrame(()=>bar.classList.remove('cut')))}
+let prevH=hashNow(),leftH='',leftY=0;
 function route(){
- let h='';try{h=decodeURIComponent(location.hash.slice(1))}catch(e){}
- if(st[h]||ui[h]||balls[h]){stopAll();mag.hidden=true;art.hidden=false;art.innerHTML=page(h);bar.classList.remove('on');scrollTo(0,0);return}
+ const h=hashNow();
+ if(isArt(h)){if(!mag.hidden){leftY=scrollY;leftH=prevH}
+  stopAll();mag.hidden=true;art.hidden=false;art.innerHTML=page(h);paintSnd();setBar(false);jump(0);root.classList.add('opened');prevH=h;return}
  const was=mag.hidden;art.hidden=true;mag.hidden=false;
- const t=h&&document.getElementById(h);
- if(t&&was)t.scrollIntoView();else if(was)scrollTo(0,0)}
-addEventListener('hashchange',route);route();
+ if(was){const t=h&&h!==leftH&&document.getElementById(h);
+  if(t)t.scrollIntoView({behavior:'instant'});else jump(h===leftH?leftY:0);
+  setBar(plate.getBoundingClientRect().bottom<0)}
+ prevH=h}
+
+/* sound: recorded page turns, played only when a page is turned. The switch is the speaker button. */
+const CLIPS={turn:'sfx/turn.mp3',back:'sfx/turn-back.mp3',leaf:'sfx/leaf.mp3'},VOL={turn:.7,back:.62,leaf:.5};
+let quiet=false,ac=null;const raw={},buf={};
+try{quiet=localStorage.getItem('tsb-sound')==='off'}catch(e){}
+function fetchClips(){for(const k in CLIPS)raw[k]=raw[k]||fetch(CLIPS[k]).then(x=>x.ok?x.arrayBuffer():Promise.reject(new Error(k)))}
+function arm(){
+ if(quiet)return;
+ if(!ac){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+  try{ac=new AC()}catch(e){return}
+  fetchClips();for(const k in CLIPS)buf[k]=raw[k].then(b=>new Promise((ok,no)=>ac.decodeAudioData(b,ok,no))).catch(()=>null)}
+ if(ac.state!=='running')ac.resume().catch(()=>{})}
+function sfx(k){
+ if(quiet||!ac||!buf[k])return;const t=performance.now();
+ const play=b=>{if(quiet||performance.now()-t>320)return;
+  const s=ac.createBufferSource(),g=ac.createGain();s.buffer=b;s.playbackRate.value=.94+Math.random()*.12;g.gain.value=VOL[k];s.connect(g);g.connect(ac.destination);s.start()};
+ buf[k].then(b=>{if(!b)return;if(ac.state==='running')play(b);else ac.resume().then(()=>play(b)).catch(()=>{})})}
+['pointerup','touchend','click','keydown'].forEach(ev=>addEventListener(ev,arm,{capture:true,passive:true}));
+function paintSnd(){document.querySelectorAll('.snd').forEach(b=>{b.setAttribute('aria-pressed',String(!quiet));b.title=quiet?'Sound is off':'Sound is on'})}
+addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.snd');if(!b)return;
+ quiet=!quiet;try{localStorage.setItem('tsb-sound',quiet?'off':'on')}catch(e){}
+ paintSnd();if(!quiet){arm();sfx('leaf')}});
+paintSnd();
+if(!quiet)setTimeout(()=>{try{fetchClips()}catch(e){}},1500);
+
+/* a page turn: opening a story turns the page forward, going back turns it back; a jump to a section only rustles */
+const calm=matchMedia('(prefers-reduced-motion: reduce)');let turnNo=0;
+function turn(){
+ const h=hashNow(),to=isArt(h),from=mag.hidden;
+ if(!to&&!from){if(h!==prevH&&document.getElementById(h||'cover'))sfx('leaf');route();return}
+ sfx(to?'turn':'back');
+ if(!document.startViewTransition||calm.matches){route();return}
+ const n=++turnNo;root.dataset.turn=to?'fwd':'back';
+ const done=()=>{if(n===turnNo)delete root.dataset.turn};
+ try{document.startViewTransition(route).finished.then(done,done)}catch(e){done();route()}}
+addEventListener('hashchange',turn);route();
+
+/* opening: the closed magazine opens on its spine. A tap opens it at once, with the sound. */
+const splash=$('#splash');
+if(splash){
+ if(getComputedStyle(splash).display==='none'){splash.remove();root.classList.add('opened')}
+ else{
+  /* the cover waits, closed, until this script has drawn the issue; time already spent waiting comes off the pause */
+  const lag=Math.min(620,Math.max(0,performance.now()-(window.TSB_T0||performance.now())));
+  root.style.setProperty('--t0',(.95-lag/1000).toFixed(2)+'s');root.classList.remove('hold');
+  const opening=()=>splash.getAnimations().find(x=>x.animationName==='open');
+  {const a=opening();if(a&&lag>40)a.currentTime=lag}
+  splash.addEventListener('animationend',e=>{if(e.animationName==='open')splash.remove()});
+  splash.addEventListener('pointerup',()=>{const a=opening();if(a&&a.currentTime<620){a.currentTime=620;sfx('turn')}});
+  setTimeout(()=>root.classList.add('opened'),3600)}}
 if('IntersectionObserver' in window)new IntersectionObserver(([e])=>bar.classList.toggle('on',!e.isIntersecting&&!mag.hidden&&e.boundingClientRect.top<0)).observe($('#plate'));
 })();
 
