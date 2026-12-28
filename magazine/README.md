@@ -24,7 +24,8 @@ on every push to `main` that touches `magazine/`, and on demand from the Actions
 If every feed is down the run fails and the site keeps its last good scores. A page that is open re-reads
 `data/scores.js` every 3 minutes, so readers see new scores without reloading.
 
-One-time setup: **Settings > Pages > Build and deployment > Source: "GitHub Actions"**.
+One-time setup: **Settings > Pages > Build and deployment > Source: "GitHub Actions"**. Until that is set, each run
+ends with a warning and publishes nothing.
 GitHub can start scheduled runs a few minutes late, and it pauses schedules in a repo with no commits for 60 days.
 
 ## Updating it
