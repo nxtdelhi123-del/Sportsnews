@@ -497,7 +497,8 @@ const fill=(sel,list,empty)=>{$(sel).innerHTML=list.length?list.map(sb).join('')
 fill('#c-live',S.live||[],'Nothing is live right now.');
 fill('#c-res',S.results||[],'No results yet today.');
 fill('#c-next',coming,'Nothing scheduled in the next two days.');
-if(S.updated)$('#stamp').innerHTML=`<i></i>Scores updated ${clock(S.updated)} IST, ${fmt(S.updated,{weekday:'long',day:'numeric',month:'long'})}`;
+const at=S.checked||S.updated;
+if(at)$('#stamp').innerHTML=`<i></i>${S.checked?'Live scores, checked':'Scores updated'} ${clock(at)} IST, ${fmt(at,{weekday:'long',day:'numeric',month:'long'})}`;
 $('#wire').innerHTML=(D.notes||[]).map(n=>`<li><time datetime="${esc(n.at)}">${dayOf(n.at)}<span>${clock(n.at)}</span></time>${n.to?`<a href="#${esc(n.to)}">${esc(n.text)}</a>`:`<span>${esc(n.text)}</span>`}</li>`).join('');
 const tk=[];
 (S.live||[]).slice(0,3).forEach(m=>tk.push([m.status||'Live',line(m)]));
@@ -507,10 +508,13 @@ res.filter(m=>!seen[m.sport]&&(seen[m.sport]=1)).concat(res.filter(m=>seen[m.spo
 $('#tick').innerHTML=tk.map(([a,b])=>`<li><b>${esc(a)}</b>${esc(b)}</li>`).join('');
 }
 drawDesk(S);
-let stampAt=S.updated;
+/* A page that stays open re-reads data/scores.js every 3 minutes. Where the site build switched live
+   scores on (window.TSB_LIVE, not in the preview copy), live.js also asks ESPN once a minute. */
+let stampAt=S.updated,live=null;
 setInterval(()=>{if(document.hidden)return;
  fetch('data/scores.js',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const i=t.indexOf('window.TSB.scores=');if(i<0)return;
-  const s=JSON.parse(t.slice(i+18).trim().replace(/;$/,''));if(s.updated&&s.updated!==stampAt){stampAt=s.updated;drawDesk(s)}}).catch(()=>{})},180000);
+  const s=JSON.parse(t.slice(i+18).trim().replace(/;$/,''));if(s.updated&&s.updated!==stampAt){stampAt=s.updated;live?live.adopt(s):drawDesk(s)}}).catch(()=>{})},180000);
+if(window.TSB_LIVE&&S.pool)import('./live.js').then(m=>{live=m.start(S,drawDesk)}).catch(()=>{});
 
 /* cover story */
 const card=`<aside class="box"><h3>${esc(C.place)}</h3><table>${C.card.map(r=>`<tr><td>${esc(r[0])}</td><td class="v">${esc(r[1])}</td><td class="s">${esc(r[2])}</td></tr>`).join('')}</table><p class="res">${esc(C.result)}</p><h4>Top scores</h4><table class="perf">${C.perf.map(r=>`<tr><td>${esc(r[0])}</td><td class="v">${esc(r[1])}</td><td class="s">off ${esc(r[2])}</td></tr>`).join('')}</table></aside>`;
