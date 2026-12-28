@@ -1,6 +1,6 @@
 // Puts the magazine together as a folder a web host can serve.
 // Usage: node magazine/tools/build-site.mjs <output folder> [address the site will have]
-// The folder gets the page, its data, photos and reels, and what live.js needs to keep scores
+// The folder gets the page, its data, photos, reels and page-turn sounds, and what live.js needs to keep scores
 // current in the reader's browser: derive.js and the newsroom's ESPN parsers from lib/.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -13,7 +13,7 @@ const out = path.resolve(process.argv[2] || '_site');
 const address = (process.argv[3] || '').replace(/\/+$/, '');
 
 fs.mkdirSync(out, { recursive: true });
-for (const name of ['index.html', 'derive.js', 'live.js', 'data', 'img', 'reels']) {
+for (const name of ['index.html', 'derive.js', 'live.js', 'data', 'img', 'reels', 'sfx']) {
   fs.cpSync(path.join(site, name), path.join(out, name), { recursive: true });
 }
 
