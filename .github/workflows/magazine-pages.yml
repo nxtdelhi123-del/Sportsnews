@@ -1,0 +1,67 @@
+# Publishes the Sports Binge magazine (the magazine/ folder) on GitHub Pages.
+# Every run re-reads the live scores with the newsroom's own feed code (lib/feeds.js) and deploys
+# the result. Nothing is committed back to the repo, so this job never sets off a Vercel build.
+# GitHub can start scheduled runs a few minutes late.
+# One-time setup: Settings > Pages > Build and deployment > Source: "GitHub Actions".
+name: Magazine
+on:
+  schedule:
+    - cron: '3-59/10 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'magazine/**'
+      - '.github/workflows/magazine-pages.yml'
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: magazine-pages
+  cancel-in-progress: false
+jobs:
+  # Is Pages switched on for this repo? Until it is, the run ends here with a warning instead of a
+  # red mark, so the 10-minute schedule does not send a failure email every time.
+  ready:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs:
+      enabled: ${{ steps.pages.outcome == 'success' }}
+      base_url: ${{ steps.pages.outputs.base_url }}
+    steps:
+      - id: pages
+        uses: actions/configure-pages@v6
+        continue-on-error: true
+      - name: Pages is not switched on yet
+        if: steps.pages.outcome != 'success'
+        run: echo "::warning::GitHub Pages is not switched on for this repo, so nothing was published. Set Settings > Pages > Build and deployment > Source to GitHub Actions."
+  deploy:
+    needs: ready
+    if: needs.ready.outputs.enabled == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      # If every feed is down this step fails and the site keeps its last good scores.
+      - name: Refresh the live scores
+        run: node magazine/tools/update-live.mjs
+      - name: Put the site together
+        env:
+          BASE_URL: ${{ needs.ready.outputs.base_url }}
+        run: |
+          mkdir _site
+          cp -r magazine/index.html magazine/data magazine/img magazine/reels _site/
+          # Link previews (WhatsApp and others) need the full address of the cover photo.
+          sed -i "s|<!--share-->|<meta property=\"og:url\" content=\"${BASE_URL}/\"><meta property=\"og:image\" content=\"${BASE_URL}/img/cover.jpg\"><meta name=\"twitter:card\" content=\"summary_large_image\">|" _site/index.html
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v5

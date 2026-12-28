@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Sports Binge magazine</title>
+<meta name="claude:search" content="The Sports Binge online sports magazine. A daily issue with a magazine cover and cover story, a live desk with scores, results and fixtures in Indian time for cricket, football, basketball and chess, a rail of the page's reels that play in place, features, a briefing of shorter stories, the Unseen India series on Indian athletes, and the Over and Out cricket series. Every story opens as a full article with its sources.">
+<meta name="description" content="The Sports Binge online magazine. Sports beyond the game: a daily cover story, live scores in Indian time, our reels, Unseen India and Over and Out.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Sports Binge">
+<meta property="og:title" content="The Sports Binge magazine">
+<meta property="og:description" content="Sports beyond the game: a daily cover story, live scores in Indian time, our reels, Unseen India and Over and Out.">
+<!--share-->
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Archivo:wdth,wght@62..125,400..900&family=Kalam:wght@700&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&display=swap" rel="stylesheet">
+<style>
+:root{
+ color-scheme:light dark;
+ --paper:light-dark(#F3F1EA,#171614);
+ --paper-2:light-dark(#E8E5DB,#211F1C);
+ --ink:light-dark(#161513,#EFECE3);
+ --ink-2:light-dark(#3F3C36,#C9C5BA);
+ --ink-3:light-dark(#69655D,#9B968B);
+ --hair:light-dark(#C9C5B9,#3A3733);
+ --red:light-dark(#C8281C,#F0624F);
+ --pink:#F4C7B6; --night:#191816; --saffron:#F08A24; --green:#127A3A;
+ --fd:"Abril Fatface","Times New Roman",serif;
+ --ft:"Newsreader",Georgia,serif;
+ --fu:"Archivo","Helvetica Neue",Arial,sans-serif;
+ --fh:"Kalam","Comic Sans MS",cursive;
+ --out:cubic-bezier(.23,1,.32,1); --inout:cubic-bezier(.77,0,.175,1);
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:64px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.55 var(--ft);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+img,video{display:block;max-width:100%;height:auto}
+a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:from-font}
+h1,h2,h3,h4,p,figure,ul,ol,blockquote{margin:0}
+ul,ol{padding:0;list-style:none}
+button{font:inherit;color:inherit}
+::selection{background:var(--red);color:#fff}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.wrap{max-width:1320px;margin-inline:auto;padding-inline:clamp(16px,4vw,48px)}
+.lab{font:700 .75rem/1.25 var(--fu);font-stretch:90%;letter-spacing:.06em;text-transform:uppercase}
+.go{font:700 .9375rem/1.2 var(--fu);text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:.3em}
+.go:hover{color:var(--red)}
+.d-only{display:block}.n-only{display:none}
+:root[data-theme=dark] .d-only{display:none}:root[data-theme=dark] .n-only{display:block}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .d-only{display:none}:root:not([data-theme=light]) .n-only{display:block}}
+
+/* stop-press strip */
+.tick{background:var(--pink);color:#161513;border-bottom:2px solid #161513}
+.tick-in{display:flex;align-items:center;gap:14px;min-height:44px}
+.tick .lab{background:#161513;color:var(--pink);padding:6px 9px 5px;white-space:nowrap}
+.tick ul{display:flex;gap:28px;overflow-x:auto;scrollbar-width:none;white-space:nowrap;flex:1;font:500 .875rem/1 var(--fu);padding-block:8px;mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}
+.tick ul::-webkit-scrollbar{display:none}
+.tick li b{font-weight:800;margin-right:.5em}
+.tick .all{white-space:nowrap;font:700 .8125rem/1 var(--fu);padding:8px 0}
+
+/* cover */
+.cover{display:grid;grid-template-columns:auto minmax(0,1fr);border-bottom:2px solid var(--ink)}
+.spine{background:#C8281C;color:#fff;width:36px;display:flex;justify-content:space-between;align-items:center;writing-mode:vertical-rl;transform:rotate(180deg);padding:22px 0;font:800 .6875rem/1 var(--fu);letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
+.plate{display:grid;grid-template-columns:auto 1fr;gap:10px 28px;align-items:end;padding-block:20px 14px;border-bottom:4px double var(--ink)}
+.logo img{width:clamp(132px,16vw,214px);height:auto}
+.plate-r{display:grid;gap:14px;justify-items:end}
+.issue{font:500 .875rem/1.3 var(--fu);text-align:right}
+.issue b{font-weight:800}
+.nav{display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:flex-end;font:700 .9375rem/1.2 var(--fu);font-stretch:92%}
+.nav a{text-decoration:none;padding-block:4px}
+.nav a:hover{color:var(--red)}
+.nav .live i,.stamp i{display:inline-block;width:.5em;height:.5em;border-radius:50%;background:#C8281C;margin-right:.45em;vertical-align:.08em}
+.cover-main{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(20px,4vw,60px);align-items:start;padding-block:clamp(22px,3.4vw,46px) clamp(24px,3.4vw,46px)}
+.cover h1{font-weight:400}
+.fig{position:relative;display:inline-block;font:400 clamp(9.5rem,25vw,21.5rem)/.8 var(--fd);letter-spacing:-.02em;margin:.02em 0 0 -.03em}
+.fig svg.ring{position:absolute;left:-7%;top:-2%;width:114%;height:112%;overflow:visible;pointer-events:none}
+.ring path{fill:none;stroke:var(--red);stroke-width:1.7;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0}
+.note{position:absolute;left:105%;top:40%;display:flex;align-items:center;gap:.3em;white-space:nowrap;font:700 clamp(1.05rem,2vw,1.7rem)/1 var(--fh);letter-spacing:0;color:var(--red);transform:rotate(-5deg)}
+.note svg{width:1.7em;height:.75em;overflow:visible}.note path{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.rest{display:block;font:400 clamp(2.1rem,5.1vw,4.5rem)/1.02 var(--fd);margin-top:.42em;text-wrap:balance}
+.deck{font-size:clamp(1.0625rem,1.45vw,1.25rem);line-height:1.45;max-width:34em;margin-top:.9em;color:var(--ink-2);text-wrap:pretty}
+.overbox{margin-top:1.5rem}
+.overbox .lab{color:var(--ink-3)}
+.over{display:flex;gap:clamp(4px,.9vw,11px);margin-top:.6rem}
+.over li{display:grid;justify-items:center;gap:6px;position:relative}
+.ball{width:clamp(30px,4.1vw,52px);aspect-ratio:1;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font:800 clamp(.8125rem,1.5vw,1.25rem)/1 var(--fu);font-stretch:80%}
+.ball.six{background:#C8281C;border-color:#C8281C;color:#fff}
+.ball.four{background:var(--ink);color:var(--paper)}
+.ball.wd{border-style:dashed}
+.nb{position:absolute;top:-7px;right:-5px;background:var(--paper);border:1.5px solid var(--ink);color:var(--ink);border-radius:9px;padding:1px 4px 0;font:800 .5625rem/1.3 var(--fu);text-transform:uppercase;letter-spacing:.03em}
+.run{font:600 .75rem/1 var(--fu);font-variant-numeric:tabular-nums;color:var(--ink-3)}
+.over li:last-child .run{color:var(--ink);font-weight:900;font-size:.875rem}
+.cover .go{display:inline-block;margin-top:1.5rem}
+.cover-photo img{width:100%;aspect-ratio:4/5;object-fit:cover}
+figcaption{font:500 .75rem/1.4 var(--fu);color:var(--ink-3);margin-top:8px}
+.lines{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ink)}
+.lines a{display:grid;grid-template-columns:86px minmax(0,1fr);gap:16px;align-items:center;padding:16px 20px 18px;text-decoration:none;border-left:1px solid var(--hair)}
+.lines a:first-child{padding-left:0;border-left:0}
+.lines img,.lines .sw{width:86px;height:86px;object-fit:cover;object-position:50% 20%}
+.lines .sw{display:grid;place-items:center;font:400 2.4rem/1 var(--fd);color:#161513;background:linear-gradient(168deg,var(--saffron) 0 34%,#FAF8F2 34% 66%,var(--green) 66%)}
+.lines strong{display:block;font:400 clamp(1.125rem,1.7vw,1.4375rem)/1.1 var(--fd);margin-top:5px;text-wrap:balance}
+.lines a:hover strong{color:var(--red)}
+.lines .lab{color:var(--ink-3)}
+
+/* live desk */
+.desk{background:var(--pink);color:#161513;--ink:#161513;--ink-2:#40302A;--ink-3:#5E4A42;--hair:#D7A18E;border-bottom:2px solid #161513;padding-block:clamp(30px,4.4vw,60px) clamp(34px,5vw,68px)}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:14px 28px;flex-wrap:wrap}
+.big{font:400 clamp(2.5rem,6vw,4.75rem)/.98 var(--fd);letter-spacing:-.01em;text-wrap:balance}
+.stamp{font:600 .875rem/1.35 var(--fu);text-align:right}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(18px,3vw,44px);margin-top:clamp(18px,2.4vw,30px)}
+.col h3{font:800 .875rem/1 var(--fu);text-transform:uppercase;letter-spacing:.06em;border-top:4px solid #161513;padding-top:10px}
+.sb{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 12px;padding:11px 0 12px;border-bottom:1px solid var(--hair)}
+.sb .lg{grid-column:1/-1;font:600 .6875rem/1.3 var(--fu);letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3);margin-bottom:2px}
+.sb .tm{font:500 1rem/1.3 var(--fu);font-stretch:95%}
+.sb .sc{font:600 1rem/1.3 var(--fu);font-variant-numeric:tabular-nums;text-align:right}
+.sb .w{font-weight:800}
+.sb .st{grid-column:1/-1;font:600 .75rem/1.3 var(--fu);color:var(--ink-3);margin-top:3px}
+.sb .st a{color:#161513}
+.none{font:500 .9375rem/1.4 var(--fu);color:var(--ink-3);padding:12px 0}
+.wire{margin-top:clamp(26px,3.4vw,44px);border-top:4px solid #161513;padding-top:10px}
+.wire h3{font:800 .875rem/1 var(--fu);text-transform:uppercase;letter-spacing:.06em}
+.wire ol{columns:3 260px;column-gap:clamp(18px,3vw,44px);margin-top:6px}
+.wire li{break-inside:avoid;padding:10px 0 11px;border-bottom:1px solid var(--hair);display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:10px}
+.wire time{font:800 .75rem/1.45 var(--fu);font-variant-numeric:tabular-nums}
+.wire time span{display:block;font-weight:600}
+.wire a{font:500 1.0625rem/1.3 var(--ft);text-decoration:none}
+.wire a:hover{text-decoration:underline}
+
+/* cover story */
+.cs{padding-block:clamp(38px,6vw,88px)}
+.cs-grid{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:clamp(24px,4vw,64px);align-items:start}
+.cs h2{max-width:15em}
+.cs h2,.feat h2{font:400 clamp(2.2rem,5vw,4.25rem)/1.03 var(--fd);text-wrap:balance}
+.sf{font:400 clamp(1.15rem,1.65vw,1.4375rem)/1.4 var(--ft);color:var(--ink-2);max-width:36em;margin-top:.7em;text-wrap:pretty}
+.strip{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));border-block:2px solid var(--ink);margin-block:clamp(22px,3vw,38px)}
+.strip li{padding:12px 10px 12px;border-left:1px solid var(--hair);display:grid;gap:4px;align-content:start}
+.strip li:first-child{border-left:0;padding-left:0}
+.strip .n{font:600 .6875rem/1 var(--fu);letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3)}
+.strip .r{font:400 clamp(1.8rem,3.2vw,2.75rem)/1 var(--fd)}
+.strip .six .r{color:var(--red)}
+.strip .t{font:500 .75rem/1.3 var(--fu);min-height:2.6em;color:var(--ink-2)}
+.strip .tot{font:800 .8125rem/1 var(--fu);font-variant-numeric:tabular-nums;border-top:1px solid var(--hair);padding-top:7px}
+.strip .tot::before{content:"Total ";font-weight:500;color:var(--ink-3)}
+.prose p{margin-bottom:1em;max-width:66ch;text-wrap:pretty}
+.prose.cols2{columns:2;column-gap:clamp(22px,3vw,40px)}
+.prose.drop p:first-child::first-letter{float:left;font:400 4.5rem/.84 var(--fd);padding:.05em .1em 0 0}
+.box{border:2px solid var(--ink);padding:16px 18px 18px;font-family:var(--fu)}
+.box h3{font:800 .8125rem/1.2 var(--fu);letter-spacing:.06em;text-transform:uppercase;border-bottom:1px solid var(--ink);padding-bottom:9px}
+.box table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.box td{padding:8px 0;border-bottom:1px solid var(--hair);font-size:.9375rem;vertical-align:baseline}
+.box td.v{text-align:right;font-weight:800;font-size:1.25rem}
+.box td.s{text-align:right;color:var(--ink-3);font-size:.8125rem;padding-left:10px;white-space:nowrap}
+.box .res{font:700 .9375rem/1.35 var(--fu);margin-top:12px}
+.box .perf td{font-size:.875rem}.box .perf td.v{font-size:1rem}
+.box h4{font:700 .75rem/1 var(--fu);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin-top:18px}
+.srcline{font:500 .8125rem/1.45 var(--fu);color:var(--ink-3);margin-top:1.4em;max-width:66ch}
+.srcline b{color:var(--ink);font-weight:800}
+
+/* reels */
+.reels{background:var(--night);color:#F3F1EA;--ink:#F3F1EA;--ink-2:#D8D4C9;--ink-3:#B4AFA3;--hair:#3B3834;--red:#F0624F;padding-block:clamp(36px,5vw,72px)}
+.reels .sub{font:400 1.125rem/1.4 var(--ft);color:var(--ink-2);max-width:30em;margin-top:.5em}
+.rbtns{display:flex;gap:8px}
+.rbtns button{width:46px;height:46px;border:1.5px solid #F3F1EA;background:none;border-radius:50%;cursor:pointer;display:grid;place-items:center;transition:background-color .15s,color .15s}
+.rbtns button:hover{background:#F3F1EA;color:#191816}
+.rbtns svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.rail{display:flex;gap:clamp(12px,1.6vw,22px);overflow-x:auto;scroll-snap-type:x mandatory;margin-top:clamp(18px,2.4vw,30px);padding-bottom:16px;scrollbar-color:#5E5950 transparent;overscroll-behavior-x:contain}
+.reel{flex:0 0 clamp(196px,21vw,262px);scroll-snap-align:start}
+.frame{position:relative;aspect-ratio:9/16;background:#000;overflow:hidden}
+.frame img,.frame video{width:100%;height:100%;object-fit:cover}
+.play{position:absolute;inset:0;border:0;padding:0;background:none;cursor:pointer;display:block;width:100%}
+.play i{position:absolute;left:12px;bottom:12px;display:flex;align-items:center;gap:8px;background:#F3F1EA;color:#191816;border-radius:30px;padding:8px 13px 8px 11px;font:800 .75rem/1 var(--fu);font-style:normal;font-variant-numeric:tabular-nums;transition:transform .18s var(--out)}
+.play:hover i{transform:scale(1.06)}
+.play:active i{transform:scale(.97)}
+.play svg{width:11px;height:12px;fill:currentColor}
+.reel h3{font:400 1.125rem/1.16 var(--fd);margin-top:11px;text-wrap:balance}
+.reel p{font:500 .75rem/1.4 var(--fu);color:var(--ink-3);margin-top:5px}
+.reel p a{color:#F3F1EA}
+.follow{margin-top:20px;font:500 .9375rem/1.4 var(--fu);color:var(--ink-2)}
+
+/* features */
+.feats{padding-block:clamp(10px,2vw,24px) clamp(30px,5vw,70px)}
+.feat{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4.5vw,72px);align-items:center;padding-block:clamp(30px,5vw,68px)}
+.feat+.feat{border-top:1px solid var(--ink)}
+.feat.flip{grid-template-columns:minmax(0,6fr) minmax(0,6fr)}
+.feat.flip figure{order:2}
+.feat figure img{width:100%}
+.feat.flip figure img{aspect-ratio:5/3;object-fit:cover;object-position:50% 0}
+.feat .tall img{aspect-ratio:4/5;object-fit:cover;object-position:50% 12%}
+.meta{font:600 .8125rem/1.3 var(--fu);color:var(--ink-3);margin-top:.9em}
+.meta b{color:var(--ink);font-weight:800;text-transform:uppercase;letter-spacing:.05em;margin-right:.6em}
+.feat blockquote{font:italic 500 clamp(1.4rem,2.5vw,2.125rem)/1.24 var(--ft);margin-top:1.1em;padding-left:.8em;border-left:5px solid var(--red);text-wrap:balance}
+.feat cite{display:block;font:600 .8125rem/1.3 var(--fu);font-style:normal;margin-top:.7em;color:var(--ink-3)}
+.feat .go{display:inline-block;margin-top:1.4em}
+.lead7{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 22px;align-items:center;margin-top:1.3em;border-block:1px solid var(--ink);padding-block:14px}
+.lead7 .n{font:400 clamp(3rem,6vw,5rem)/.9 var(--fd)}
+.lead7 ul{columns:2;column-gap:20px;font:500 .9375rem/1.5 var(--fu)}
+.lead7 li.in{font-weight:800}
+.lead7 li.in::after{content:" IND";font-size:.6875rem;letter-spacing:.06em;color:var(--red)}
+.pairs{margin-top:12px;font:500 .9375rem/1.5 var(--fu)}
+.pairs b{font-weight:800}
+
+/* briefing */
+.brief{padding-block:clamp(34px,5vw,72px);border-top:2px solid var(--ink)}
+.bgrid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0 clamp(18px,2.6vw,38px);margin-top:clamp(16px,2.2vw,28px)}
+.bi{grid-column:span 4;border-top:1px solid var(--ink);padding:14px 0 24px;text-decoration:none;display:block}
+.bi.lead{grid-column:span 8;grid-row:span 2}
+.bi img{width:100%;aspect-ratio:3/2;object-fit:cover;object-position:50% 18%}
+.bi h3{font:400 clamp(1.25rem,1.9vw,1.625rem)/1.12 var(--fd);margin-top:12px;text-wrap:balance}
+.bi.lead h3{font-size:clamp(1.7rem,3.4vw,2.875rem);line-height:1.06}
+.bi .dek{font-size:1rem;line-height:1.45;color:var(--ink-2);margin-top:.5em;max-width:40em}
+.bi:hover h3{color:var(--red)}
+.earlier{margin-top:clamp(18px,3vw,36px);border-top:4px double var(--ink);padding-top:12px}
+.earlier h3{font:800 .875rem/1 var(--fu);text-transform:uppercase;letter-spacing:.06em}
+.earlier ul{columns:2 320px;column-gap:clamp(18px,2.6vw,38px);margin-top:4px}
+.earlier li{break-inside:avoid;border-bottom:1px solid var(--hair);padding:10px 0}
+.earlier a{text-decoration:none;font:600 1.0625rem/1.3 var(--ft)}
+.earlier a:hover{text-decoration:underline}
+.earlier span{display:block;font:500 .75rem/1.4 var(--fu);color:var(--ink-3);margin-top:2px}
+
+/* unseen india */
+.ui{border-top:2px solid var(--ink);padding-block:clamp(38px,6vw,88px);overflow:hidden}
+.ui-top{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4.5vw,72px);align-items:center}
+.ui .sub{font:400 1.1875rem/1.4 var(--ft);color:var(--ink-2);max-width:32em;margin-top:.5em}
+.ui-lead{margin-top:clamp(22px,3vw,40px);border-top:1px solid var(--ink);padding-top:16px}
+.ui-lead h3{font:400 clamp(2rem,4.4vw,3.625rem)/1.03 var(--fd);margin-top:.25em;text-wrap:balance}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 20px;margin-top:1.3em;border-top:1px solid var(--hair)}
+.facts div{padding-top:12px}
+.facts b{display:block;font:400 clamp(1.4rem,2.5vw,2.125rem)/1.05 var(--fd)}
+.facts span{display:block;font:500 .8125rem/1.35 var(--fu);color:var(--ink-3);margin-top:5px}
+.ui-lead .go{display:inline-block;margin-top:1.3em}
+.flag{display:grid;grid-template-rows:repeat(3,minmax(0,1fr));min-height:clamp(340px,36vw,470px);transform:skewY(-7deg);margin-block:42px;color:#161513}
+.flag>div{display:grid;align-content:center;padding:14px clamp(18px,2.4vw,30px)}
+.flag>div>*{transform:skewY(7deg)}
+.flag .s{background:var(--saffron)}.flag .w{background:#FAF8F2;outline:1px solid #D9D5C9;outline-offset:-1px}.flag .g{background:var(--green);color:#fff}
+.flag .no{font:400 clamp(3.2rem,6.4vw,5.5rem)/.9 var(--fd)}
+.flag .nm{font:400 clamp(1.8rem,3.6vw,3rem)/1 var(--fd)}
+.flag .tg{font:700 .875rem/1.3 var(--fu);letter-spacing:.05em;text-transform:uppercase;margin-top:6px}
+.flag .g p{font:600 1.0625rem/1.3 var(--fu)}
+.ui-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(18px,2.6vw,38px);margin-top:clamp(26px,4vw,52px);border-top:4px double var(--ink)}
+.ui-list a{display:grid;grid-template-columns:3.4rem minmax(0,1fr);gap:4px 14px;padding:14px 0 16px;border-bottom:1px solid var(--hair);text-decoration:none;align-items:baseline}
+.ui-list .k{font:400 2rem/1 var(--fd);grid-row:span 2;color:var(--ink)}
+.ui-list strong{font:400 1.3125rem/1.12 var(--fd)}
+.ui-list a:hover strong{color:var(--red)}
+.ui-list span{font:500 .8125rem/1.35 var(--fu);color:var(--ink-3)}
+details.arch{margin-top:18px}
+details.arch summary{cursor:pointer;font:700 .9375rem/1.2 var(--fu);padding:8px 0;width:max-content;text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:.3em}
+details.arch ol{columns:3 240px;column-gap:28px;margin-top:10px;font:500 .875rem/1.35 var(--fu)}
+details.arch li{break-inside:avoid;padding:6px 0;border-bottom:1px solid var(--hair);display:grid;grid-template-columns:2em minmax(0,1fr);gap:8px}
+details.arch li b{font-weight:800;font-variant-numeric:tabular-nums}
+details.arch li span{color:var(--ink-3)}
+
+/* over and out */
+.oao{background:var(--night);color:#F3F1EA;--ink:#F3F1EA;--ink-2:#D8D4C9;--ink-3:#B4AFA3;--hair:#3B3834;--red:#F0624F;padding-block:clamp(38px,6vw,88px)}
+.oao .sub{font:400 1.1875rem/1.4 var(--ft);color:var(--ink-2);max-width:32em;margin-top:.5em}
+.trk{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0 clamp(8px,1.6vw,22px);margin-top:clamp(22px,3vw,40px);border-top:1px solid #F3F1EA;padding-top:18px}
+.trk li{display:grid;gap:8px;align-content:start;justify-items:start}
+.trk .ball{border-color:#F3F1EA;width:clamp(38px,4.6vw,58px);font-size:clamp(.8125rem,1.3vw,1.0625rem)}
+.trk .done .ball{background:#F3F1EA;color:#191816}
+.trk .now .ball{background:#F0624F;border-color:#F0624F;color:#191816}
+.trk .next .ball,.trk .open .ball{border-style:dashed}
+.trk b{font:800 .75rem/1.2 var(--fu);letter-spacing:.05em;text-transform:uppercase}
+.trk .now b{color:#F0624F}
+.trk span{font:500 .8125rem/1.35 var(--fu);color:var(--ink-3)}
+.oao-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4.5vw,72px);margin-top:clamp(28px,4vw,56px);align-items:start}
+.oao h3.q{font:400 clamp(1.9rem,4vw,3.25rem)/1.05 var(--fd);margin-top:.3em;text-wrap:balance}
+.clues{margin-top:1.2em;counter-reset:c}
+.clues li{counter-increment:c;display:grid;grid-template-columns:2.2rem minmax(0,1fr);gap:10px;padding:12px 0;border-top:1px solid var(--hair);font-size:1.0625rem;line-height:1.45}
+.clues li::before{content:counter(c);font:400 1.75rem/1 var(--fd);color:var(--red)}
+.oao .after{margin-top:1em;color:var(--ink-2)}
+.oao .go{display:inline-block;margin-top:1.2em}
+.oao .go:hover{color:#F0624F}
+.sheet{border:1.5px solid #F3F1EA;padding:16px 18px 10px;font-family:var(--fu)}
+.sheet h3{font:800 .8125rem/1.2 var(--fu);letter-spacing:.06em;text-transform:uppercase;border-bottom:1px solid #F3F1EA;padding-bottom:9px}
+.sheet li{display:grid;grid-template-columns:1.6rem minmax(0,1fr) auto;gap:10px;padding:8px 0;border-bottom:1px solid var(--hair);font-size:.9375rem;align-items:baseline}
+.sheet li:last-child{border-bottom:0}
+.sheet li b{font-weight:800;font-variant-numeric:tabular-nums}
+.sheet li em{font-style:normal;color:var(--ink-3);font-size:.8125rem;text-align:right}
+.sheet li.vote strong{color:#F0624F}
+.sheet li.open strong{color:var(--ink-3);font-weight:500}
+.balls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(18px,2.6vw,38px);margin-top:clamp(26px,4vw,52px);border-top:1px solid #F3F1EA}
+.balls a{display:grid;grid-template-columns:3.2rem minmax(0,1fr);gap:2px 12px;padding:13px 0 14px;border-bottom:1px solid var(--hair);text-decoration:none;align-items:baseline}
+.balls .k{font:400 1.5rem/1 var(--fd);grid-row:span 2;color:#F3F1EA}
+.balls strong{font:400 1.1875rem/1.15 var(--fd)}
+.balls a:hover strong{color:#F0624F}
+.balls span{font:500 .8125rem/1.35 var(--fu);color:var(--ink-3)}
+
+/* back */
+.back{padding-block:clamp(30px,5vw,64px) clamp(40px,6vw,80px);border-top:2px solid var(--ink)}
+.back-in{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,60px);align-items:start}
+.back img{width:clamp(120px,14vw,180px)}
+.back p{max-width:44em;margin-bottom:.7em}
+.back .small{font:500 .8125rem/1.5 var(--fu);color:var(--ink-3)}
+
+/* sticky bar */
+.bar{position:fixed;inset:0 0 auto 0;z-index:40;background:var(--paper);border-bottom:1px solid var(--ink);transform:translateY(-102%);transition:transform .3s var(--out)}
+.bar.on{transform:none}
+.bar-in{display:flex;align-items:center;gap:18px;min-height:52px}
+.bar img{width:34px;height:34px;border-radius:50%}
+.bar nav{display:flex;gap:20px;overflow-x:auto;scrollbar-width:none;white-space:nowrap;flex:1;font:700 .875rem/1 var(--fu);font-stretch:92%}
+.bar nav::-webkit-scrollbar{display:none}
+.bar nav a{text-decoration:none;padding:10px 0}
+.bar nav a:hover{color:var(--red)}
+.bar .d{font:600 .8125rem/1 var(--fu);color:var(--ink-3);white-space:nowrap}
+
+/* article */
+.art{padding-block:0 clamp(40px,6vw,80px)}
+.art-top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:14px;border-bottom:4px double var(--ink)}
+.art-top img{width:clamp(96px,11vw,132px)}
+.art-in{max-width:1080px;margin-inline:auto;padding-top:clamp(24px,4vw,52px)}
+.art h1{font:400 clamp(2.2rem,6vw,4.5rem)/1.03 var(--fd);text-wrap:balance}
+.art .meta{margin-top:1.1em}
+.art-body{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(22px,4vw,56px);margin-top:clamp(20px,3vw,36px);align-items:start}
+.art-body.one{grid-template-columns:minmax(0,1fr)}
+.art figure img{width:100%}
+.art .prose{font-size:1.125rem;line-height:1.6}
+.art .side figure.tall img{aspect-ratio:4/5;object-fit:cover;object-position:50% 12%}
+.art .wide{margin-top:clamp(18px,3vw,32px)}
+.more{margin-top:clamp(30px,5vw,60px);border-top:4px double var(--ink);padding-top:12px}
+.more h3{font:800 .875rem/1 var(--fu);text-transform:uppercase;letter-spacing:.06em}
+.more ul{columns:2 300px;column-gap:38px;margin-top:4px}
+.more li{break-inside:avoid;border-bottom:1px solid var(--hair);padding:10px 0}
+.more a{text-decoration:none;font:400 1.1875rem/1.2 var(--fd)}
+.more a:hover{color:var(--red)}
+[hidden]{display:none!important}
+
+@media (max-width:900px){
+ .cover-main,.cs-grid,.feat,.feat.flip,.ui-top,.oao-grid,.art-body{grid-template-columns:minmax(0,1fr)}
+ .feat.flip figure{order:0}
+ .cover-main{align-items:start}
+ .cover-photo{max-width:520px}
+ .cols{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*clamp(16px,4vw,48px));padding-inline:clamp(16px,4vw,48px);scroll-padding-inline:clamp(16px,4vw,48px);padding-bottom:12px;scrollbar-width:thin;scrollbar-color:#B98572 transparent}
+ .col{flex:0 0 min(84%,420px);scroll-snap-align:start}
+ .lines{grid-template-columns:minmax(0,1fr)}
+ .lines a,.lines a:first-child{padding:12px 0;border-left:0;border-top:1px solid var(--hair)}
+ .lines a:first-child{border-top:0}
+ .strip{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .strip li{border-left:0;padding-left:0;border-top:1px solid var(--hair)}
+ .strip li:nth-child(-n+3){border-top:0}
+ .prose.cols2{columns:1}
+ .bi,.bi.lead{grid-column:span 12}
+ .ui-list,.balls{grid-template-columns:minmax(0,1fr)}
+ .flag{margin-block:34px 40px;min-height:320px}
+ .trk{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 12px}
+ .back-in{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:640px){
+ .spine{width:12px;font-size:0;padding:0}
+ .plate{grid-template-columns:minmax(0,1fr);justify-items:start}
+ .plate-r{justify-items:start}
+ .issue{text-align:left}
+ .nav{justify-content:flex-start;gap:4px 18px}
+ .note{left:104%}
+ .stamp{text-align:left}
+ .facts{grid-template-columns:minmax(0,1fr)}
+ .tick .all{display:none}
+ .bar .d{display:none}
+ .lead7 ul{columns:1}
+ .wire li{grid-template-columns:5.2em minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:no-preference){
+ html{scroll-behavior:smooth}
+ .ring path{animation:draw 1s var(--inout) .35s both}
+ .note{animation:pop .5s var(--out) 1.2s both}
+ .stamp i,.nav .live i{animation:pulse 2.2s ease-in-out infinite}
+}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes pop{from{opacity:0;transform:rotate(-5deg) translateX(-8px)}to{opacity:1;transform:rotate(-5deg)}}
+@keyframes pulse{50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.bar{transition:none}.play i{transition:none}}
+</style>
+</head>
+<body>
+<div class="bar" id="bar"><div class="wrap bar-in">
+ <a href="#cover" aria-label="Back to the cover"><img src="img/logo.png" alt="" width="34" height="34"></a>
+ <nav aria-label="Sections"><a href="#live">Live desk</a><a href="#cover-story">Cover story</a><a href="#watch">The reels</a><a href="#features">Features</a><a href="#briefing">The briefing</a><a href="#unseen-india">Unseen India</a><a href="#over-and-out">Over and Out</a></nav>
+ <span class="d" id="bar-d"></span>
+</div></div>
+
+<main id="mag">
+<section class="tick" aria-label="Latest scores"><div class="wrap tick-in">
+ <span class="lab">Stop press</span><ul id="tick"></ul><a class="all" href="#live">All scores</a>
+</div></section>
+
+<header class="cover" id="cover">
+ <div class="spine" aria-hidden="true"><span>The Sports Binge</span><span id="spine-d"></span></div>
+ <div class="wrap">
+  <div class="plate" id="plate">
+   <a class="logo" href="#cover"><img class="d-only" src="img/wordmark.png" alt="The Sports Binge, online magazine" width="544" height="363"><img class="n-only" src="img/wordmark-night.png" alt="The Sports Binge, online magazine" width="544" height="363"></a>
+   <div class="plate-r">
+    <p class="issue" id="issue"></p>
+    <nav class="nav" aria-label="In this issue"><a class="live" href="#live"><i></i>Live desk</a><a href="#cover-story">Cover story</a><a href="#watch">The reels</a><a href="#features">Features</a><a href="#briefing">The briefing</a><a href="#unseen-india">Unseen India</a><a href="#over-and-out">Over and Out</a></nav>
+   </div>
+  </div>
+  <div class="cover-main" id="cover-main"></div>
+  <nav class="lines" id="lines" aria-label="Also in this issue"></nav>
+ </div>
+</header>
+
+<section class="desk" id="live"><div class="wrap">
+ <div class="sec-head"><h2 class="big">Live desk</h2><p class="stamp" id="stamp"></p></div>
+ <div class="cols">
+  <div class="col"><h3>On now</h3><ul id="c-live"></ul></div>
+  <div class="col"><h3>Results</h3><ul id="c-res"></ul></div>
+  <div class="col"><h3>Coming up</h3><ul id="c-next"></ul></div>
+ </div>
+ <div class="wire"><h3>As it happened</h3><ol id="wire"></ol></div>
+</div></section>
+
+<section class="cs" id="cover-story"><div class="wrap" id="cs"></div></section>
+
+<section class="reels" id="watch"><div class="wrap">
+ <div class="sec-head"><div><h2 class="big">The reels</h2><p class="sub">Our latest reels, newest first. Tap one to play it here.</p></div>
+  <div class="rbtns"><button type="button" id="rp" aria-label="Scroll to newer reels"><svg viewBox="0 0 18 18"><path d="M11 3 5 9l6 6"/></svg></button><button type="button" id="rn" aria-label="Scroll to older reels"><svg viewBox="0 0 18 18"><path d="m7 3 6 6-6 6"/></svg></button></div></div>
+ <div class="rail" id="rail" tabindex="0" role="region" aria-label="Reels"></div>
+ <p class="follow">More on Instagram at <a href="https://www.instagram.com/thesportsbinge/" rel="noopener">@thesportsbinge</a>.</p>
+</div></section>
+
+<section class="feats" id="features"><div class="wrap" id="feats"></div></section>
+
+<section class="brief" id="briefing"><div class="wrap">
+ <h2 class="big">The briefing</h2>
+ <div class="bgrid" id="bgrid"></div>
+ <div class="earlier"><h3>Earlier this week</h3><ul id="earlier"></ul></div>
+</div></section>
+
+<section class="ui" id="unseen-india"><div class="wrap" id="ui"></div></section>
+<section class="oao" id="over-and-out"><div class="wrap" id="oao"></div></section>
+
+<footer class="back" id="back"><div class="wrap back-in">
+ <a href="#cover"><img class="d-only" src="img/wordmark.png" alt="The Sports Binge" width="544" height="363"><img class="n-only" src="img/wordmark-night.png" alt="The Sports Binge" width="544" height="363"></a>
+ <div>
+  <p>The Sports Binge is an online sports magazine. Sports beyond the game.</p>
+  <p>Every story here comes from a post we checked against its sources, and the sources are listed on the story. Follow us on Instagram at <a href="https://www.instagram.com/thesportsbinge/" rel="noopener">@thesportsbinge</a>.</p>
+  <p class="small">Scores come from ESPN and are shown in Indian time. Photographs and video belong to the owners credited beside them.</p>
+ </div>
+</div></footer>
+</main>
+
+<article class="art" id="art" hidden></article>
+
+<script src="data/issue.js"></script>
+<script src="data/scores.js"></script>
+<script src="data/desk.js"></script>
+<script src="data/reels.js"></script>
+<script>
+(function(){
+const T=window.TSB||{},I=T.issue,S=T.scores||{live:[],results:[],next:[]},D=T.desk||{notes:[],fixtures:[]},R=T.reels||[];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SEC={cricket:'Cricket',football:'Football',basketball:'Basketball',chess:'Chess',boxing:'Boxing'};
+const st=Object.fromEntries(I.stories.map(s=>[s.id,s]));
+const ui=Object.fromEntries(I.unseen.map(u=>[u.id,u]));
+const ballId=b=>'ball-'+b.replace('.','-');
+const balls=Object.fromEntries(I.oao.balls.map(b=>[ballId(b.b),b]));
+const RING='M8,52 C6,22 40,4 96,6 C150,8 196,26 194,52 C192,80 150,98 96,96 C46,94 4,78 10,46 C12,34 22,24 34,18';
+
+/* time, always shown in Indian time */
+const Z='Asia/Kolkata';
+const fmt=(d,o)=>new Intl.DateTimeFormat('en-GB',Object.assign({timeZone:Z},o)).format(new Date(d));
+const clock=d=>fmt(d,{hour:'numeric',minute:'2-digit',hour12:true}).replace(/\s?([ap])\.?m\.?/i,(m,a)=>' '+a.toUpperCase()+'M');
+const dkey=d=>fmt(d,{year:'numeric',month:'2-digit',day:'2-digit'});
+const dayOf=d=>{const n=Date.now(),k=dkey(d);return k===dkey(n)?'Today':k===dkey(n+864e5)?'Tomorrow':k===dkey(n-864e5)?'Yesterday':fmt(d,{weekday:'short',day:'numeric',month:'short'})};
+const when=d=>dayOf(d)+', '+clock(d)+' IST';
+const img=(name,alt,cls)=>`<img src="img/${esc(name)}.jpg" alt="${esc(alt||'')}" loading="lazy"${cls?` class="${cls}"`:''}>`;
+const meta=(b,rest)=>`<p class="meta"><b>${esc(b)}</b>${esc(rest)}</p>`;
+const ps=a=>a.map(p=>`<p>${esc(p)}</p>`).join('');
+
+/* cover */
+$('#issue').innerHTML=`<b>${esc(I.day)}</b> ${esc(I.dmy)}<br>Sports beyond the game`;
+$('#spine-d').textContent=I.date; $('#bar-d').textContent=I.date;
+const C=I.cover,cs=st[C.story];
+function overRow(){let run=0;return C.over.map(([r,v,t])=>{run+=v;const k=r==='6'?'six':r==='4'?'four':r==='Wd'?'wd':'';
+ return `<li><span class="ball ${k}">${esc(r)}</span>${/No-ball/.test(t)?'<i class="nb">nb</i>':''}<span class="run">${run}</span></li>`}).join('')}
+function strip(){let run=0;return `<ol class="strip" aria-label="The over, ball by ball">`+C.over.map(([r,v,t],i)=>{run+=v;
+ return `<li class="${r==='6'?'six':''}"><span class="n">Ball ${i+1}</span><span class="r">${esc(r)}</span><span class="t">${esc(t)}</span><span class="tot">${run}</span></li>`}).join('')+`</ol>`}
+$('#cover-main').innerHTML=`<div><h1><span class="fig">${esc(C.fig)}<svg class="ring" viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="${RING}"/></svg><span class="note" aria-hidden="true"><svg viewBox="0 0 52 22"><path d="M50,14 C36,18 20,16 6,9 M6,9 L15,3 M6,9 L13,17"/></svg>${esc(C.note)}</span></span> <span class="rest">${esc(C.rest)}</span></h1>
+<p class="deck">${esc(cs.sf)}</p>
+<div class="overbox"><p class="lab">The over, ball by ball, with the running total</p><ol class="over">${overRow()}</ol></div>
+<a class="go" href="#cover-story">Read the cover story</a></div>
+<figure class="cover-photo"><img src="img/cover.jpg" alt="Vaibhav Sooryavanshi swings through a shot, the ball in the air above him" width="678" height="848"><figcaption>${esc(cs.cap)}</figcaption></figure>`;
+$('#lines').innerHTML=C.lines.map(id=>{const s=st[id],u=ui[id];
+ return s?`<a href="#${id}">${img(s.img)}<span><span class="lab">${esc(SEC[s.sec])}</span><strong>${esc(s.hl)}</strong></span></a>`
+ :`<a href="#${id}"><span class="sw" aria-hidden="true">${u.n}</span><span><span class="lab">Unseen India No. ${u.n}</span><strong>${esc(u.hl)}</strong></span></a>`}).join('');
+
+/* live desk: drawn from data/scores.js, and drawn again whenever that file changes */
+function drawDesk(S){
+const now=Date.now();
+const fx=(D.fixtures||[]).filter(f=>+new Date(f.at)>now-3*36e5).map(f=>Object.assign({fixture:1},f));
+const coming=(S.next||[]).concat(fx).sort((a,b)=>new Date(a.at)-new Date(b.at));
+const line=m=>`${m.a.n} ${m.a.s}, ${m.b.n} ${m.b.s}`;
+const sb=m=>m.fixture?`<li class="sb"><span class="lg">${esc(m.sport)}, ${esc(m.league)}</span><span class="tm w">${esc(m.title)}</span><span class="sc"></span><span class="st">${when(m.at)}. ${esc(m.detail)}${m.to?`. <a href="#${esc(m.to)}">Read more</a>`:''}</span></li>`
+ :`<li class="sb"><span class="lg">${esc(m.sport)}, ${esc(m.league)}</span><span class="tm${m.a.w?' w':''}">${esc(m.a.n)}</span><span class="sc${m.a.w?' w':''}">${esc(m.a.s)}</span><span class="tm${m.b.w?' w':''}">${esc(m.b.n)}</span><span class="sc${m.b.w?' w':''}">${esc(m.b.s)}</span><span class="st">${m.state==='pre'?when(m.at):esc(m.status||(m.state==='in'?'Live':'Result'))+(m.state==='post'?', '+dayOf(m.at).toLowerCase():'')}</span></li>`;
+const fill=(sel,list,empty)=>{$(sel).innerHTML=list.length?list.map(sb).join(''):`<li class="none">${empty}</li>`};
+fill('#c-live',S.live||[],'Nothing is live right now.');
+fill('#c-res',S.results||[],'No results yet today.');
+fill('#c-next',coming,'Nothing scheduled in the next two days.');
+if(S.updated)$('#stamp').innerHTML=`<i></i>Scores updated ${clock(S.updated)} IST, ${fmt(S.updated,{weekday:'long',day:'numeric',month:'long'})}`;
+$('#wire').innerHTML=(D.notes||[]).map(n=>`<li><time datetime="${esc(n.at)}">${dayOf(n.at)}<span>${clock(n.at)}</span></time>${n.to?`<a href="#${esc(n.to)}">${esc(n.text)}</a>`:`<span>${esc(n.text)}</span>`}</li>`).join('');
+const tk=[];
+(S.live||[]).slice(0,3).forEach(m=>tk.push([m.status||'Live',line(m)]));
+coming.slice(0,2).forEach(m=>tk.push([(dayOf(m.at)==='Today'?'':dayOf(m.at)+' ')+clock(m.at),m.fixture?`${m.sport}: ${m.league}, ${m.title.toLowerCase()}`:`${m.a.n} v ${m.b.n}`]));
+const seen={},res=(S.results||[]);
+res.filter(m=>!seen[m.sport]&&(seen[m.sport]=1)).concat(res.filter(m=>seen[m.sport]++>1)).slice(0,4).forEach(m=>tk.push([m.status||'Result',line(m)]));
+$('#tick').innerHTML=tk.map(([a,b])=>`<li><b>${esc(a)}</b>${esc(b)}</li>`).join('');
+}
+drawDesk(S);
+let stampAt=S.updated;
+setInterval(()=>{if(document.hidden)return;
+ fetch('data/scores.js',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const i=t.indexOf('window.TSB.scores=');if(i<0)return;
+  const s=JSON.parse(t.slice(i+18).trim().replace(/;$/,''));if(s.updated&&s.updated!==stampAt){stampAt=s.updated;drawDesk(s)}}).catch(()=>{})},180000);
+
+/* cover story */
+const card=`<aside class="box"><h3>${esc(C.place)}</h3><table>${C.card.map(r=>`<tr><td>${esc(r[0])}</td><td class="v">${esc(r[1])}</td><td class="s">${esc(r[2])}</td></tr>`).join('')}</table><p class="res">${esc(C.result)}</p><h4>Top scores</h4><table class="perf">${C.perf.map(r=>`<tr><td>${esc(r[0])}</td><td class="v">${esc(r[1])}</td><td class="s">off ${esc(r[2])}</td></tr>`).join('')}</table></aside>`;
+const srcline=s=>`<p class="srcline">${s.status?`<b>${esc(s.status)}.</b> `:''}Sources: ${esc(s.src)}</p>`;
+$('#cs').innerHTML=`<h2>${esc(cs.alt||cs.hl)}</h2>${meta(SEC[cs.sec],cs.kick+'. '+cs.when)}${strip()}<div class="cs-grid"><div><div class="prose cols2 drop">${ps(cs.body)}</div>${srcline(cs)}</div>${card}</div>`;
+
+/* reels */
+const mmss=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+$('#rail').innerHTML=R.map(r=>`<article class="reel"><div class="frame"><button type="button" class="play" data-id="${esc(r.id)}" aria-label="Play reel: ${esc(r.title)}"><img src="reels/${esc(r.id)}.jpg" alt="" loading="lazy" width="540" height="960"><i><svg viewBox="0 0 11 12" aria-hidden="true"><path d="M0 0l11 6-11 6z"/></svg>${mmss(r.secs)}</i></button></div><h3>${esc(r.title)}</h3><p>${dayOf(r.date+'T12:00:00+05:30')}. ${esc(r.credit)}${r.to?`. <a href="#${esc(r.to)}">Read the story</a>`:''}</p></article>`).join('');
+const rail=$('#rail'),still=matchMedia('(prefers-reduced-motion: reduce)');
+const stopAll=keep=>document.querySelectorAll('.frame video').forEach(v=>v!==keep&&v.pause());
+rail.addEventListener('click',e=>{const b=e.target.closest('.play');if(!b)return;
+ const v=document.createElement('video'),id=b.dataset.id;
+ v.src='reels/'+id+'.mp4';v.poster='reels/'+id+'.jpg';v.controls=true;v.playsInline=true;v.preload='auto';
+ v.addEventListener('play',()=>stopAll(v));
+ b.parentNode.replaceChildren(v);v.play().catch(()=>{});v.focus({preventScroll:true})});
+const nudge=d=>rail.scrollBy({left:d*rail.clientWidth*.8,behavior:still.matches?'auto':'smooth'});
+$('#rp').addEventListener('click',()=>nudge(-1));$('#rn').addEventListener('click',()=>nudge(1));
+
+/* features */
+const [fa,fb]=I.features.map(id=>st[id]),ch=I.chess;
+$('#feats').innerHTML=`<article class="feat"><figure class="tall">${img(fa.img,fa.cap)}<figcaption>${esc(fa.cap)}</figcaption></figure><div><h2>${esc(fa.hl)}</h2>${meta(SEC[fa.sec],fa.when)}<p class="sf">${esc(fa.sf)}</p>${fa.quote?`<blockquote>“${esc(fa.quote[0])}”<cite>${esc(fa.quote[1])}</cite></blockquote>`:''}<a class="go" href="#${fa.id}">Read the story</a></div></article>
+<article class="feat flip"><figure>${img(fb.img,fb.cap)}<figcaption>${esc(fb.cap)}</figcaption></figure><div><h2>${esc(fb.hl)}</h2>${meta(SEC[fb.sec],fb.when)}<p class="sf">${esc(fb.sf)}</p>
+<div class="lead7"><span class="n">${esc(ch.lead)}</span><ul>${ch.leaders.map((n,i)=>`<li${ch.india.includes(i)?' class="in"':''}>${esc(n)}</li>`).join('')}</ul></div>
+<p class="pairs"><b>${esc(ch.round)}.</b> ${ch.pairs.map(esc).join('. ')}.</p><a class="go" href="#${fb.id}">Read the story</a></div></article>`;
+
+/* briefing */
+$('#bgrid').innerHTML=I.briefing.map((id,i)=>{const s=st[id];return `<a class="bi${i?'':' lead'}" href="#${id}">${img(s.img,s.cap)}<h3>${esc(s.hl)}</h3>${i<3?`<p class="dek">${esc(s.sf)}</p>`:''}${meta(SEC[s.sec],s.when)}</a>`}).join('');
+$('#earlier').innerHTML=I.earlier.map(id=>{const s=st[id];return `<li><a href="#${id}">${esc(s.hl)}</a><span>${esc(SEC[s.sec])}. ${esc(s.when)}</span></li>`}).join('');
+
+/* unseen india */
+const facts=u=>u.facts?`<div class="facts">${u.facts.map(f=>`<div><b>${esc(f[0])}</b><span>${esc(f[1])}</span></div>`).join('')}</div>`:'';
+const u0=I.unseen[0];
+$('#ui').innerHTML=`<div class="ui-top"><div><h2 class="big">Unseen India</h2><p class="sub">The Indian athletes you should already know. A new one every day, presented by Aditya Soni.</p>
+<div class="ui-lead"><h3>${esc(u0.hl)}</h3>${meta('No. '+u0.n,u0.name+'. '+u0.tag)}<p class="sf">${esc(u0.sf)}</p>${facts(u0)}<a class="go" href="#${u0.id}">Read No. ${u0.n}</a></div></div>
+<div class="flag" aria-hidden="true"><div class="s"><p class="no">No. ${u0.n}</p></div><div class="w"><div><p class="nm">${esc(u0.name)}</p><p class="tg">${esc(u0.tag)}</p></div></div><div class="g"><p>${u0.facts?esc(u0.facts[0][0]+' '+u0.facts[0][1]):''}</p></div></div></div>
+<div class="ui-list">${I.unseen.slice(1).map(u=>`<a href="#${u.id}"><span class="k">${u.n}</span><strong>${esc(u.hl)}</strong><span>${esc(u.name)}. ${esc(u.tag)}</span></a>`).join('')}</div>
+<details class="arch"><summary>Every earlier athlete, No. ${I.archive[0][0]} to No. ${I.archive[I.archive.length-1][0]}</summary><ol>${I.archive.map(a=>`<li><b>${a[0]}</b><div>${esc(a[1])} <span>${esc(a[2])}</span></div></li>`).join('')}</ol></details>`;
+
+/* over and out */
+const O=I.oao,cur=O.tracker.find(o=>o.now)||O.tracker[0],ov=cur.b.split('.')[0],b0=O.balls[0];
+const tcls=o=>o.now?'now':o.t==='next'?'next':o.t==='open'?'open':'done';
+$('#oao').innerHTML=`<div class="sec-head"><div><h2 class="big">Over and Out</h2><p class="sub">Vinol’s cricket series, one ball at a time: a vote on India’s World Cup XI, a googly, then a true story told over two balls.</p></div></div>
+<ol class="trk" aria-label="Over ${ov}">${O.tracker.filter(o=>o.b.split('.')[0]===ov).map(o=>`<li class="${tcls(o)}"><span class="ball">${esc(o.b)}</span><b>${esc(o.now?'This ball: '+o.ty:o.ty)}</b><span>${esc(o.tp)}</span></li>`).join('')}</ol>
+<div class="oao-grid"><div><h3 class="q">${esc(b0.hl)}</h3>${meta(b0.chip,b0.when)}${b0.clues?`<ol class="clues">${b0.clues.map(c=>`<li><span>${esc(c)}</span></li>`).join('')}</ol>`:''}<p class="after">${b0.body.map(esc).join(' ')}</p><a class="go" href="#${ballId(b0.b)}">Open ball ${esc(b0.b)}</a></div>
+<aside class="sheet"><h3>Janta Ki XI: India’s 2027 World Cup team, as voted</h3><ol>${O.xi.map(r=>`<li class="${esc(r[4])}"><b>${esc(r[0])}</b><strong>${esc(r[2])}</strong><em>${esc(r[1])}${r[3]?'. '+esc(r[3]):''}</em></li>`).join('')}</ol></aside></div>
+<div class="balls">${O.balls.slice(1).map(b=>`<a href="#${ballId(b.b)}"><span class="k">${esc(b.b)}</span><strong>${esc(b.hl)}</strong><span>${esc([b.chip,b.when.replace(/^Ball [\d.]+,?\s*/,'')].filter(Boolean).join('. '))}</span></a>`).join('')}</div>`;
+
+/* article pages */
+const mag=$('#mag'),art=$('#art'),bar=$('#bar');
+const mark=`<a href="#cover" aria-label="Back to the cover"><img class="d-only" src="img/wordmark.png" alt="The Sports Binge" width="544" height="363"><img class="n-only" src="img/wordmark-night.png" alt="The Sports Binge" width="544" height="363"></a>`;
+function page(h){
+ const s=st[h],u=ui[h],b=balls[h];let back='#briefing',body='';
+ if(s){back=h===C.story?'#cover-story':I.features.includes(h)?'#features':'#briefing';
+  const fig=s.img?`<figure class="${s.tall?'tall':''}">${img(s.img,s.cap)}<figcaption>${esc(s.cap)}</figcaption></figure>`:'';
+  body=`<h1>${esc(s.hl)}</h1><p class="sf">${esc(s.sf)}</p>${meta(SEC[s.sec],s.kick+'. '+s.when)}${h===C.story?strip():''}`+
+   (s.tall?`<div class="art-body"><div class="prose drop">${ps(s.body)}${srcline(s)}</div><div class="side">${fig}</div></div>`
+          :`${fig?`<div class="wide">${fig}</div>`:''}<div class="art-body one"><div class="prose drop">${ps(s.body)}${srcline(s)}</div></div>`)}
+ else if(u){back='#unseen-india';
+  body=`<h1>${esc(u.hl)}</h1><p class="sf">${esc(u.sf)}</p>${meta('Unseen India No. '+u.n,u.name+'. '+u.tag+'. '+u.when)}${facts(u)}<div class="art-body${u.img?'':' one'}"><div class="prose drop">${ps(u.body)}<p class="srcline">Sources: ${esc(u.src)}</p></div>${u.img?`<div class="side"><figure>${img(u.img,'Cover of Unseen India No. '+u.n)}</figure></div>`:''}</div>`}
+ else{back='#over-and-out';
+  body=`<h1>${esc(b.hl)}</h1>${meta('Over and Out',b.chip+'. '+b.when)}<div class="art-body${b.img?'':' one'}"><div class="prose">${b.clues?`<ol class="clues">${b.clues.map(c=>`<li><span>${esc(c)}</span></li>`).join('')}</ol>`:''}${ps(b.body)}<p class="srcline">Sources: ${esc(b.src)}</p></div>${b.img?`<div class="side"><figure>${img(b.img,'Cover of ball '+b.b)}</figure></div>`:''}</div>`}
+ const more=I.features.concat(I.briefing,[C.story]).filter(id=>id!==h).slice(0,6);
+ return `<div class="wrap"><div class="art-top">${mark}<a class="go" href="${back}">Back to the issue</a></div><div class="art-in">${body}<div class="more"><h3>More in this issue</h3><ul>${more.map(id=>`<li><a href="#${id}">${esc(st[id].hl)}</a></li>`).join('')}</ul></div></div></div>`}
+function route(){
+ let h='';try{h=decodeURIComponent(location.hash.slice(1))}catch(e){}
+ if(st[h]||ui[h]||balls[h]){stopAll();mag.hidden=true;art.hidden=false;art.innerHTML=page(h);bar.classList.remove('on');scrollTo(0,0);return}
+ const was=mag.hidden;art.hidden=true;mag.hidden=false;
+ const t=h&&document.getElementById(h);
+ if(t&&was)t.scrollIntoView();else if(was)scrollTo(0,0)}
+addEventListener('hashchange',route);route();
+if('IntersectionObserver' in window)new IntersectionObserver(([e])=>bar.classList.toggle('on',!e.isIntersecting&&!mag.hidden&&e.boundingClientRect.top<0)).observe($('#plate'));
+})();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+# The Sports Binge magazine
+
+The online magazine for @thesportsbinge: a daily cover story, a live desk with scores in Indian time,
+the page's reels, features, a briefing, Unseen India and Over and Out. It is a static site with no build
+step and no server. `index.html` draws whatever the four files in `data/` say.
+
+| File | What it holds | How it changes |
+|---|---|---|
+| `data/scores.js` | Live scores, results and fixtures for the sports the page covers | Written by `tools/update-live.mjs`. Never by hand |
+| `data/desk.js` | "As it happened" lines, and fixtures the feeds do not carry (chess and so on) | By hand, newest first |
+| `data/reels.js` | The reels rail, newest first. The files are in `reels/` | By hand, one line per reel |
+| `data/issue.js` | The day's issue: cover, stories, Unseen India, Over and Out | By hand, once a day |
+
+## How it goes live
+
+`.github/workflows/magazine-pages.yml` publishes this folder on GitHub Pages. It runs every 10 minutes,
+on every push to `main` that touches `magazine/`, and on demand from the Actions tab. Each run:
+
+1. re-reads the scores with the newsroom's own feed code (`lib/feeds.js`, ESPN) and rewrites `data/scores.js`
+   in the build only. Nothing is committed back, so the job never sets off a Vercel build;
+2. copies `index.html`, `data/`, `img/` and `reels/` into the site and adds the link-preview tags;
+3. deploys it.
+
+If every feed is down the run fails and the site keeps its last good scores. A page that is open re-reads
+`data/scores.js` every 3 minutes, so readers see new scores without reloading.
+
+One-time setup: **Settings > Pages > Build and deployment > Source: "GitHub Actions"**. Until that is set, each run
+ends with a warning and publishes nothing.
+GitHub can start scheduled runs a few minutes late, and it pauses schedules in a repo with no commits for 60 days.
+
+## Updating it
+
+- **Scores by hand:** `node magazine/tools/update-live.mjs` (about 20 seconds, no install needed).
+- **A line on the live desk:** add to `notes` in `data/desk.js`:
+  `{"at":"<ISO time, UTC>","text":"One sentence, as on the card.","to":"<story id, or leave out>"}`.
+- **A reel:** compress it and its cover to 540x960, then add a first line to `data/reels.js`.
+  ```
+  ffmpeg -i reel.mp4 -vf scale=540:960 -c:v libx264 -preset veryfast -crf 25 -pix_fmt yuv420p -r 30 -c:a aac -b:a 64k -movflags +faststart magazine/reels/<id>.mp4
+  ffmpeg -i cover.jpg -vf scale=540:960 -q:v 5 magazine/reels/<id>.jpg
+  ```
+  `{"id":"<id>","date":"YYYY-MM-DD","title":"…","secs":12,"to":"<story id>","credit":"Video: …"}` with `<id>` = `YYYY-MM-DD-short-name`.
+  Keep about the newest 12 and delete the files of the ones that drop off. Each reel is about 1 MB, and deleted
+  files stay in git history, so if the rail turns over every day the videos should move out of the repo
+  (release assets or a file host) within a few months.
+- **A new day's issue:** edit `data/issue.js`: `date`, `day`, `dmy`, the `cover` block, `features`, `briefing`,
+  `earlier`, and the new stories at the top of `stories` (id, sec, kick, hl, when, sf, img, cap, body[], status, src).
+  Photos go in `img/`. Only verified facts, with the status and source on every story.
+- **The design:** edit the parts in `src/`, then rebuild the page:
+  `cd magazine/src && { cat head.html style.css body.html render.js; printf '\n</script>\n</body>\n</html>\n'; } > ../index.html`
+
+## What goes on the site
+
+Only posts that went out or are cleared to go out. Reported, Developing and Unverified stories wait for the
+editor's go, the same as on Instagram.
