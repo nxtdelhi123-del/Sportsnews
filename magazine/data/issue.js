@@ -104,6 +104,7 @@ window.TSB.issue={
  ],
  "chess": {
   "lead": "10/13",
+  "note": "unbeaten",
   "leaders": [
    "V Pranav"
   ],
