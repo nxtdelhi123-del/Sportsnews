@@ -1,318 +1,65 @@
 // Written by tools/update-live.mjs. Do not edit by hand: run the script again.
 window.TSB=window.TSB||{};
-window.TSB.scores={
- "updated": "2026-12-28T08:13:34.037Z",
- "source": "ESPN",
- "live": [
-  {
-   "id": "1528713",
-   "sport": "Cricket",
-   "league": "New Zealand tour of Australia 2026/27",
-   "at": "2026-12-25T23:00:00Z",
-   "state": "in",
-   "status": "Stumps",
-   "a": {
-    "n": "Australia",
-    "s": "228",
-    "w": false
-   },
-   "b": {
-    "n": "New Zealand",
-    "s": "346/7 (136 ov)",
-    "w": false
-   }
-  },
-  {
-   "id": "1525672",
-   "sport": "Cricket",
-   "league": "England tour of South Africa 2026/27",
-   "at": "2026-12-26T08:00:00Z",
-   "state": "in",
-   "status": "",
-   "a": {
-    "n": "South Africa",
-    "s": "247 & 92/2 (24.5 ov)",
-    "w": false
-   },
-   "b": {
-    "n": "England",
-    "s": "267",
-    "w": false
-   }
-  }
- ],
- "results": [
-  {
-   "id": "2620650",
-   "sport": "Cricket",
-   "league": "Australian Big Bash League",
-   "at": "2026-12-27T08:15:00.000Z",
-   "state": "post",
-   "status": "FT",
-   "a": {
-    "n": "Sydney Thunder",
-    "s": "176",
-    "w": true
-   },
-   "b": {
-    "n": "Melbourne Renegades",
-    "s": "141",
-    "w": false
-   }
-  },
-  {
-   "id": "401878735",
-   "sport": "Football",
-   "league": "Premier League",
-   "at": "2026-12-27T19:00Z",
-   "state": "post",
-   "status": "FT",
-   "a": {
-    "n": "Crystal Palace",
-    "s": "1",
-    "w": false
-   },
-   "b": {
-    "n": "Arsenal",
-    "s": "1",
-    "w": false
-   }
-  },
-  {
-   "id": "401879195",
-   "sport": "Football",
-   "league": "Premier League",
-   "at": "2026-12-27T16:30Z",
-   "state": "post",
-   "status": "FT",
-   "a": {
-    "n": "Manchester United",
-    "s": "2",
-    "w": true
-   },
-   "b": {
-    "n": "Nottingham Forest",
-    "s": "0",
-    "w": false
-   }
-  },
-  {
-   "id": "401912622",
-   "sport": "Football",
-   "league": "AFC Champions League Elite",
-   "at": "2026-12-27T16:00Z",
-   "state": "post",
-   "status": "FT",
-   "a": {
-    "n": "Al Nassr",
-    "s": "1",
-    "w": false
-   },
-   "b": {
-    "n": "Al Wasl",
-    "s": "2",
-    "w": true
-   }
-  },
-  {
-   "id": "401910205",
-   "sport": "Basketball",
-   "league": "NBA",
-   "at": "2026-12-28T02:00Z",
-   "state": "post",
-   "status": "Final",
-   "a": {
-    "n": "Philadelphia 76ers",
-    "s": "119",
-    "w": true
-   },
-   "b": {
-    "n": "LA Clippers",
-    "s": "117",
-    "w": false
-   }
-  },
-  {
-   "id": "401910206",
-   "sport": "Basketball",
-   "league": "NBA",
-   "at": "2026-12-28T02:00Z",
-   "state": "post",
-   "status": "Final",
-   "a": {
-    "n": "Memphis Grizzlies",
-    "s": "98",
-    "w": false
-   },
-   "b": {
-    "n": "Los Angeles Lakers",
-    "s": "110",
-    "w": true
-   }
-  },
-  {
-   "id": "401910204",
-   "sport": "Basketball",
-   "league": "NBA",
-   "at": "2026-12-28T01:30Z",
-   "state": "post",
-   "status": "Final",
-   "a": {
-    "n": "Minnesota Timberwolves",
-    "s": "104",
-    "w": false
-   },
-   "b": {
-    "n": "Golden State Warriors",
-    "s": "105",
-    "w": true
-   }
-  }
- ],
- "next": [
-  {
-   "id": "1545512",
-   "sport": "Cricket",
-   "league": "Big Bash League",
-   "at": "2026-12-28T08:15:00Z",
-   "state": "pre",
-   "status": "",
-   "a": {
-    "n": "Brisbane Heat",
-    "s": "",
-    "w": false
-   },
-   "b": {
-    "n": "Adelaide Strikers",
-    "s": "",
-    "w": false
-   }
-  },
-  {
-   "id": "2620652",
-   "sport": "Cricket",
-   "league": "Australian Big Bash League",
-   "at": "2026-12-29T08:15:00.000Z",
-   "state": "pre",
-   "status": "",
-   "a": {
-    "n": "Hobart Hurricanes",
-    "s": "",
-    "w": false
-   },
-   "b": {
-    "n": "Melbourne Stars",
-    "s": "",
-    "w": false
-   }
-  },
-  {
-   "id": "401879190",
-   "sport": "Football",
-   "league": "Premier League",
-   "at": "2026-12-29T19:30Z",
-   "state": "pre",
-   "status": "",
-   "a": {
-    "n": "Hull City",
-    "s": "",
-    "w": false
-   },
-   "b": {
-    "n": "Leeds United",
-    "s": "",
-    "w": false
-   }
-  },
-  {
-   "id": "401879186",
-   "sport": "Football",
-   "league": "Premier League",
-   "at": "2026-12-29T19:30Z",
-   "state": "pre",
-   "status": "",
-   "a": {
-    "n": "Tottenham Hotspur",
-    "s": "",
-    "w": false
-   },
-   "b": {
-    "n": "Brighton & Hove Albion",
-    "s": "",
-    "w": false
-   }
-  },
-  {
-   "id": "401879192",
-   "sport": "Football",
-   "league": "Premier League",
-   "at": "2026-12-29T20:15Z",
-   "state": "pre",
-   "status": "",
-   "a": {
-    "n": "Everton",
-    "s": "",
-    "w": false
-   },
-   "b": {
-    "n": "Manchester City",
-    "s": "",
-    "w": false
-   }
-  },
-  {
-   "id": "401910207",
-   "sport": "Basketball",
-   "league": "NBA",
-   "at": "2026-12-29T00:30Z",
-   "state": "pre",
-   "status": "",
-   "a": {
-    "n": "New Orleans Pelicans",
-    "s": "",
-    "w": false
-   },
-   "b": {
-    "n": "Toronto Raptors",
-    "s": "",
-    "w": false
-   }
-  },
-  {
-   "id": "401910208",
-   "sport": "Basketball",
-   "league": "NBA",
-   "at": "2026-12-29T01:00Z",
-   "state": "pre",
-   "status": "",
-   "a": {
-    "n": "Cleveland Cavaliers",
-    "s": "",
-    "w": false
-   },
-   "b": {
-    "n": "Boston Celtics",
-    "s": "",
-    "w": false
-   }
-  },
-  {
-   "id": "401910209",
-   "sport": "Basketball",
-   "league": "NBA",
-   "at": "2026-12-29T02:00Z",
-   "state": "pre",
-   "status": "",
-   "a": {
-    "n": "Golden State Warriors",
-    "s": "",
-    "w": false
-   },
-   "b": {
-    "n": "Phoenix Suns",
-    "s": "",
-    "w": false
-   }
-  }
- ]
-};
+window.TSB.scores={"updated":"2026-12-28T08:40:57.260Z","source":"ESPN",
+"live":[
+{"id":"1528713","sport":"Cricket","league":"New Zealand tour of Australia 2026/27","at":"2026-12-25T23:00:00Z","state":"in","status":"Stumps","a":{"n":"Australia","s":"228","w":false},"b":{"n":"New Zealand","s":"346/7 (136 ov)","w":false},"p":"cricket","pr":9600},
+{"id":"1525672","sport":"Cricket","league":"England tour of South Africa 2026/27","at":"2026-12-26T08:00:00Z","state":"in","status":"","a":{"n":"South Africa","s":"247 & 130/2 (30.3 ov)","w":false},"b":{"n":"England","s":"267","w":false},"p":"cricket","pr":9600},
+{"id":"1545512","sport":"Cricket","league":"Big Bash League","at":"2026-12-28T08:15:00Z","state":"in","status":"","a":{"n":"Brisbane Heat","s":"41/2 (5.4/20 ov)","w":false},"b":{"n":"Adelaide Strikers","s":"","w":false},"p":"cricket","pr":9600}
+],
+"results":[
+{"id":"2620650","sport":"Cricket","league":"Australian Big Bash League","at":"2026-12-27T08:15:00.000Z","state":"post","status":"FT","a":{"n":"Sydney Thunder","s":"176","w":true},"b":{"n":"Melbourne Renegades","s":"141","w":false},"p":"","pr":6000},
+{"id":"401878735","sport":"Football","league":"Premier League","at":"2026-12-27T19:00Z","state":"post","status":"FT","a":{"n":"Crystal Palace","s":"1","w":false},"b":{"n":"Arsenal","s":"1","w":false},"p":"soccer/eng.1","pr":9999},
+{"id":"401879195","sport":"Football","league":"Premier League","at":"2026-12-27T16:30Z","state":"post","status":"FT","a":{"n":"Manchester United","s":"2","w":true},"b":{"n":"Nottingham Forest","s":"0","w":false},"p":"soccer/eng.1","pr":9999},
+{"id":"401912622","sport":"Football","league":"AFC Champions League Elite","at":"2026-12-27T16:00Z","state":"post","status":"FT","a":{"n":"Al Nassr","s":"1","w":false},"b":{"n":"Al Wasl","s":"2","w":true},"p":"soccer/afc.champions","pr":9934},
+{"id":"401910205","sport":"Basketball","league":"NBA","at":"2026-12-28T02:00Z","state":"post","status":"Final","a":{"n":"Philadelphia 76ers","s":"119","w":true},"b":{"n":"LA Clippers","s":"117","w":false},"p":"basketball/nba","pr":9927},
+{"id":"401910206","sport":"Basketball","league":"NBA","at":"2026-12-28T02:00Z","state":"post","status":"Final","a":{"n":"Memphis Grizzlies","s":"98","w":false},"b":{"n":"Los Angeles Lakers","s":"110","w":true},"p":"basketball/nba","pr":9927},
+{"id":"401910204","sport":"Basketball","league":"NBA","at":"2026-12-28T01:30Z","state":"post","status":"Final","a":{"n":"Minnesota Timberwolves","s":"104","w":false},"b":{"n":"Golden State Warriors","s":"105","w":true},"p":"basketball/nba","pr":9927}
+],
+"next":[
+{"id":"2620652","sport":"Cricket","league":"Australian Big Bash League","at":"2026-12-29T08:15:00.000Z","state":"pre","status":"","a":{"n":"Hobart Hurricanes","s":"","w":false},"b":{"n":"Melbourne Stars","s":"","w":false},"p":"","pr":6000},
+{"id":"401879190","sport":"Football","league":"Premier League","at":"2026-12-29T19:30Z","state":"pre","status":"","a":{"n":"Hull City","s":"","w":false},"b":{"n":"Leeds United","s":"","w":false},"p":"soccer/eng.1","pr":9999},
+{"id":"401879186","sport":"Football","league":"Premier League","at":"2026-12-29T19:30Z","state":"pre","status":"","a":{"n":"Tottenham Hotspur","s":"","w":false},"b":{"n":"Brighton & Hove Albion","s":"","w":false},"p":"soccer/eng.1","pr":9999},
+{"id":"401879192","sport":"Football","league":"Premier League","at":"2026-12-29T20:15Z","state":"pre","status":"","a":{"n":"Everton","s":"","w":false},"b":{"n":"Manchester City","s":"","w":false},"p":"soccer/eng.1","pr":9999},
+{"id":"401910207","sport":"Basketball","league":"NBA","at":"2026-12-29T00:30Z","state":"pre","status":"","a":{"n":"New Orleans Pelicans","s":"","w":false},"b":{"n":"Toronto Raptors","s":"","w":false},"p":"basketball/nba","pr":9927},
+{"id":"401910208","sport":"Basketball","league":"NBA","at":"2026-12-29T01:00Z","state":"pre","status":"","a":{"n":"Cleveland Cavaliers","s":"","w":false},"b":{"n":"Boston Celtics","s":"","w":false},"p":"basketball/nba","pr":9927},
+{"id":"401910209","sport":"Basketball","league":"NBA","at":"2026-12-29T02:00Z","state":"pre","status":"","a":{"n":"Golden State Warriors","s":"","w":false},"b":{"n":"Phoenix Suns","s":"","w":false},"p":"basketball/nba","pr":9927}
+],
+"pool":[
+{"id":"1528713","sport":"Cricket","league":"New Zealand tour of Australia 2026/27","at":"2026-12-25T23:00:00Z","state":"in","status":"Stumps","a":{"n":"Australia","s":"228","w":false},"b":{"n":"New Zealand","s":"346/7 (136 ov)","w":false},"p":"cricket","pr":9600},
+{"id":"1525672","sport":"Cricket","league":"England tour of South Africa 2026/27","at":"2026-12-26T08:00:00Z","state":"in","status":"","a":{"n":"South Africa","s":"247 & 130/2 (30.3 ov)","w":false},"b":{"n":"England","s":"267","w":false},"p":"cricket","pr":9600},
+{"id":"1545512","sport":"Cricket","league":"Big Bash League","at":"2026-12-28T08:15:00Z","state":"in","status":"","a":{"n":"Brisbane Heat","s":"41/2 (5.4/20 ov)","w":false},"b":{"n":"Adelaide Strikers","s":"","w":false},"p":"cricket","pr":9600},
+{"id":"401910207","sport":"Basketball","league":"NBA","at":"2026-12-29T00:30Z","state":"pre","status":"","a":{"n":"New Orleans Pelicans","s":"","w":false},"b":{"n":"Toronto Raptors","s":"","w":false},"p":"basketball/nba","pr":9927},
+{"id":"401910208","sport":"Basketball","league":"NBA","at":"2026-12-29T01:00Z","state":"pre","status":"","a":{"n":"Cleveland Cavaliers","s":"","w":false},"b":{"n":"Boston Celtics","s":"","w":false},"p":"basketball/nba","pr":9927},
+{"id":"401910209","sport":"Basketball","league":"NBA","at":"2026-12-29T02:00Z","state":"pre","status":"","a":{"n":"Golden State Warriors","s":"","w":false},"b":{"n":"Phoenix Suns","s":"","w":false},"p":"basketball/nba","pr":9927},
+{"id":"401910210","sport":"Basketball","league":"NBA","at":"2026-12-29T03:30Z","state":"pre","status":"","a":{"n":"Minnesota Timberwolves","s":"","w":false},"b":{"n":"Denver Nuggets","s":"","w":false},"p":"basketball/nba","pr":9927},
+{"id":"2620652","sport":"Cricket","league":"Australian Big Bash League","at":"2026-12-29T08:15:00.000Z","state":"pre","status":"","a":{"n":"Hobart Hurricanes","s":"","w":false},"b":{"n":"Melbourne Stars","s":"","w":false},"p":"","pr":6000},
+{"id":"401879190","sport":"Football","league":"Premier League","at":"2026-12-29T19:30Z","state":"pre","status":"","a":{"n":"Hull City","s":"","w":false},"b":{"n":"Leeds United","s":"","w":false},"p":"soccer/eng.1","pr":9999},
+{"id":"401879186","sport":"Football","league":"Premier League","at":"2026-12-29T19:30Z","state":"pre","status":"","a":{"n":"Tottenham Hotspur","s":"","w":false},"b":{"n":"Brighton & Hove Albion","s":"","w":false},"p":"soccer/eng.1","pr":9999},
+{"id":"401879192","sport":"Football","league":"Premier League","at":"2026-12-29T20:15Z","state":"pre","status":"","a":{"n":"Everton","s":"","w":false},"b":{"n":"Manchester City","s":"","w":false},"p":"soccer/eng.1","pr":9999},
+{"id":"401910211","sport":"Basketball","league":"NBA","at":"2026-12-30T00:00Z","state":"pre","status":"","a":{"n":"Chicago Bulls","s":"","w":false},"b":{"n":"Atlanta Hawks","s":"","w":false},"p":"basketball/nba","pr":9927},
+{"id":"401910212","sport":"Basketball","league":"NBA","at":"2026-12-30T00:00Z","state":"pre","status":"","a":{"n":"Orlando Magic","s":"","w":false},"b":{"n":"Charlotte Hornets","s":"","w":false},"p":"basketball/nba","pr":9927},
+{"id":"401910213","sport":"Basketball","league":"NBA","at":"2026-12-30T00:00Z","state":"pre","status":"","a":{"n":"LA Clippers","s":"","w":false},"b":{"n":"Indiana Pacers","s":"","w":false},"p":"basketball/nba","pr":9927},
+{"id":"401910214","sport":"Basketball","league":"NBA","at":"2026-12-30T01:00Z","state":"pre","status":"","a":{"n":"Miami Heat","s":"","w":false},"b":{"n":"Dallas Mavericks","s":"","w":false},"p":"basketball/nba","pr":9927},
+{"id":"401910215","sport":"Basketball","league":"NBA","at":"2026-12-30T01:00Z","state":"pre","status":"","a":{"n":"San Antonio Spurs","s":"","w":false},"b":{"n":"Memphis Grizzlies","s":"","w":false},"p":"basketball/nba","pr":9927},
+{"id":"401910216","sport":"Basketball","league":"NBA","at":"2026-12-30T01:00Z","state":"pre","status":"","a":{"n":"Milwaukee Bucks","s":"","w":false},"b":{"n":"Oklahoma City Thunder","s":"","w":false},"p":"basketball/nba","pr":9927},
+{"id":"401910217","sport":"Basketball","league":"NBA","at":"2026-12-30T03:00Z","state":"pre","status":"","a":{"n":"Brooklyn Nets","s":"","w":false},"b":{"n":"Portland Trail Blazers","s":"","w":false},"p":"basketball/nba","pr":9927},
+{"id":"401910218","sport":"Basketball","league":"NBA","at":"2026-12-30T03:00Z","state":"pre","status":"","a":{"n":"Philadelphia 76ers","s":"","w":false},"b":{"n":"Sacramento Kings","s":"","w":false},"p":"basketball/nba","pr":9927},
+{"id":"401910219","sport":"Basketball","league":"NBA","at":"2026-12-30T03:30Z","state":"pre","status":"","a":{"n":"Houston Rockets","s":"","w":false},"b":{"n":"Los Angeles Lakers","s":"","w":false},"p":"basketball/nba","pr":9927},
+{"id":"401910205","sport":"Basketball","league":"NBA","at":"2026-12-28T02:00Z","state":"post","status":"Final","a":{"n":"Philadelphia 76ers","s":"119","w":true},"b":{"n":"LA Clippers","s":"117","w":false},"p":"basketball/nba","pr":9927},
+{"id":"401910206","sport":"Basketball","league":"NBA","at":"2026-12-28T02:00Z","state":"post","status":"Final","a":{"n":"Memphis Grizzlies","s":"98","w":false},"b":{"n":"Los Angeles Lakers","s":"110","w":true},"p":"basketball/nba","pr":9927},
+{"id":"401910204","sport":"Basketball","league":"NBA","at":"2026-12-28T01:30Z","state":"post","status":"Final","a":{"n":"Minnesota Timberwolves","s":"104","w":false},"b":{"n":"Golden State Warriors","s":"105","w":true},"p":"basketball/nba","pr":9927},
+{"id":"401910203","sport":"Basketball","league":"NBA","at":"2026-12-28T01:00Z","state":"post","status":"Final","a":{"n":"Indiana Pacers","s":"102","w":false},"b":{"n":"Denver Nuggets","s":"125","w":true},"p":"basketball/nba","pr":9927},
+{"id":"401910201","sport":"Basketball","league":"NBA","at":"2026-12-28T00:00Z","state":"post","status":"Final","a":{"n":"Portland Trail Blazers","s":"97","w":false},"b":{"n":"Detroit Pistons","s":"104","w":true},"p":"basketball/nba","pr":9927},
+{"id":"401910202","sport":"Basketball","league":"NBA","at":"2026-12-28T00:00Z","state":"post","status":"Final","a":{"n":"Atlanta Hawks","s":"96","w":false},"b":{"n":"San Antonio Spurs","s":"132","w":true},"p":"basketball/nba","pr":9927},
+{"id":"401910196","sport":"Basketball","league":"NBA","at":"2026-12-27T23:00Z","state":"post","status":"Final","a":{"n":"Washington Wizards","s":"104","w":false},"b":{"n":"Cleveland Cavaliers","s":"123","w":true},"p":"basketball/nba","pr":9927},
+{"id":"401910197","sport":"Basketball","league":"NBA","at":"2026-12-27T23:00Z","state":"post","status":"Final","a":{"n":"Charlotte Hornets","s":"129","w":true},"b":{"n":"Miami Heat","s":"123","w":false},"p":"basketball/nba","pr":9927},
+{"id":"401910198","sport":"Basketball","league":"NBA","at":"2026-12-27T23:00Z","state":"post","status":"Final","a":{"n":"Brooklyn Nets","s":"106","w":false},"b":{"n":"New York Knicks","s":"115","w":true},"p":"basketball/nba","pr":9927},
+{"id":"401910199","sport":"Basketball","league":"NBA","at":"2026-12-27T23:00Z","state":"post","status":"Final","a":{"n":"Milwaukee Bucks","s":"92","w":false},"b":{"n":"Orlando Magic","s":"113","w":true},"p":"basketball/nba","pr":9927},
+{"id":"401910200","sport":"Basketball","league":"NBA","at":"2026-12-27T23:00Z","state":"post","status":"Final","a":{"n":"Utah Jazz","s":"122","w":true},"b":{"n":"Sacramento Kings","s":"117","w":false},"p":"basketball/nba","pr":9927},
+{"id":"401910195","sport":"Basketball","league":"NBA","at":"2026-12-27T20:30Z","state":"post","status":"Final","a":{"n":"Oklahoma City Thunder","s":"119","w":true},"b":{"n":"Houston Rockets","s":"102","w":false},"p":"basketball/nba","pr":9927},
+{"id":"401878735","sport":"Football","league":"Premier League","at":"2026-12-27T19:00Z","state":"post","status":"FT","a":{"n":"Crystal Palace","s":"1","w":false},"b":{"n":"Arsenal","s":"1","w":false},"p":"soccer/eng.1","pr":9999},
+{"id":"401879195","sport":"Football","league":"Premier League","at":"2026-12-27T16:30Z","state":"post","status":"FT","a":{"n":"Manchester United","s":"2","w":true},"b":{"n":"Nottingham Forest","s":"0","w":false},"p":"soccer/eng.1","pr":9999},
+{"id":"401912622","sport":"Football","league":"AFC Champions League Elite","at":"2026-12-27T16:00Z","state":"post","status":"FT","a":{"n":"Al Nassr","s":"1","w":false},"b":{"n":"Al Wasl","s":"2","w":true},"p":"soccer/afc.champions","pr":9934},
+{"id":"401878736","sport":"Football","league":"Premier League","at":"2026-12-27T14:00Z","state":"post","status":"FT","a":{"n":"Coventry City","s":"1","w":false},"b":{"n":"Chelsea","s":"3","w":true},"p":"soccer/eng.1","pr":9999},
+{"id":"2620650","sport":"Cricket","league":"Australian Big Bash League","at":"2026-12-27T08:15:00.000Z","state":"post","status":"FT","a":{"n":"Sydney Thunder","s":"176","w":true},"b":{"n":"Melbourne Renegades","s":"141","w":false},"p":"","pr":6000}
+]};

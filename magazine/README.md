@@ -13,20 +13,38 @@ step and no server. `index.html` draws whatever the four files in `data/` say.
 
 ## How it goes live
 
-`.github/workflows/magazine-pages.yml` publishes this folder on GitHub Pages. It runs every 10 minutes,
-on every push to `main` that touches `magazine/`, and on demand from the Actions tab. Each run:
+`.github/workflows/magazine-pages.yml` publishes this folder on GitHub Pages. It runs on a schedule, on every
+push to `main` that touches `magazine/` or `lib/*.js`, and on demand (Actions > Magazine > Run workflow). Each run:
 
-1. re-reads the scores with the newsroom's own feed code (`lib/feeds.js`, ESPN) and rewrites `data/scores.js`
-   in the build only. Nothing is committed back, so the job never sets off a Vercel build;
-2. copies `index.html`, `data/`, `img/` and `reels/` into the site and adds the link-preview tags;
+1. rebuilds `data/scores.js` with the newsroom's own feed code (`lib/feeds.js`, ESPN), in the build only.
+   Nothing is committed back, so the job never sets off a Vercel build;
+2. puts the site together with `tools/build-site.mjs`: the page, `data/`, `img/`, `reels/`, plus `live.js`,
+   `derive.js` and the ESPN parsers from `lib/` that `live.js` uses, and the link-preview tags;
 3. deploys it.
 
-If every feed is down the run fails and the site keeps its last good scores. A page that is open re-reads
-`data/scores.js` every 3 minutes, so readers see new scores without reloading.
+If every feed is down the run fails and the site keeps its last good scores.
 
 One-time setup: **Settings > Pages > Build and deployment > Source: "GitHub Actions"**. Until that is set, each run
 ends with a warning and publishes nothing.
-GitHub can start scheduled runs a few minutes late, and it pauses schedules in a repo with no commits for 60 days.
+
+## How the scores stay live
+
+Two layers, so the page does not depend on GitHub's timer:
+
+- **In the reader's browser, every minute.** `data/scores.js` carries a `pool`: every match that could be on
+  the desk in the next two days. `live.js` asks ESPN directly (it allows any site to read it) for the
+  competitions that have a match on or starting within 15 minutes, updates those lines, and re-cuts the three
+  columns with `derive.js`. The stamp then reads "Live scores, checked 2:15 PM IST". Nothing is fetched when
+  no match is on or the tab is in the background.
+- **The workflow, whenever it runs.** It refreshes which matches are in the pool. The schedule asks for every
+  10 minutes, but GitHub starts scheduled runs when it has room, which on this repo has meant every few hours,
+  and it pauses schedules in a repo with no commits for 60 days. A page that is open re-reads `data/scores.js`
+  every 3 minutes and picks up a new one.
+
+Matches from sources a browser cannot read (TheSportsDB) have no live layer: they change when the workflow runs.
+
+To try the built site on your machine: `node magazine/tools/build-site.mjs /tmp/site && python3 -m http.server -d /tmp/site`.
+Opening `magazine/index.html` as it is in the repo shows the page without the live layer.
 
 ## Updating it
 

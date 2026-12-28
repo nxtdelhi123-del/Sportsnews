@@ -1,7 +1,10 @@
 # Publishes the Sports Binge magazine (the magazine/ folder) on GitHub Pages.
-# Every run re-reads the live scores with the newsroom's own feed code (lib/feeds.js) and deploys
-# the result. Nothing is committed back to the repo, so this job never sets off a Vercel build.
-# GitHub can start scheduled runs a few minutes late.
+# Every run rebuilds data/scores.js with the newsroom's own feed code (lib/feeds.js) and deploys the
+# result. Nothing is committed back to the repo, so this job never sets off a Vercel build.
+# The schedule asks for every 10 minutes, but GitHub starts scheduled runs when it has room: on this
+# repo that has meant every few hours. That is fine, because the page itself asks ESPN for live
+# scores once a minute (magazine/live.js); this job only keeps the list of matches current.
+# To run it now: Actions > Magazine > Run workflow.
 # One-time setup: Settings > Pages > Build and deployment > Source: "GitHub Actions".
 name: Magazine
 on:
@@ -12,6 +15,7 @@ on:
     branches: [main]
     paths:
       - 'magazine/**'
+      - 'lib/*.js'
       - '.github/workflows/magazine-pages.yml'
 permissions:
   contents: read
@@ -52,14 +56,11 @@ jobs:
       # If every feed is down this step fails and the site keeps its last good scores.
       - name: Refresh the live scores
         run: node magazine/tools/update-live.mjs
+      # The page, its data and media, plus the parsers live.js needs for in-browser live scores.
       - name: Put the site together
         env:
           BASE_URL: ${{ needs.ready.outputs.base_url }}
-        run: |
-          mkdir _site
-          cp -r magazine/index.html magazine/data magazine/img magazine/reels _site/
-          # Link previews (WhatsApp and others) need the full address of the cover photo.
-          sed -i "s|<!--share-->|<meta property=\"og:url\" content=\"${BASE_URL}/\"><meta property=\"og:image\" content=\"${BASE_URL}/img/cover.jpg\"><meta name=\"twitter:card\" content=\"summary_large_image\">|" _site/index.html
+        run: node magazine/tools/build-site.mjs _site "$BASE_URL"
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
