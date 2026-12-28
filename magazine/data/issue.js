@@ -103,24 +103,18 @@ window.TSB.issue={
   "world-rapid-final-day"
  ],
  "chess": {
-  "lead": "7/9",
+  "lead": "10/13",
   "leaders": [
-   "Arjun Erigaisi",
-   "R Praggnanandhaa",
-   "Magnus Carlsen",
-   "Fabiano Caruana",
-   "Marc’Andria Maurizzi",
-   "Khagan Ahmad"
+   "V Pranav"
   ],
   "india": [
-   0,
-   1
+   0
   ],
-  "round": "Round 10, 4:35 PM IST",
+  "round": "Final ranking",
   "pairs": [
-   "Arjun v Khagan Ahmad",
-   "Praggnanandhaa v Caruana",
-   "Maurizzi v Carlsen"
+   "Six players on 9.5, Carlsen second on tiebreak",
+   "Praggnanandhaa 9",
+   "Arjun Erigaisi 8.5"
   ]
  },
  "briefing": [
@@ -193,19 +187,20 @@ window.TSB.issue={
    "id": "world-rapid-final-day",
    "sec": "chess",
    "kick": "World Rapid, Istanbul",
-   "hl": "Two Indians share the world lead.",
-   "when": "Standings after round 9. The final day is Monday 28 Dec",
-   "sf": "Arjun Erigaisi and R Praggnanandhaa go into the final day of the World Rapid in Istanbul sharing the lead on 7/9.",
-   "img": "world-rapid",
-   "cap": "R Praggnanandhaa, right (file). Picture: FIDE",
+   "hl": "V Pranav is world rapid champion.",
+   "when": "Monday night, 28 Dec",
+   "sf": "The 20-year-old beat R Praggnanandhaa in the last round to finish unbeaten on 10/13, half a point clear of a group led by Magnus Carlsen.",
+   "img": "pranav",
+   "cap": "V Pranav, right, at the Global Chess League, Sept 2026 (file). Picture: Global Chess League via FIDE",
    "body": [
-    "Six players are tied on 7/9: Arjun, Praggnanandhaa, Magnus Carlsen, Fabiano Caruana, Marc’Andria Maurizzi and the 15-year-old IM Khagan Ahmad.",
-    "In round 9, Carlsen “narrowly escaped defeat” against Praggnanandhaa, FIDE says. The game ended in a draw.",
-    "Round 10 starts at 4:35 PM IST: Arjun v Khagan Ahmad, Praggnanandhaa v Caruana, Maurizzi v Carlsen. Four Open rounds are played today.",
-    "V Pranav is half a point back on 6.5. In the women’s event, Koneru Humpy is half a point behind Kateryna Lagno, who has 7/8, with three rounds left."
+    "Four players went into the 13th and last round level on 9: Pranav, Praggnanandhaa, Magnus Carlsen and Nodirbek Abdusattorov. Pranav had the white pieces against Praggnanandhaa and won. Carlsen and Abdusattorov drew on the top board.",
+    "Pranav did not lose a game in Istanbul: seven wins and six draws. He won his last three, against Ruslan Ponomariov, Bu Xiangzhi and Praggnanandhaa. He started as the 45th seed, with a rapid rating of 2594.",
+    "Six players finished half a point behind on 9.5. Carlsen is second and Alexey Sarana third on tiebreak, ahead of Abdusattorov, Fabiano Caruana, Levon Aronian and Anish Giri.",
+    "Praggnanandhaa ended on 9. Arjun Erigaisi, who shared the lead with him going into the final day, lost to Giri in the last round and ended on 8.5.",
+    "Pranav is the second Indian to win the open title, after Viswanathan Anand. In the women’s event, Lei Tingjie won the title on 9/11 and Koneru Humpy finished on 8."
    ],
    "status": "Confirmed",
-   "src": "FIDE standings after round 9 (chess-results); FIDE day 2 report"
+   "src": "FIDE World Rapid 2026 final ranking (chess-results) and round 13 results (live broadcast), 28 Dec. Anand: Indian Express"
   },
   {
    "id": "palace-arsenal",

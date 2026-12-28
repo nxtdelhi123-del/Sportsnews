@@ -1,6 +1,7 @@
 // The reels rail. Newest first. Add a reel: put <id>.mp4 and <id>.jpg (540x960) in reels/, then add a line here.
 window.TSB=window.TSB||{};
 window.TSB.reels=[
+ {"id":"2026-12-28-pranav-world-rapid-champion","date":"2026-12-28","title":"World rapid champion. 13 games, 0 defeats.","secs":12,"to":"world-rapid-final-day","credit":"Photos: FIDE (file)"},
  {"id":"2026-12-28-sooryavanshi-33","date":"2026-12-28","title":"One over. 33 runs. Aged 15.","secs":25,"to":"sooryavanshi-33","credit":"Video: BCCI"},
  {"id":"2026-12-28-rashford-756-days","date":"2026-12-28","title":"756 days. Then this.","secs":15,"to":"rashford-756-days","credit":"Video: ESPN. Photo: Jan Kruger / Getty Images"},
  {"id":"2026-12-28-world-rapid-final-day","date":"2026-12-28","title":"Two Indians on top.","secs":12,"to":"world-rapid-final-day","credit":"Photos: FIDE (file)"},

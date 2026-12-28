@@ -532,14 +532,16 @@ $('#lines').innerHTML=C.lines.map(id=>{const s=st[id],u=ui[id];
 /* live desk: drawn from data/scores.js, and drawn again whenever that file changes */
 function drawDesk(S){
 const now=Date.now();
-const fx=(D.fixtures||[]).filter(f=>+new Date(f.at)>now-3*36e5).map(f=>Object.assign({fixture:1},f));
+/* hand-written fixtures: one still to come sits under Coming up until 3 hours after its start; one marked "done" is a result and sits on top of Results for 36 hours */
+const fxAll=(D.fixtures||[]).map(f=>Object.assign({fixture:1},f));
+const fx=fxAll.filter(f=>!f.done&&+new Date(f.at)>now-3*36e5),fxDone=fxAll.filter(f=>f.done&&+new Date(f.at)>now-36*36e5);
 const coming=(S.next||[]).concat(fx).sort((a,b)=>new Date(a.at)-new Date(b.at));
 const line=m=>`${m.a.n} ${m.a.s}, ${m.b.n} ${m.b.s}`;
-const sb=m=>m.fixture?`<li class="sb"><span class="lg">${esc(m.sport)}, ${esc(m.league)}</span><span class="tm w">${esc(m.title)}</span><span class="sc"></span><span class="st">${when(m.at)}. ${esc(m.detail)}${m.to?`. <a href="#${esc(m.to)}">Read more</a>`:''}</span></li>`
+const sb=m=>m.fixture?`<li class="sb"><span class="lg">${esc(m.sport)}, ${esc(m.league)}</span><span class="tm w">${esc(m.title)}</span><span class="sc"></span><span class="st">${m.done?'Result, '+dayOf(m.at).toLowerCase():when(m.at)}. ${esc(m.detail)}${m.to?`. <a href="#${esc(m.to)}">Read more</a>`:''}</span></li>`
  :`<li class="sb"><span class="lg">${esc(m.sport)}, ${esc(m.league)}</span><span class="tm${m.a.w?' w':''}">${esc(m.a.n)}</span><span class="sc${m.a.w?' w':''}">${esc(m.a.s)}</span><span class="tm${m.b.w?' w':''}">${esc(m.b.n)}</span><span class="sc${m.b.w?' w':''}">${esc(m.b.s)}</span><span class="st">${m.state==='pre'?when(m.at):esc(m.status||(m.state==='in'?'Live':'Result'))+(m.state==='post'?', '+dayOf(m.at).toLowerCase():'')}</span></li>`;
 const fill=(sel,list,empty)=>{$(sel).innerHTML=list.length?list.map(sb).join(''):`<li class="none">${empty}</li>`};
 fill('#c-live',S.live||[],'Nothing is live right now.');
-fill('#c-res',S.results||[],'No results yet today.');
+fill('#c-res',fxDone.concat(S.results||[]),'No results yet today.');
 fill('#c-next',coming,'Nothing scheduled in the next two days.');
 const at=S.checked||S.updated;
 if(at)$('#stamp').innerHTML=`<i></i>${S.checked?'Live scores, checked':'Scores updated'} ${clock(at)} IST, ${fmt(at,{weekday:'long',day:'numeric',month:'long'})}`;
@@ -547,6 +549,7 @@ $('#wire').innerHTML=(D.notes||[]).map(n=>`<li><time datetime="${esc(n.at)}">${d
 const tk=[];
 (S.live||[]).slice(0,3).forEach(m=>tk.push([m.status||'Live',line(m)]));
 coming.slice(0,2).forEach(m=>tk.push([(dayOf(m.at)==='Today'?'':dayOf(m.at)+' ')+clock(m.at),m.fixture?`${m.sport}: ${m.league}, ${m.title.toLowerCase()}`:`${m.a.n} v ${m.b.n}`]));
+fxDone.slice(0,1).forEach(m=>tk.push(['Result',`${m.sport}: ${m.title}`]));
 const seen={},res=(S.results||[]);
 res.filter(m=>!seen[m.sport]&&(seen[m.sport]=1)).concat(res.filter(m=>seen[m.sport]++>1)).slice(0,4).forEach(m=>tk.push([m.status||'Result',line(m)]));
 $('#tick').innerHTML=tk.map(([a,b])=>`<li><b>${esc(a)}</b>${esc(b)}</li>`).join('');

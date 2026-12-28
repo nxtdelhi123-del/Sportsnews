@@ -52,6 +52,9 @@ Opening `magazine/index.html` as it is in the repo shows the page without the li
 - **Scores by hand:** `node magazine/tools/update-live.mjs` (about 20 seconds, no install needed).
 - **A line on the live desk:** add to `notes` in `data/desk.js`:
   `{"at":"<ISO time, UTC>","text":"One sentence, as on the card.","to":"<story id, or leave out>"}`.
+- **An event the feeds do not carry (chess and so on):** add it to `fixtures` in `data/desk.js`. It sits under
+  Coming up until 3 hours after its start. When it is over, add `"done":true` and put the result in `title` and
+  `detail`: it moves to the top of Results, and into the top strip, for 36 hours.
 - **A reel:** compress it and its cover to 540x960, then add a first line to `data/reels.js`.
   ```
   ffmpeg -i reel.mp4 -vf scale=540:960 -c:v libx264 -preset veryfast -crf 25 -pix_fmt yuv420p -r 30 -c:a aac -b:a 64k -movflags +faststart magazine/reels/<id>.mp4
