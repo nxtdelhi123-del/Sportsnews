@@ -40,14 +40,12 @@ jobs:
       - name: Pages is not switched on yet
         if: steps.pages.outcome != 'success'
         run: echo "::warning::GitHub Pages is not switched on for this repo, so nothing was published. Set Settings > Pages > Build and deployment > Source to GitHub Actions."
-  deploy:
+  # Builds the site and stores it for the deploy job.
+  build:
     needs: ready
     if: needs.ready.outputs.enabled == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -64,5 +62,16 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
+  # Deploying is its own job, as the deploy-pages README recommends. In one job, deploy-pages asked
+  # GitHub for the stored site a third of a second after the upload finished, GitHub had not listed
+  # it yet, and the run failed (deploy-pages does not ask twice). A separate job starts seconds later.
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - id: deployment
         uses: actions/deploy-pages@v5
