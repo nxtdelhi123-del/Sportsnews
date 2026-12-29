@@ -10,7 +10,7 @@ const repo = path.resolve(process.argv[2] || path.join(here, '..', '..'));
 const out = path.resolve(process.argv[3] || path.join(here, '..', 'data', 'scores.js'));
 const lib = (file) => import(pathToFileURL(path.join(repo, 'lib', file)).href);
 const { getScores, mergeSources } = await lib('feeds.js');
-const { columns, daysBehind, onDesk, slim, withEarlier } = await import(pathToFileURL(path.join(here, '..', 'derive.js')).href);
+const { columns, daysBehind, multiDayEnds, onDesk, slim, withEarlier } = await import(pathToFileURL(path.join(here, '..', 'derive.js')).href);
 
 // What the page covers. Everything else the feeds carry is left out.
 const SOCCER = /^(Premier League|UEFA Champions League|UEFA Europa League|LaLiga|Indian Super League|AFC Champions League Elite|FIFA World Cup|UEFA Nations League|FA Cup|EFL Cup|Carabao Cup|Copa del Rey|AFC Asian Cup)/i;
@@ -58,7 +58,10 @@ async function earlier() {
     let failure;
     for (const url of ESPN_CRICKET_URLS) {
       try {
-        return normalizeEspnCricket(await fetchWithTimeout(`${url}&dates=${day}`, { timeout: 7000 }));
+        const feed = await fetchWithTimeout(`${url}&dates=${day}`, { timeout: 7000 });
+        // A Test is filed under its first day. The feed also says which day it ended on.
+        const ends = multiDayEnds(feed);
+        return normalizeEspnCricket(feed).map((m) => (ends.has(m.id) ? { ...m, ended: ends.get(m.id) } : m));
       } catch (e) {
         failure = e;
       }
