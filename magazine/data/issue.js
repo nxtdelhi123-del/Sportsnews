@@ -78,9 +78,9 @@ window.TSB.issue={
   "story": "pranav-45th-seed"
  },
  "briefing": [
+  "city-can-cut-lead",
   "ronaldo-992",
   "india-women-one-win",
-  "city-can-cut-lead",
   "sooryavanshi-33",
   "rashford-756-days",
   "cooper-flagg-40-15"
@@ -242,17 +242,49 @@ window.TSB.issue={
    "id": "city-can-cut-lead",
    "sec": "football",
    "kick": "Premier League, the title race",
-   "hl": "City can cut Arsenal’s lead to one.",
-   "when": "Table after 17 games, Tuesday 29 Dec",
-   "sf": "Manchester City are four points behind Arsenal and play first. Brighton, one point further back, have the best goal difference in the league.",
+   "hl": "Everton 0-0 Man City. The gap is three.",
+   "when": "Tuesday night’s games, 29 Dec",
+   "sf": "Manchester City had one shot on target at Everton and dropped two points. Arsenal, on 38, can go six clear at Fulham.",
    "body": [
-    "After 17 games: Arsenal 38, Manchester City 34, Brighton 33, Liverpool 30.",
-    "City go to Everton on Tuesday night, a 1:45 AM IST kick-off on Wednesday. A win takes them to 37, one point behind Arsenal.",
-    "Brighton are at Tottenham, a 1:00 AM IST kick-off on Wednesday. A win takes them to 36. Their goal difference of +25 is the best in the league. Arsenal’s is +14 and City’s +12.",
-    "Arsenal play a night later, at Fulham, at 1:00 AM IST on Thursday."
+    "Everton and Manchester City drew 0-0 at the Hill Dickinson Stadium on Tuesday night. City had nine shots and one on target. Everton had 11, three of them on target.",
+    "City move to 35 points from 18 games. Arsenal have 38 from 17, so the gap is three. A win at Fulham would make it six.",
+    "Brighton drew 1-1 at Tottenham and stay third on 34. Their goal difference of +25 is still the best in the league.",
+    "Leeds won 5-0 at Hull and are fourth on 30, level on points with Liverpool, who have played a game fewer.",
+    "Fulham v Arsenal kicks off at 1:00 AM IST on Thursday."
    ],
+   "extra": {
+    "place": "Premier League, the top five",
+    "card": [
+     [
+      "Arsenal",
+      "38",
+      "17 played"
+     ],
+     [
+      "Man City",
+      "35",
+      "18 played"
+     ],
+     [
+      "Brighton",
+      "34",
+      "18 played"
+     ],
+     [
+      "Leeds",
+      "30",
+      "18 played"
+     ],
+     [
+      "Liverpool",
+      "30",
+      "17 played"
+     ]
+    ],
+    "result": "Next: Fulham v Arsenal, Thursday 1:00 AM IST"
+   },
    "status": "Confirmed",
-   "src": "ESPN Premier League table and fixtures, 29 Dec"
+   "src": "ESPN match figures, Premier League table and fixtures, 29 Dec"
   },
   {
    "id": "sooryavanshi-33",
