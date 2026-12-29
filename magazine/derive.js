@@ -31,10 +31,40 @@ export function refresh(line, m) {
   return was !== JSON.stringify([line.state, line.status, line.a, line.b, line.at]);
 }
 
+// How long a finished match stays under Results, counted from its start.
+export const KEEP_RESULT = 40 * H;
+
 const isLive = (m) => m.state === 'in';
-const isResult = (m, now) => m.state === 'post' && now - at(m) < 40 * H;
+const isResult = (m, now) => m.state === 'post' && now - at(m) < KEEP_RESULT;
 const isNext = (m, now) => m.state === 'pre' && at(m) - now < 44 * H && at(m) > now - 2 * H;
 export const onDesk = (m, now = Date.now()) => isLive(m) || isResult(m, now) || isNext(m, now);
+
+// The days the score tool must ask ESPN for on top of what lib/ asks on its own, so that every match
+// still inside KEEP_RESULT is found. ESPN names a day YYYYMMDD. lib/ asks for yesterday, today and
+// tomorrow by UTC date, but ESPN files a dated competition (football, the NBA) under its day in US
+// Eastern time, so last night's matches can sit one day further back. Cricket's feed gives one UTC
+// day at a time, and lib/ asks only for the current one.
+const utcDay = (t) => new Date(t).toISOString().slice(0, 10).replace(/-/g, '');
+export function daysBehind(now = Date.now()) {
+  const back = (n) => utcDay(now - n * 24 * H);
+  return { dated: [back(2)], cricket: [back(0), back(1), back(2)] };
+}
+
+// The finished matches of those days join what the feeds returned. ESPN's records are the rich ones,
+// so they go first, as in lib/feeds.js: a match that another source lists only as a fixture, and never
+// updates, must not hide ESPN's result. `mergeSources` is lib/feeds.js's own.
+export function withEarlier(fresh, earlier, mergeSources) {
+  const key = (m) => `${m.league?.path}:${m.id}`;
+  const espn = fresh.filter((m) => m.source === 'espn');
+  const have = new Set(espn.map(key));
+  const added = [];
+  for (const m of earlier) {
+    if (m.kind !== 'versus' || m.status?.state !== 'post' || have.has(key(m))) continue;
+    have.add(key(m));
+    added.push(m);
+  }
+  return mergeSources([...espn, ...added], fresh.filter((m) => m.source !== 'espn'));
+}
 
 // At most `per` matches for one sport and `total` in the column, so one busy sport cannot fill it.
 function capped(list, per, total) {

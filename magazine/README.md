@@ -66,6 +66,9 @@ Opening `magazine/index.html` as it is in the repo shows the page without the li
 ## Updating it
 
 - **Scores by hand:** `node magazine/tools/update-live.mjs` (about 20 seconds, no install needed).
+  A result stays under Results for 40 hours from the match's start. The tool asks ESPN for the two days
+  behind today as well, because ESPN files matches under US dates and cricket one day at a time; without
+  that, last night's results left the page at 5:30 AM in India. `test/magazine.test.js` covers the rule.
 - **A line in Highlights of the day:** add to `notes` in `data/desk.js`:
   `{"at":"<ISO time, UTC>","text":"One sentence, as on the card.","to":"<story id, or leave out>"}`.
 - **An event the feeds do not carry (chess and so on):** add it to `fixtures` in `data/desk.js`. It sits under
