@@ -5,6 +5,11 @@
 window.TSB=window.TSB||{};
 window.TSB.desk={
  "notes":[
+  {"at":"2026-12-29T09:08:00Z","text":"Yashasvi Jaiswal hits 137 not out, his fourth hundred of this Vijay Hazare Trophy.","to":"jaiswal-four-hundreds","reel":"2026-12-29-jaiswal-four-hundreds"},
+  {"at":"2026-12-29T05:45:00Z","text":"Cristiano Ronaldo, on 992 goals, about No. 1,000: “I dream about that.”","to":"ronaldo-992"},
+  {"at":"2026-12-29T05:30:00Z","text":"India women can seal the T20I series in South Africa on Tuesday night: 2nd T20I, 9:30 PM IST.","to":"india-women-one-win"},
+  {"at":"2026-12-29T05:15:00Z","text":"The morning after: how V Pranav, the 45th seed, became world rapid champion.","to":"pranav-45th-seed"},
+  {"at":"2026-12-29T05:00:00Z","text":"India end 2026 with 29 T20I wins and 439 sixes. No team had hit 400 in a year.","to":"india-2026-t20i"},
   {"at":"2026-12-28T16:32:00Z","text":"V Pranav is world rapid champion: 10/13, unbeaten, after beating Praggnanandhaa in the last round.","to":"world-rapid-final-day"},
   {"at":"2026-12-27T21:05:00Z","text":"Crystal Palace 1-1 Arsenal. The lead at the top is down to four.","to":"palace-arsenal"},
   {"at":"2026-12-27T18:25:00Z","text":"Man United 2-0 Nottingham Forest. United are out of the bottom three.","to":"rashford-756-days"},

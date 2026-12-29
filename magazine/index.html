@@ -643,9 +643,11 @@ const SND=`<button type="button" class="snd" aria-pressed="true" aria-label="Pag
 const mag=$('#mag'),art=$('#art');
 const mark=`<a href="#top" aria-label="Back to the front page"><img class="d-only" src="img/wordmark.png" alt="The Sports Binge" width="544" height="363"><img class="n-only" src="img/wordmark-night.png" alt="The Sports Binge" width="544" height="363"></a>`;
 const srcline=s=>`<p class="srcline">${s.status?`<b>${esc(s.status)}.</b> `:''}Sources: ${esc(s.src)}</p>`;
-function strip(){let run=0;return `<ol class="strip" aria-label="The over, ball by ball">`+C.over.map(([r,v,t],i)=>{run+=v;
+/* a story's extras: an over ball by ball, and a box of figures. They sit on the story ("extra"), or on the cover block for the cover story */
+const extra=id=>st[id].extra||(id===C.story?C:null)||{};
+function strip(x){if(!x.over)return '';let run=0;return `<ol class="strip" aria-label="The over, ball by ball">`+x.over.map(([r,v,t],i)=>{run+=v;
  return `<li class="${r==='6'?'six':''}"><span class="n">Ball ${i+1}</span><span class="r">${esc(r)}</span><span class="t">${esc(t)}</span><span class="tot">${run}</span></li>`}).join('')+`</ol>`}
-const scorecard=()=>`<aside class="box"><h3>${esc(C.place)}</h3><table>${C.card.map(r=>`<tr><td>${esc(r[0])}</td><td class="v">${esc(r[1])}</td><td class="s">${esc(r[2])}</td></tr>`).join('')}</table><p class="res">${esc(C.result)}</p><h4>Top scores</h4><table class="perf">${C.perf.map(r=>`<tr><td>${esc(r[0])}</td><td class="v">${esc(r[1])}</td><td class="s">off ${esc(r[2])}</td></tr>`).join('')}</table></aside>`;
+const scorecard=x=>x.card?`<aside class="box"><h3>${esc(x.place)}</h3><table>${x.card.map(r=>`<tr><td>${esc(r[0])}</td><td class="v">${esc(r[1])}</td><td class="s">${esc(r[2])}</td></tr>`).join('')}</table>${x.result?`<p class="res">${esc(x.result)}</p>`:''}${x.perf?`<h4>${esc(x.perfHead||'Top scores')}</h4><table class="perf">${x.perf.map(r=>`<tr><td>${esc(r[0])}</td><td class="v">${esc(r[1])}</td><td class="s">${esc(x.perfHead?r[2]:'off '+r[2])}</td></tr>`).join('')}</table>`:''}</aside>`:'';
 const standings=s=>`<aside class="box"><h3>${esc(s.kick)}</h3><span class="n">${esc(ch.lead)}</span><ul class="who">${ch.leaders.map((n,i)=>`<li${ch.india.includes(i)?' class="in"':''}>${esc(n)}</li>`).join('')}</ul><h4>${esc(ch.round)}</h4><ul class="pl">${ch.pairs.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></aside>`;
 /* a story's quote is pulled out large, unless the story already prints it in full */
 const prose=s=>{const p=s.body.map(x=>`<p>${esc(x)}</p>`);
@@ -656,8 +658,8 @@ function page(h){
   body=`<h1>${esc(secName(k))}</h1><p class="sf">All ${bySec[k].length} ${esc(secLow(k))} stories in these pages.</p><div class="rows two">${bySec[k].map(row).join('')}</div>`}
  else if(s){back=top.indexOf(h)>-1?'#top-news':'#'+(s.sec||'top-news');
   const fig=s.img?`<figure class="${s.tall?'tall':''}">${img(s.img,s.cap)}<figcaption>${esc(s.cap)}</figcaption></figure>`:'';
-  const side=h===C.story?scorecard():h===chStory?standings(s):'';
-  body=`<h1>${esc(s.hl)}</h1><p class="sf">${esc(s.sf)}</p>${meta(secName(s.sec),s.kick+'. '+s.when)}${h===C.story?strip():''}`+
+  const x=extra(h),side=scorecard(x)||(h===chStory?standings(s):'');
+  body=`<h1>${esc(s.hl)}</h1><p class="sf">${esc(s.sf)}</p>${meta(secName(s.sec),s.kick+'. '+s.when)}${strip(x)}`+
    (s.tall?`<div class="art-body"><div class="prose drop">${prose(s)}${srcline(s)}</div><div class="side">${fig}</div></div>`
           :`${fig?`<div class="wide">${fig}</div>`:''}<div class="art-body${side?'':' one'}"><div class="prose drop">${prose(s)}${srcline(s)}</div>${side?`<div class="side">${side}</div>`:''}</div>`)}
  else if(u){back='#unseen-india';

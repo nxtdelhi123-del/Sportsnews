@@ -1,106 +1,64 @@
 // The issue: stories, Unseen India, Over and Out. Edit this file to change what the magazine says.
 window.TSB=window.TSB||{};
 window.TSB.issue={
- "date": "Monday 28 December 2026",
- "day": "Monday",
- "dmy": "28 December 2026",
+ "date": "Tuesday 29 December 2026",
+ "day": "Tuesday",
+ "dmy": "29 December 2026",
  "cover": {
-  "story": "sooryavanshi-33",
-  "fig": "33",
-  "rest": "runs in one over. He’s 15.",
-  "note": "9 balls",
-  "over": [
-   [
-    "0",
-    0,
-    ""
-   ],
-   [
-    "Wd",
-    1,
-    "Wide"
-   ],
-   [
-    "6",
-    7,
-    "No-ball"
-   ],
-   [
-    "6",
-    6,
-    "Free hit"
-   ],
-   [
-    "4",
-    5,
-    "No-ball"
-   ],
-   [
-    "0",
-    0,
-    "Caught off the free hit. Not out"
-   ],
-   [
-    "4",
-    4,
-    "Dropped"
-   ],
-   [
-    "6",
-    6,
-    "97 metres"
-   ],
-   [
-    "4",
-    4,
-    ""
-   ]
-  ],
+  "story": "india-2026-t20i",
+  "fig": "439",
+  "note": "first team to 400",
+  "place": "India’s T20Is in 2026",
   "card": [
    [
-    "India",
-    "259/6",
-    "20 overs"
+    "Played",
+    "43",
+    ""
    ],
    [
-    "Sri Lanka",
-    "242",
-    "19.4 overs"
+    "Won",
+    "29",
+    "a Full Member record"
+   ],
+   [
+    "Sixes",
+    "439",
+    "first team to 400"
    ]
   ],
-  "result": "India won by 17 runs. Series: India 3-0",
-  "place": "Pune, Sunday 27 December",
+  "result": "T20 World Cup defended at home. New Zealand beaten by 96 runs in the final.",
+  "perfHead": "The players",
   "perf": [
    [
+    "Ishan Kishan",
+    "1,358",
+    "runs"
+   ],
+   [
+    "Arshdeep Singh",
+    "43",
+    "wickets"
+   ],
+   [
+    "Abhishek Sharma",
+    "30",
+    "balls for a hundred"
+   ],
+   [
     "Vaibhav Sooryavanshi",
-    "66",
-    "25"
-   ],
-   [
-    "Tilak Varma",
-    "54",
-    "31"
-   ],
-   [
-    "Shreyas Iyer",
-    "51",
-    "26"
-   ],
-   [
-    "Dasun Shanaka",
-    "76",
-    "29"
+    "15",
+    "years, 99 days on debut"
    ]
   ],
   "lines": [
-   "rashford-756-days",
-   "world-rapid-final-day",
-   "unseen-india-36"
+   "jaiswal-four-hundreds",
+   "pranav-45th-seed",
+   "unseen-india-37"
   ]
  },
  "features": [
-  "rashford-756-days",
-  "world-rapid-final-day"
+  "jaiswal-four-hundreds",
+  "pranav-45th-seed"
  ],
  "chess": {
   "lead": "10/13",
@@ -116,29 +74,148 @@ window.TSB.issue={
    "Six players on 9.5, Carlsen second on tiebreak",
    "Praggnanandhaa 9",
    "Arjun Erigaisi 8.5"
-  ]
+  ],
+  "story": "pranav-45th-seed"
  },
  "briefing": [
-  "kohli-kabini",
-  "palace-arsenal",
-  "uday-saharan-18-sixes",
-  "cooper-flagg-40-15",
-  "shafali-1000",
-  "shafali-61-india-1-0"
+  "ronaldo-992",
+  "india-women-one-win",
+  "city-can-cut-lead",
+  "sooryavanshi-33",
+  "rashford-756-days",
+  "cooper-flagg-40-15"
  ],
  "earlier": [
+  "world-rapid-final-day",
+  "palace-arsenal",
+  "uday-saharan-18-sixes",
+  "kohli-kabini",
+  "shafali-1000",
+  "shafali-61-india-1-0",
   "lebron-v-bronny",
   "wemby-41-christmas",
-  "jake-paul-knocked-out",
-  "arshdeep-67",
-  "ishan-passes-rizwan",
-  "rizvi-17-sixes",
-  "india-seal-series",
-  "smith-stays-multan",
-  "rcb-royals-new-owners",
-  "ramesh-coaches-turkey"
+  "jake-paul-knocked-out"
  ],
  "stories": [
+  {
+   "id": "india-2026-t20i",
+   "sec": "cricket",
+   "kick": "India in T20Is, 2026",
+   "hl": "439 sixes. 29 wins. One year.",
+   "when": "The year ended on Sunday 27 Dec, in Pune",
+   "sf": "India finished 2026 with the most T20I wins by a Full Member team in a calendar year, and as the first team to hit 400 sixes in one.",
+   "img": "t20-year",
+   "cap": "India with the series trophy, Pune, 27 Dec. Picture: Surjeet Yadav / CREIMAS for BCCI",
+   "body": [
+    "India’s T20I year ended with Sunday’s 3-0 sweep of Sri Lanka. They won 29 of their 43 matches, the most by a Full Member team in a calendar year. The old mark was their own: 28, in 2022.",
+    "They hit 439 sixes. No team had ever reached 400 in a year.",
+    "In between, they defended the T20 World Cup at home, beating New Zealand by 96 runs in the final. They are the first team to win it three times. They also won gold at the Asian Games.",
+    "Ishan Kishan made 1,358 runs, the most in a year by a batter from a Full Member nation. Abhishek Sharma hit a 30-ball hundred against Afghanistan.",
+    "Vaibhav Sooryavanshi made his debut at 15 years and 99 days, which makes him India’s youngest men’s T20I player. Arshdeep Singh took 43 wickets."
+   ],
+   "status": "Confirmed",
+   "src": "Times of India and ANI year round-ups, 28 Dec"
+  },
+  {
+   "id": "jaiswal-four-hundreds",
+   "sec": "cricket",
+   "kick": "Vijay Hazare Trophy, Mumbai v Haryana",
+   "hl": "Four hundreds. No ODI place.",
+   "when": "Tuesday 29 Dec, Alur",
+   "sf": "Yashasvi Jaiswal made 137 not out for Mumbai, his fourth hundred of this Vijay Hazare Trophy. He is not in India’s squad for the Zimbabwe ODIs.",
+   "img": "jaiswal",
+   "cap": "Yashasvi Jaiswal for Mumbai this season (file). Picture: K. Murali Kumar / Sportstar",
+   "body": [
+    "He made 137 not out off 136 balls against Haryana, with 15 fours and a six. Mumbai made 307 in 49.5 overs.",
+    "It is his fourth hundred of the tournament. That puts him level with Prithvi Shaw’s Mumbai record for the most in a single edition, Sportstar reports.",
+    "His scores this season: 93, 13, 106 not out, 166 not out, 133 not out, 16 and 137 not out. That is 664 runs in seven innings, and he has been out only three times.",
+    "His last ODI for India was in June, against Afghanistan. The BCCI named a 15-man squad for the Zimbabwe ODIs on 23 December, and he is not in it. The series starts on 3 January."
+   ],
+   "status": "Confirmed",
+   "src": "ESPN scorecard; Sportstar, 29 Dec. India’s squad of 23 Dec as listed by Outlook"
+  },
+  {
+   "id": "pranav-45th-seed",
+   "sec": "chess",
+   "kick": "World Rapid, Istanbul",
+   "hl": "45th seed. World champion.",
+   "when": "The morning after. He won the title on Monday night, 28 Dec",
+   "sf": "V Pranav, 20, started the World Rapid as the 45th seed and finished it unbeaten. Magnus Carlsen missed the win that would have forced a play-off.",
+   "img": "pranav-champion",
+   "cap": "V Pranav after winning the World Rapid title, Istanbul, 28 Dec. Picture: FIDE",
+   "quote": [
+    "This title is very special to me because my father has inspired me a lot. He really wanted to see me win a world title.",
+    "V Pranav, after the final round"
+   ],
+   "body": [
+    "He started as the 45th seed and did not lose a game: seven wins, six draws, 10 points out of 13.",
+    "He scored 3.5 out of 4 on the last day, and beat R Praggnanandhaa in the final round.",
+    "On the top board, Magnus Carlsen was heading for a win over Nodirbek Abdusattorov that would have forced a play-off. He “overlooked a perpetual-check resource”, FIDE’s report says, and finished second.",
+    "Pranav’s nickname is “Buddy”. It stuck after he played for Carlsen’s club, Offerspill, which won the 2023 Club Cup.",
+    "Next is the World Blitz in Istanbul, from 4:32 PM IST on Tuesday. “I would really like to play against Magnus because I’ve never faced him over the board,” he said."
+   ],
+   "status": "Confirmed",
+   "src": "FIDE day 3 report, 28 Dec; the winner’s press conference via India Today and PTI"
+  },
+  {
+   "id": "ronaldo-992",
+   "sec": "football",
+   "kick": "Cristiano Ronaldo, the road to 1,000",
+   "hl": "Ronaldo is eight goals from 1,000.",
+   "when": "He spoke on Monday 28 Dec, in Dubai",
+   "sf": "Cristiano Ronaldo has 992 career goals. He says No. 1,000 would mean more to him than his first Champions League or his first Ballon d’Or.",
+   "img": "ronaldo-992",
+   "tall": 1,
+   "cap": "Ronaldo celebrates for Al Nassr. Picture: Yasser Bakhsh / Getty Images",
+   "body": [
+    "He was speaking at the Globe Soccer Awards in Dubai on Monday. “I dream about that,” he said.",
+    "He has 992 career goals. No. 992 was a penalty in Al Nassr’s 3-1 Saudi Super Cup win over Al Ahli.",
+    "Of those, 143 are for Portugal, in 225 games. That is the men’s international record.",
+    "He admitted he feels “anxious” about the chase. He turns 42 on 5 February.",
+    "His next game is Al Nassr v Al Hilal on 1 January, at 10 PM IST."
+   ],
+   "status": "Confirmed",
+   "src": "ESPN and Reuters, 28 Dec"
+  },
+  {
+   "id": "india-women-one-win",
+   "sec": "cricket",
+   "kick": "India women in South Africa, 2nd T20I",
+   "hl": "India women, one win from the series.",
+   "when": "2nd T20I: Tuesday 29 Dec, 9:30 PM IST, Potchefstroom",
+   "sf": "India lead South Africa 1-0 in the three-match T20I series. A win at Senwes Park on Tuesday night seals it.",
+   "img": "shafali-17",
+   "cap": "Shafali Verma after the 1st T20I, Benoni, 26 Dec. Picture: Sumeet Parmar / CREIMAS for BCCI",
+   "quote": [
+    "We are 17 now, and we have 17 match-winners.",
+    "Shafali Verma, India’s vice-captain"
+   ],
+   "body": [
+    "In the first T20I in Benoni, South Africa made 157 for 9 and India chased it with 15 balls to spare. Four of the nine wickets were run-outs.",
+    "Shafali Verma made 61 not out off 45 balls, and Richa Ghosh 26 not out off 10.",
+    "India are unbeaten on the tour so far. The Test was drawn, and they won the ODIs 3-0.",
+    "South Africa have still won five of the last seven T20Is between the sides, including a 4-1 series win at home in April.",
+    "The second T20I is at Senwes Park, Potchefstroom, at 9:30 PM IST on Tuesday. The third is at the same ground on Wednesday."
+   ],
+   "status": "Confirmed",
+   "src": "ESPNcricinfo scorecard; Sportstar/PTI preview, 28 Dec; BCCI.tv press conference"
+  },
+  {
+   "id": "city-can-cut-lead",
+   "sec": "football",
+   "kick": "Premier League, the title race",
+   "hl": "City can cut Arsenal’s lead to one.",
+   "when": "Table after 17 games, Tuesday 29 Dec",
+   "sf": "Manchester City are four points behind Arsenal and play first. Brighton, one point further back, have the best goal difference in the league.",
+   "body": [
+    "After 17 games: Arsenal 38, Manchester City 34, Brighton 33, Liverpool 30.",
+    "City go to Everton on Tuesday night, a 1:45 AM IST kick-off on Wednesday. A win takes them to 37, one point behind Arsenal.",
+    "Brighton are at Tottenham, a 1:00 AM IST kick-off on Wednesday. A win takes them to 36. Their goal difference of +25 is the best in the league. Arsenal’s is +14 and City’s +12.",
+    "Arsenal play a night later, at Fulham, at 1:00 AM IST on Thursday."
+   ],
+   "status": "Confirmed",
+   "src": "ESPN Premier League table and fixtures, 29 Dec"
+  },
   {
    "id": "sooryavanshi-33",
    "sec": "cricket",
@@ -158,7 +235,92 @@ window.TSB.issue={
     "It was India’s 29th T20I win of 2026, beating their own record for the most by a team in a calendar year. The match had 39 sixes, the most in a T20I between two Full Member teams, according to Sportstar."
    ],
    "status": "Confirmed",
-   "src": "ESPNcricinfo ball-by-ball and scorecard; BCCI. Sixes record: Sportstar. 100 sixes: Livemint, CricTracker. 29 wins: News18, Yahoo Sports, Outlook India"
+   "src": "ESPNcricinfo ball-by-ball and scorecard; BCCI. Sixes record: Sportstar. 100 sixes: Livemint, CricTracker. 29 wins: News18, Yahoo Sports, Outlook India",
+   "extra": {
+    "over": [
+     [
+      "0",
+      0,
+      ""
+     ],
+     [
+      "Wd",
+      1,
+      "Wide"
+     ],
+     [
+      "6",
+      7,
+      "No-ball"
+     ],
+     [
+      "6",
+      6,
+      "Free hit"
+     ],
+     [
+      "4",
+      5,
+      "No-ball"
+     ],
+     [
+      "0",
+      0,
+      "Caught off the free hit. Not out"
+     ],
+     [
+      "4",
+      4,
+      "Dropped"
+     ],
+     [
+      "6",
+      6,
+      "97 metres"
+     ],
+     [
+      "4",
+      4,
+      ""
+     ]
+    ],
+    "card": [
+     [
+      "India",
+      "259/6",
+      "20 overs"
+     ],
+     [
+      "Sri Lanka",
+      "242",
+      "19.4 overs"
+     ]
+    ],
+    "result": "India won by 17 runs. Series: India 3-0",
+    "place": "Pune, Sunday 27 December",
+    "perf": [
+     [
+      "Vaibhav Sooryavanshi",
+      "66",
+      "25"
+     ],
+     [
+      "Tilak Varma",
+      "54",
+      "31"
+     ],
+     [
+      "Shreyas Iyer",
+      "51",
+      "26"
+     ],
+     [
+      "Dasun Shanaka",
+      "76",
+      "29"
+     ]
+    ]
+   }
   },
   {
    "id": "rashford-756-days",
@@ -362,127 +524,41 @@ window.TSB.issue={
    ],
    "status": "Confirmed",
    "src": "ESPN; Sportstar via Reuters, 25 Dec"
-  },
-  {
-   "id": "arshdeep-67",
-   "sec": "cricket",
-   "kick": "Cricket, India v Sri Lanka, T20I record",
-   "hl": "Arshdeep passes Tim Southee.",
-   "num": "67",
-   "when": "Thursday 24 Dec, Cuttack",
-   "sf": "The most powerplay wickets in men’s T20Is by a bowler from a Full Member nation.",
-   "body": [
-    "Arshdeep Singh’s two wickets in the third over against Sri Lanka in Cuttack took him to 67 wickets in the first six overs. Southee has 65 and Pakistan’s Shaheen Afridi 60.",
-    "He had drawn level with Southee on 65 against New Zealand in Hamilton on 1 November, in 99 innings. Southee took 119.",
-    "His figures on Thursday were 2 for 26 as India won by 30 runs to lead the series 2-0."
-   ],
-   "status": "Confirmed",
-   "src": "Livemint and India TV stats, 24-25 Dec; scorecard: Cricbuzz"
-  },
-  {
-   "id": "ishan-passes-rizwan",
-   "sec": "cricket",
-   "kick": "Cricket, India v Sri Lanka, 2nd T20I",
-   "hl": "Ishan passes Rizwan: 1,343 in a year.",
-   "when": "Thursday 24 Dec, Cuttack",
-   "sf": "Ishan Kishan made 82 off 54 against Sri Lanka and broke Mohammad Rizwan’s calendar-year record on the way.",
-   "img": "ishan",
-   "cap": "Ishan Kishan after his fifty, Cuttack, 24 Dec. Picture: BCCI",
-   "body": [
-    "Kishan has 1,343 T20I runs in 2026, the most in a calendar year by a batter from a Full Member nation. Rizwan’s old mark was 1,326, in 2021.",
-    "He went past it in the 17th over and kept going, with 7 fours and 2 sixes.",
-    "India made 191 for 8 in their 2,000th international match and won by 30 runs."
-   ],
-   "status": "Confirmed",
-   "src": "India Today live commentary; Cricbuzz scorecard, 24 Dec"
-  },
-  {
-   "id": "rizvi-17-sixes",
-   "sec": "cricket",
-   "kick": "Cricket, Vijay Hazare Trophy, UP v Assam",
-   "hl": "Sameer Rizvi: 17 sixes from No. 7.",
-   "when": "Reported 24-25 Dec",
-   "sf": "Sameer Rizvi hit 17 sixes in 159 off 82 balls for Uttar Pradesh against Assam, the most sixes in a Vijay Hazare Trophy innings.",
-   "img": "rizvi",
-   "cap": "Sameer Rizvi batting for Uttar Pradesh (file). Picture: Shashi Shekhar Kashyap / Sportstar",
-   "body": [
-    "He broke Ruturaj Gaikwad’s record of 16, set during his 220 not out against UP in the 2022-23 quarter-final.",
-    "Rizvi came in at No. 7 with UP 115 for 5 and took them to 326 for 8. UP won by 52 runs in Ranchi.",
-    "It was his highest List A score: 50 off 34 balls, 100 off 63, with 6 fours as well. He scored 54 runs across the 48th and 49th overs, and he now has 24 sixes in this Vijay Hazare Trophy, more than anyone else (Sportstar)."
-   ],
-   "status": "Confirmed",
-   "src": "Livemint, Sportstar and India TV, 24-25 Dec"
-  },
-  {
-   "id": "india-seal-series",
-   "sec": "cricket",
-   "kick": "Cricket, India v Sri Lanka, 2nd T20I",
-   "hl": "India seal the series in Cuttack.",
-   "when": "Thursday 24 Dec",
-   "sf": "India beat Sri Lanka by 30 runs to go 2-0 up, and the third T20I is in Pune tonight at 7 PM IST.",
-   "img": "india-series",
-   "cap": "India celebrate a wicket, Cuttack, 24 Dec. Picture: BCCI",
-   "body": [
-    "India made 191 for 8. Ishan Kishan scored 82 off 54, Tilak Varma 30 and Vaibhav Sooryavanshi 26 off 11.",
-    "Sri Lanka finished on 161 for 7, with Tharindu Ratnayake 50 not out off 32 and Kamindu Mendis 36. Arshdeep Singh took 2 for 26 and Shivam Dube 2 for 37.",
-    "It was India’s 2,000th international match. The third T20I is on Sunday 27 December in Pune, at 7 PM IST."
-   ],
-   "status": "Confirmed",
-   "src": "Cricbuzz scorecard, 24 Dec"
-  },
-  {
-   "id": "smith-stays-multan",
-   "sec": "cricket",
-   "kick": "Cricket, PSL, Multan Sultans",
-   "hl": "Multan keep Smith. It’s official.",
-   "when": "Announced Thursday 24 Dec",
-   "sf": "Multan Sultans have confirmed they are keeping Steve Smith for PSL 2027, their third direct signing of the window.",
-   "img": "smith",
-   "cap": "Steve Smith batting for Australia. Picture: Darrian Traynor / Getty Images",
-   "body": [
-    "“Steve plays a leadership role in the dressing room, and his presence provides our young cricketers with a valuable opportunity to learn, grow and improve their game,” the franchise said.",
-    "He joins fellow Australians Lance Morris and Jake Fraser-McGurk. Last season, his first in the PSL, he made 380 runs in 11 matches, including a 47-ball hundred.",
-    "Terms weren’t announced; ESPNcricinfo reports about US$700,000 a season, up from US$505,000. David Warner has also joined The Pindiz, according to SEN and Geo News. PSL 2027 starts on 18 March."
-   ],
-   "status": "Confirmed",
-   "note": "The terms and Warner’s move are reported, not announced.",
-   "src": "Multan Sultans statement via Reuters, 24 Dec"
-  },
-  {
-   "id": "rcb-royals-new-owners",
-   "sec": "cricket",
-   "kick": "Cricket, IPL, New owners",
-   "hl": "RCB and Royals have new bosses.",
-   "when": "Completed 17 Dec (RCB) and 23 Dec (Royals)",
-   "sf": "Both IPL takeovers are now done: RCB changed hands on 17 December and the Royals on 23 December.",
-   "img": "owners",
-   "cap": "Aditya Mittal (left). Picture: Rajasthan Royals",
-   "body": [
-    "RCB were bought by the Aditya Birla Group, Times of India Group, Bolt Ventures and Blackstone for ₹16,660 crore (about US$1.78bn) from United Spirits, with the men’s and WPL teams included. The chairman is Aryaman Vikram Birla, who Rajasthan Royals bought at the 2018 auction. RCB won the IPL in 2025 and 2026.",
-    "Rajasthan Royals were bought by Aditya Mittal’s Westview Sports for about US$1.65bn, with Mittal as lead owner. Adar Poonawalla takes 19%, and Manoj Badale keeps a small stake and a board seat. The deal also covers Paarl Royals in the SA20 and the Barbados CPL team."
-   ],
-   "status": "Confirmed",
-   "src": "Rajasthan Royals and RCB statements, 17 and 23 Dec; IPL ratified both (ESPNcricinfo, 23 Dec)"
-  },
-  {
-   "id": "ramesh-coaches-turkey",
-   "sec": "chess",
-   "kick": "Chess, Turkey, National team",
-   "hl": "Pragg’s coach now coaches Turkey.",
-   "when": "Announced Wednesday 23 Dec",
-   "sf": "The Turkish Chess Federation has named Grandmaster R.B. Ramesh head coach of Turkey’s national team until 2029.",
-   "img": "ramesh",
-   "cap": "R.B. Ramesh with R. Vaishali and R. Praggnanandhaa (file). Picture: Shiv Kumar Pushpakar / The Hindu",
-   "body": [
-    "He starts on 1 January 2027 and will prepare Turkey for the 2027 European Team Championship and the 2028 Chess Olympiad, with four training camps a year and weekly online sessions.",
-    "Ramesh has coached R. Praggnanandhaa, the 2026 Norway Chess champion, and R. Vaishali, who won the 2026 Women’s Candidates. He coached the India teams that won Olympiad medals in 2014 and 2022, and won the Dronacharya Award in 2023.",
-    "Since 2022 he has also been head coach of Magnus Carlsen’s club, Offerspill."
-   ],
-   "status": "Confirmed",
-   "src": "Turkish Chess Federation announcement, 23 Dec, via Sportstar"
   }
  ],
  "unseen": [
+  {
+   "n": 37,
+   "id": "unseen-india-37",
+   "name": "Sourav Kothari",
+   "tag": "Billiards, Kolkata",
+   "hl": "National. Asian. World. One year.",
+   "when": "Asian title: Saturday 26 Dec 2026, Bangkok. Told here on 29 Dec",
+   "sf": "Sourav Kothari won the Asian Billiards Championship in Bangkok on Saturday. It completed the National, Asian and World titles in one calendar year.",
+   "facts": [
+    [
+     "4-2",
+     "in the Asian final, after four and a half hours"
+    ],
+    [
+     "3 titles",
+     "National, World and Asian, all in 2026"
+    ],
+    [
+     "1990",
+     "when his father, Manoj Kothari, was world champion"
+    ]
+   ],
+   "body": [
+    "In the final in Bangkok on Saturday, he beat Myanmar’s Min Sithu Tun 4-2 in a best-of-seven match that lasted four and a half hours. Breaks of 79 and 76 put him 3-1 up, and a break of 86 in the sixth frame finished it. It is his second Asian title.",
+    "His year began with the National title in January, “just days after his father’s death”, as PTI put it. In April he defended his IBSF World Billiards Championship title. Saturday’s win completed the set.",
+    "His father, Manoj Kothari, was world billiards champion in 1990, won the Dhyan Chand Award in 2005 and was India’s chief national coach. He died on 5 January 2026, aged 67.",
+    "Sourav first won the world title in 2025. That made them “one of the few father-son world champions in the sport’s history”, The Bridge wrote.",
+    "Pankaj Advani has won all three in the same year four times.",
+    "“I never imagined that one day I would go on to win the National, Asian and World titles in the same year. It has been a stellar year. I only wish dad was here to see it,” he told PTI. He is 42, and from Kolkata."
+   ],
+   "src": "PTI via Sportstar, 26 Dec. Manoj Kothari: The Bridge and AIR News, 5 Jan 2026"
+  },
   {
    "n": 36,
    "id": "unseen-india-36",
@@ -835,23 +911,38 @@ window.TSB.issue={
     "b": "2.4",
     "t": "goog",
     "ty": "Googly",
-    "tp": "A hat-trick in the first over of a Test",
-    "now": 1
+    "tp": "A hat-trick in the first over of a Test"
    },
    {
     "b": "2.5",
-    "t": "next",
-    "ty": "Next ball",
-    "tp": "Follow-On, part 1: Lord’s 2002, 146 for 5 chasing 326"
+    "t": "fo",
+    "ty": "Follow-On, part 1",
+    "tp": "Lord’s 2002: 146 for 5, chasing 326",
+    "now": 1
    },
    {
     "b": "2.6",
-    "t": "open",
-    "ty": "To come",
-    "tp": ""
+    "t": "next",
+    "ty": "Next ball",
+    "tp": "Follow-On, part 2: the chase at Lord’s"
    }
   ],
   "balls": [
+   {
+    "b": "2.5",
+    "t": "fo",
+    "chip": "Follow-On, Part 1",
+    "hl": "Lord’s, 2002: 146 for 5, chasing 326.",
+    "when": "Ball 2.5, 29 Dec",
+    "body": [
+     "Last ball’s answer first: Irfan Pathan, in Karachi in 2006.",
+     "Now the NatWest Series final at Lord’s, 13 July 2002. England batted first and made 325 for 5. Marcus Trescothick made 109 off 100 balls, Nasser Hussain 115 off 128 and Andrew Flintoff 40 off 32.",
+     "India started fast: Sourav Ganguly made 60 off 43 balls and Virender Sehwag 45 off 49. But Dinesh Mongia made 9, Rahul Dravid 5 and Sachin Tendulkar 14 off 19.",
+     "India were 146 for 5 in the 24th over, with 180 more needed from 26 overs. At the crease were Yuvraj Singh, 20, and Mohammad Kaif, 21.",
+     "What happened next is the next ball."
+    ],
+    "src": "ESPNcricinfo scorecard, ODI no. 1856"
+   },
    {
     "b": "2.4",
     "t": "goog",
@@ -865,7 +956,7 @@ window.TSB.issue={
     ],
     "body": [
      "India still lost that Test, by 341 runs.",
-     "The answer opens the next ball."
+     "The answer, revealed at the start of Ball 2.5: Irfan Pathan."
     ],
     "src": "Historic scorecard, ESPNcricinfo; CricTracker"
    },

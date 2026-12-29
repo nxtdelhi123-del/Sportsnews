@@ -17,8 +17,9 @@ stories for each sport, Unseen India and Over and Out. It is a static site with 
 - **Live scores.** On now, Results and Coming up. On a phone a three-way switch shows one list at a time.
 - **A block for each sport.** Built from each story's `sec`. A sport with four or more stories runs full width
   with an "All N stories" page behind it; the rest sit side by side.
-- **Story pages.** The cover story's page carries the over, ball by ball, and the scorecard; the chess story's
-  page carries the standings box.
+- **Story pages.** A story can carry extras: an over, ball by ball (`over`), and a box of figures (`card`,
+  `place`, `result`, `perf`, and `perfHead` for the box's second heading). They sit on the story as `extra`, or
+  on the `cover` block for the cover story. The chess story's page carries the standings box.
 
 | File | What it holds | How it changes |
 |---|---|---|
@@ -87,7 +88,8 @@ Opening `magazine/index.html` as it is in the repo shows the page without the li
   (release assets or a file host) within a few months.
 - **A new day's issue:** edit `data/issue.js`: `date`, `day`, `dmy`, the `cover` block, `features`, `briefing`,
   `earlier`, and the new stories at the top of `stories` (id, sec, kick, hl, when, sf, img, cap, body[], status, src).
-  Photos go in `img/`. Only verified facts, with the status and source on every story.
+  Photos go in `img/`. Only verified facts, with the status and source on every story. Give each of the day's
+  posts a line in `data/desk.js` with `"to"` set to its story, so it shows under Highlights of the day with its reel.
 - **The design:** edit the parts in `src/`, then rebuild the page:
   `cd magazine/src && { cat head.html style.css body.html render.js; printf '\n</script>\n</body>\n</html>\n'; } > ../index.html`
 
