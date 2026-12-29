@@ -181,24 +181,62 @@ window.TSB.issue={
    "id": "india-women-one-win",
    "sec": "cricket",
    "kick": "India women in South Africa, 2nd T20I",
-   "hl": "India women, one win from the series.",
-   "when": "2nd T20I: Tuesday 29 Dec, 9:30 PM IST, Potchefstroom",
-   "sf": "India lead South Africa 1-0 in the three-match T20I series. A win at Senwes Park on Tuesday night seals it.",
-   "img": "shafali-17",
-   "cap": "Shafali Verma after the 1st T20I, Benoni, 26 Dec. Picture: Sumeet Parmar / CREIMAS for BCCI",
-   "quote": [
-    "We are 17 now, and we have 17 match-winners.",
-    "Shafali Verma, India’s vice-captain"
-   ],
+   "hl": "1-1 in South Africa. Decider on Wednesday.",
+   "when": "Tuesday night, 29 Dec, Potchefstroom",
+   "sf": "South Africa beat India women by 29 runs in the second T20I. Marizanne Kapp made 71 and Chloe Tryon took 5 for 16.",
+   "fig": "1-1",
+   "note": "India women lose by 29",
+   "img": "mandhana-2nd-t20i",
+   "cap": "Smriti Mandhana made 27 off 15 balls in the chase. Potchefstroom, 29 Dec. Picture: Sumeet Parmar / CREIMAS for BCCI",
    "body": [
-    "In the first T20I in Benoni, South Africa made 157 for 9 and India chased it with 15 balls to spare. Four of the nine wickets were run-outs.",
-    "Shafali Verma made 61 not out off 45 balls, and Richa Ghosh 26 not out off 10.",
-    "India are unbeaten on the tour so far. The Test was drawn, and they won the ODIs 3-0.",
-    "South Africa have still won five of the last seven T20Is between the sides, including a 4-1 series win at home in April.",
-    "The second T20I is at Senwes Park, Potchefstroom, at 9:30 PM IST on Tuesday. The third is at the same ground on Wednesday."
+    "South Africa beat India women by 29 runs in the second T20I in Potchefstroom on Tuesday night. The three-match series is level at 1-1.",
+    "India won the toss and bowled. Marizanne Kapp made 71 off 39 balls, with six fours and three sixes, and got to her fifty in 29. South Africa finished on 179 for 6.",
+    "India were 81 for 4 at the halfway mark and ended on 150 for 9. Amanjot Kaur top-scored with 39 not out off 32 balls. Smriti Mandhana made 27 off 15.",
+    "Chloe Tryon took 5 for 16 in her four overs. Kapp added 2 for 32 to her 71.",
+    "Prema Rawat, with 2 for 23, was the pick of India’s bowlers.",
+    "It is India’s first defeat of the tour. The Test was drawn, and they won the ODIs 3-0 and the first T20I by five wickets.",
+    "The decider is at the same ground on Wednesday, 30 December, at 9:30 PM IST."
    ],
+   "extra": {
+    "place": "2nd T20I, Potchefstroom, Tuesday 29 December",
+    "card": [
+     [
+      "South Africa",
+      "179/6",
+      "20 overs"
+     ],
+     [
+      "India",
+      "150/9",
+      "20 overs"
+     ]
+    ],
+    "result": "South Africa won by 29 runs. Series: 1-1",
+    "perf": [
+     [
+      "Marizanne Kapp",
+      "71",
+      "39"
+     ],
+     [
+      "Amanjot Kaur",
+      "39*",
+      "32"
+     ],
+     [
+      "Smriti Mandhana",
+      "27",
+      "15"
+     ],
+     [
+      "Sune Luus",
+      "26",
+      "14"
+     ]
+    ]
+   },
    "status": "Confirmed",
-   "src": "ESPNcricinfo scorecard; Sportstar/PTI preview, 28 Dec; BCCI.tv press conference"
+   "src": "ESPNcricinfo scorecard, 29 Dec; BCCI.tv match gallery; Sportstar/PTI preview, 28 Dec"
   },
   {
    "id": "city-can-cut-lead",

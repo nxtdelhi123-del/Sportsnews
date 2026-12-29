@@ -3,7 +3,7 @@ window.TSB=window.TSB||{};
 window.TSB.reels=[
  {"id":"2026-12-29-jaiswal-four-hundreds","date":"2026-12-29","title":"Four hundreds. No ODI place.","secs":12,"to":"jaiswal-four-hundreds","credit":"Photos: K. Murali Kumar / Sportstar (file)"},
  {"id":"2026-12-29-ronaldo-992","date":"2026-12-29","title":"8 goals from 1,000.","secs":14,"to":"ronaldo-992","credit":"Video: Globe Soccer via ESPN. Photo: Yasser Bakhsh / Getty Images"},
- {"id":"2026-12-29-india-women-one-win","date":"2026-12-29","title":"“We have 17 match-winners.”","secs":15,"to":"india-women-one-win","credit":"Video and photos: BCCI"},
+ {"id":"2026-12-29-india-women-one-win","date":"2026-12-29","title":"“We have 17 match-winners.”","secs":15,"credit":"Video and photos: BCCI"},
  {"id":"2026-12-29-pranav-45th-seed","date":"2026-12-29","title":"45th seed. World champion.","secs":12,"to":"pranav-45th-seed","credit":"Photos: FIDE"},
  {"id":"2026-12-29-india-2026-t20i","date":"2026-12-29","title":"439 sixes. 29 wins. One year.","secs":14,"to":"india-2026-t20i","credit":"Video and photo: BCCI"},
  {"id":"2026-12-28-pranav-world-rapid-champion","date":"2026-12-28","title":"World rapid champion. 13 games, 0 defeats.","secs":12,"to":"world-rapid-final-day","credit":"Photos: FIDE (file)"},

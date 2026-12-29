@@ -5,9 +5,10 @@
 window.TSB=window.TSB||{};
 window.TSB.desk={
  "notes":[
+  {"at":"2026-12-29T19:26:00Z","text":"South Africa beat India women by 29 runs and level the T20I series 1-1. The decider is on Wednesday, 9:30 PM IST.","to":"india-women-one-win"},
   {"at":"2026-12-29T09:08:00Z","text":"Yashasvi Jaiswal hits 137 not out, his fourth hundred of this Vijay Hazare Trophy.","to":"jaiswal-four-hundreds","reel":"2026-12-29-jaiswal-four-hundreds"},
   {"at":"2026-12-29T05:45:00Z","text":"Cristiano Ronaldo, on 992 goals, about No. 1,000: “I dream about that.”","to":"ronaldo-992"},
-  {"at":"2026-12-29T05:30:00Z","text":"India women can seal the T20I series in South Africa on Tuesday night: 2nd T20I, 9:30 PM IST.","to":"india-women-one-win"},
+  {"at":"2026-12-29T05:30:00Z","text":"India women can seal the T20I series in South Africa on Tuesday night: 2nd T20I, 9:30 PM IST.","to":"india-women-one-win","reel":"2026-12-29-india-women-one-win"},
   {"at":"2026-12-29T05:15:00Z","text":"The morning after: how V Pranav, the 45th seed, became world rapid champion.","to":"pranav-45th-seed"},
   {"at":"2026-12-29T05:00:00Z","text":"India end 2026 with 29 T20I wins and 439 sixes. No team had hit 400 in a year.","to":"india-2026-t20i"},
   {"at":"2026-12-28T16:32:00Z","text":"V Pranav is world rapid champion: 10/13, unbeaten, after beating Praggnanandhaa in the last round.","to":"world-rapid-final-day"},
@@ -20,7 +21,7 @@ window.TSB.desk={
  ],
  "fixtures":[
   {"at":"2026-12-28T16:32:00Z","done":true,"sport":"Chess","league":"World Rapid, Istanbul","title":"V Pranav wins the World Rapid","detail":"10/13, unbeaten. Six players on 9.5, Carlsen among them. Praggnanandhaa 9, Arjun Erigaisi 8.5. Women: Lei Tingjie 9/11, champion. Humpy 8","to":"world-rapid-final-day"},
-  {"at":"2026-12-29T11:02:00Z","sport":"Chess","league":"World Blitz, Istanbul","title":"World Blitz, day 1","detail":"Open: 13 of 19 rounds. Women: 10 of 15. The top four in each reach Wednesday’s knockout"},
+  {"at":"2026-12-29T17:14:00Z","done":true,"sport":"Chess","league":"World Blitz, Istanbul","title":"Niemann leads the World Blitz after day 1","detail":"Open, 13 of 19 rounds: Hans Niemann 10.5. Xiong and Gurel 10. Carlsen and Arjun Erigaisi 9.5. Nihal Sarin, Praggnanandhaa and V Pranav 9. Women, 10 of 15: Song Yuxin 9. Humpy and Vaishali 7.5"},
   {"at":"2026-12-30T11:02:00Z","sport":"Chess","league":"World Blitz, Istanbul","title":"World Blitz, final day","detail":"The last Swiss rounds, then the semi-finals and finals from about 8 PM IST"}
  ]
 };
