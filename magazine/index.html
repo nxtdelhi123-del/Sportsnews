@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Sports Binge magazine</title>
-<meta name="claude:search" content="The Sports Binge online sports magazine. A daily issue with a magazine cover and cover story, a live desk with scores, results and fixtures in Indian time for cricket, football, basketball and chess, a rail of the page's reels that play in place, features, a briefing of shorter stories, the Unseen India series on Indian athletes, and the Over and Out cricket series. Every story opens as a full article with its sources.">
-<meta name="description" content="The Sports Binge online magazine. Sports beyond the game: a daily cover story, live scores in Indian time, our reels, Unseen India and Over and Out.">
+<meta name="claude:search" content="The Sports Binge online sports magazine, laid out as a news front page. Top news with one lead story and a list, highlights of the day with the reel for each moment, live scores, results and fixtures in Indian time for cricket, football, basketball and chess, a rail of the page's reels that play in place, a block of stories for each sport, the Unseen India series on Indian athletes, and the Over and Out cricket series. Every story opens as a full article with its sources.">
+<meta name="description" content="The Sports Binge online magazine. Sports beyond the game: top news, highlights of the day, live scores in Indian time, our reels, Unseen India and Over and Out.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="The Sports Binge">
 <meta property="og:title" content="The Sports Binge magazine">
-<meta property="og:description" content="Sports beyond the game: a daily cover story, live scores in Indian time, our reels, Unseen India and Over and Out.">
+<meta property="og:description" content="Sports beyond the game: top news, highlights of the day, live scores in Indian time, our reels, Unseen India and Over and Out.">
 <!--share-->
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -35,7 +35,7 @@
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-padding-top:64px}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:62px}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.55 var(--ft);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 img,video{display:block;max-width:100%;height:auto}
 a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:from-font}
@@ -52,6 +52,31 @@ button{font:inherit;color:inherit}
 :root[data-theme=dark] .d-only{display:none}:root[data-theme=dark] .n-only{display:block}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .d-only{display:none}:root:not([data-theme=light]) .n-only{display:block}}
 
+
+/* masthead: date, nameplate, follow */
+.mast{border-bottom:4px double var(--ink)}
+.mast-in{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px clamp(12px,3vw,32px);padding-block:clamp(14px,2vw,22px) clamp(12px,1.6vw,18px)}
+.issue{font:500 .875rem/1.35 var(--fu);text-wrap:balance}
+.issue b{font-weight:800;display:block}
+.issue span{display:block;color:var(--ink-3)}
+.logo img{width:clamp(112px,14vw,196px);height:auto}
+.fol{justify-self:end;font:800 .8125rem/1 var(--fu);padding:11px 14px 10px;background:var(--ink);color:var(--paper);text-decoration:none;white-space:nowrap;transition:background-color .15s}
+.fol:hover{background:var(--red);color:#fff}
+
+/* section tabs: stay at the top of the screen */
+.tabs{position:sticky;top:0;z-index:40;background:var(--paper);border-bottom:2px solid var(--ink)}
+.tabs-in{display:flex;align-items:center;min-height:50px}
+.tabs .home{flex:none;width:0;opacity:0;overflow:hidden;transition:width .25s var(--out),margin .25s var(--out),opacity .2s}
+.tabs.stuck .home{width:30px;margin-right:14px;opacity:1}
+.tabs .home img{width:30px;height:30px;border-radius:50%}
+.tabs-s{display:flex;gap:clamp(18px,2.2vw,30px);overflow-x:auto;scrollbar-width:none;white-space:nowrap;flex:1;font:700 .9375rem/1 var(--fu);font-stretch:92%;mask-image:linear-gradient(90deg,#000 calc(100% - 30px),transparent)}
+.tabs-s::-webkit-scrollbar{display:none}
+.tabs-s a{text-decoration:none;padding:18px 0 13px;border-bottom:4px solid transparent}
+.tabs-s a:first-child{margin-left:auto}.tabs-s a:last-child{margin-right:auto;padding-right:26px}
+.tabs-s a:hover{color:var(--red)}
+.tabs-s a[aria-current]{border-bottom-color:var(--red)}
+.tabs-s .on::before,.stamp i{content:"";display:inline-block;width:.5em;height:.5em;border-radius:50%;background:#C8281C;margin-right:.45em;vertical-align:.08em}
+
 /* stop-press strip */
 .tick{background:var(--pink);color:#161513;border-bottom:2px solid #161513}
 .tick-in{display:flex;align-items:center;gap:14px;min-height:44px}
@@ -61,56 +86,59 @@ button{font:inherit;color:inherit}
 .tick li b{font-weight:800;margin-right:.5em}
 .tick .all{white-space:nowrap;font:700 .8125rem/1 var(--fu);padding:8px 0}
 
-/* cover */
-.cover{display:grid;grid-template-columns:auto minmax(0,1fr);border-bottom:2px solid var(--ink)}
-.spine{background:#C8281C;color:#fff;width:36px;display:flex;justify-content:space-between;align-items:center;writing-mode:vertical-rl;transform:rotate(180deg);padding:22px 0;font:800 .6875rem/1 var(--fu);letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
-.plate{display:grid;grid-template-columns:auto 1fr;gap:10px 28px;align-items:end;padding-block:20px 14px;border-bottom:4px double var(--ink)}
-.logo img{width:clamp(132px,16vw,214px);height:auto}
-.plate-r{display:grid;gap:14px;justify-items:end}
-.issue{font:500 .875rem/1.3 var(--fu);text-align:right}
-.issue b{font-weight:800}
-.nav{display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:flex-end;font:700 .9375rem/1.2 var(--fu);font-stretch:92%}
-.nav a{text-decoration:none;padding-block:4px}
-.nav a:hover{color:var(--red)}
-.nav .live i,.stamp i{display:inline-block;width:.5em;height:.5em;border-radius:50%;background:#C8281C;margin-right:.45em;vertical-align:.08em}
-.cover-main{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(20px,4vw,60px);align-items:start;padding-block:clamp(22px,3.4vw,46px) clamp(24px,3.4vw,46px)}
-.cover h1{font-weight:400}
-.fig{position:relative;display:inline-block;font:400 clamp(9.5rem,25vw,21.5rem)/.8 var(--fd);letter-spacing:-.02em;margin:.02em 0 0 -.03em}
-.fig svg.ring{position:absolute;left:-7%;top:-2%;width:114%;height:112%;overflow:visible;pointer-events:none}
+
+/* a block of the front page: a centred heading between two rules, one lead story, then a list */
+.blk{padding-block:clamp(26px,4vw,56px)}
+.hd{display:flex;align-items:center;gap:clamp(12px,2.2vw,26px);font:400 clamp(1.75rem,4.4vw,3rem)/1.04 var(--fd);letter-spacing:-.005em;text-align:center;text-wrap:balance}
+.hd::before,.hd::after{content:"";flex:1;min-width:16px;border-top:4px double var(--ink)}
+.hd-sub{font:400 1.0625rem/1.4 var(--ft);color:var(--ink-2);text-align:center;max-width:34em;margin:.5em auto 0;text-wrap:balance}
+.tn,.sec{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,3.6vw,56px);align-items:start;margin-top:clamp(16px,2.4vw,30px)}
+.lead{display:block;text-decoration:none}
+.lead h3{font:400 clamp(1.6rem,3vw,2.375rem)/1.06 var(--fd);text-wrap:balance}
+.lead.big h3{font-size:clamp(2rem,4.6vw,3.625rem);line-height:1.03}
+.lead .deck{font-size:clamp(1rem,1.3vw,1.125rem);line-height:1.45;color:var(--ink-2);max-width:38em;margin-top:.6em;text-wrap:pretty}
+.lead.big .deck{font-size:clamp(1.0625rem,1.45vw,1.25rem)}
+.lead figure{margin-top:14px}
+.lead img{width:100%;aspect-ratio:3/2;object-fit:cover;object-position:50% 18%}
+.lead:hover h3{color:var(--red)}
+.lead:hover .fig{color:var(--ink)}
+.fig{position:relative;display:inline-block;font:400 clamp(5.4rem,19vw,10.5rem)/.8 var(--fd);letter-spacing:-.02em;margin:.08em 0 0 -.03em}
+.fig svg.ring{position:absolute;left:-8%;top:-5%;width:116%;height:118%;overflow:visible;pointer-events:none}
 .ring path{fill:none;stroke:var(--red);stroke-width:1.7;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0}
-.note{position:absolute;left:105%;top:40%;display:flex;align-items:center;gap:.3em;white-space:nowrap;font:700 clamp(1.05rem,2vw,1.7rem)/1 var(--fh);letter-spacing:0;color:var(--red);transform:rotate(-5deg)}
+.note{position:absolute;left:107%;top:38%;display:flex;align-items:center;gap:.3em;white-space:nowrap;font:700 clamp(1.05rem,2vw,1.6rem)/1 var(--fh);letter-spacing:0;color:var(--red);transform:rotate(-5deg)}
 .note svg{width:1.7em;height:.75em;overflow:visible}.note path{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.rest{display:block;font:400 clamp(2.1rem,5.1vw,4.5rem)/1.02 var(--fd);margin-top:.42em;text-wrap:balance}
-.deck{font-size:clamp(1.0625rem,1.45vw,1.25rem);line-height:1.45;max-width:34em;margin-top:.9em;color:var(--ink-2);text-wrap:pretty}
-.overbox{margin-top:1.5rem}
-.overbox .lab{color:var(--ink-3)}
-.over{display:flex;gap:clamp(4px,.9vw,11px);margin-top:.6rem}
-.over li{display:grid;justify-items:center;gap:6px;position:relative}
-.over li:nth-child(2){--i:1}.over li:nth-child(3){--i:2}.over li:nth-child(4){--i:3}.over li:nth-child(5){--i:4}.over li:nth-child(6){--i:5}.over li:nth-child(7){--i:6}.over li:nth-child(8){--i:7}.over li:nth-child(9){--i:8}.over li:nth-child(10){--i:9}.over li:nth-child(11){--i:10}.over li:nth-child(12){--i:11}.over li:nth-child(n+13){--i:12}
-.ball{width:clamp(30px,4.1vw,52px);aspect-ratio:1;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font:800 clamp(.8125rem,1.5vw,1.25rem)/1 var(--fu);font-stretch:80%}
-.ball.six{background:#C8281C;border-color:#C8281C;color:#fff}
-.ball.four{background:var(--ink);color:var(--paper)}
-.ball.wd{border-style:dashed}
-.nb{position:absolute;top:-7px;right:-5px;background:var(--paper);border:1.5px solid var(--ink);color:var(--ink);border-radius:9px;padding:1px 4px 0;font:800 .5625rem/1.3 var(--fu);text-transform:uppercase;letter-spacing:.03em}
-.run{font:600 .75rem/1 var(--fu);font-variant-numeric:tabular-nums;color:var(--ink-3)}
-.over li:last-child .run{color:var(--ink);font-weight:900;font-size:.875rem}
-.cover .go{display:inline-block;margin-top:1.5rem}
-.cover-photo img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.rest{display:block;margin-top:.5em}
+.rows{border-top:1px solid var(--ink)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:start;padding:14px 0 15px;border-bottom:1px solid var(--hair);text-decoration:none}
+.row h3{font:400 clamp(1.1875rem,1.65vw,1.375rem)/1.14 var(--fd);text-wrap:balance}
+.row img{width:clamp(96px,10vw,132px);aspect-ratio:4/3;object-fit:cover;object-position:50% 18%}
+.row .meta{margin-top:.55em}
+.row:hover h3{color:var(--red)}
+.va{display:block;width:max-content;max-width:100%;margin:20px auto 0;padding:13px 18px 12px;border:2px solid var(--ink);font:800 .875rem/1 var(--fu);text-decoration:none;transition:background-color .15s,color .15s}
+.va:hover{background:var(--ink);color:var(--paper)}
+.meta{font:600 .8125rem/1.3 var(--fu);color:var(--ink-3);margin-top:.9em}
+.meta b{color:var(--red);font-weight:800;text-transform:uppercase;letter-spacing:.05em;margin-right:.6em}
+.sf{font:400 clamp(1.15rem,1.65vw,1.4375rem)/1.4 var(--ft);color:var(--ink-2);max-width:36em;margin-top:.7em;text-wrap:pretty}
 figcaption{font:500 .75rem/1.4 var(--fu);color:var(--ink-3);margin-top:8px}
-.lines{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ink)}
-.lines a{display:grid;grid-template-columns:86px minmax(0,1fr);gap:16px;align-items:center;padding:16px 20px 18px;text-decoration:none;border-left:1px solid var(--hair)}
-.lines a:first-child{padding-left:0;border-left:0}
-.lines img,.lines .sw{width:86px;height:86px;object-fit:cover;object-position:50% 20%}
-.lines .sw{display:grid;place-items:center;font:400 2.4rem/1 var(--fd);color:#161513;background:linear-gradient(168deg,var(--saffron) 0 34%,#FAF8F2 34% 66%,var(--green) 66%)}
-.lines strong{display:block;font:400 clamp(1.125rem,1.7vw,1.4375rem)/1.1 var(--fd);margin-top:5px;text-wrap:balance}
-.lines a:hover strong{color:var(--red)}
-.lines .lab{color:var(--ink-3)}
+.ball{width:clamp(30px,4.1vw,52px);aspect-ratio:1;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font:800 clamp(.8125rem,1.5vw,1.25rem)/1 var(--fu);font-stretch:80%}
+
+/* highlights of the day */
+.hl{padding-top:0}
+.hl-list{columns:2 420px;column-gap:clamp(24px,3.6vw,56px);margin-top:clamp(14px,2vw,24px);border-top:1px solid var(--ink)}
+.hl-list li{break-inside:avoid;display:grid;grid-template-columns:5.2em minmax(0,1fr) auto;gap:12px;align-items:start;padding:13px 0 14px;border-bottom:1px solid var(--hair)}
+.hl-list time{font:800 .8125rem/1.45 var(--fu);font-variant-numeric:tabular-nums}
+.hl-list time span{display:block;font-weight:600;color:var(--ink-3)}
+.hl-list .t{font:500 1.125rem/1.32 var(--ft);text-decoration:none;text-wrap:pretty}
+.hl-list a.t:hover{text-decoration:underline}
+.hp{position:relative;flex:none;width:46px;aspect-ratio:9/16;padding:0;border:0;background:#000;cursor:pointer;overflow:hidden}
+.hp img{width:100%;height:100%;object-fit:cover}
+.hp i{position:absolute;left:50%;bottom:6px;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:#F3F1EA;color:#191816;display:grid;place-items:center;transition:transform .18s var(--out)}
+.hp svg{width:8px;height:9px;fill:currentColor;margin-left:2px}
+.hp:hover i{transform:scale(1.12)}
 
 /* live desk */
 .desk{background:var(--pink);color:#161513;--ink:#161513;--ink-2:#40302A;--ink-3:#5E4A42;--hair:#D7A18E;border-bottom:2px solid #161513;padding-block:clamp(30px,4.4vw,60px) clamp(34px,5vw,68px)}
-.sec-head{display:flex;justify-content:space-between;align-items:end;gap:14px 28px;flex-wrap:wrap}
-.big{font:400 clamp(2.5rem,6vw,4.75rem)/.98 var(--fd);letter-spacing:-.01em;text-wrap:balance}
-.stamp{font:600 .875rem/1.35 var(--fu);text-align:right}
+.stamp{font:600 .875rem/1.35 var(--fu);text-align:center;margin-top:.7em}
 .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(18px,3vw,44px);margin-top:clamp(18px,2.4vw,30px)}
 .col h3{font:800 .875rem/1 var(--fu);text-transform:uppercase;letter-spacing:.06em;border-top:4px solid #161513;padding-top:10px}
 .sb{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 12px;padding:11px 0 12px;border-bottom:1px solid var(--hair)}
@@ -121,49 +149,15 @@ figcaption{font:500 .75rem/1.4 var(--fu);color:var(--ink-3);margin-top:8px}
 .sb .st{grid-column:1/-1;font:600 .75rem/1.3 var(--fu);color:var(--ink-3);margin-top:3px}
 .sb .st a{color:#161513}
 .none{font:500 .9375rem/1.4 var(--fu);color:var(--ink-3);padding:12px 0}
-.wire{margin-top:clamp(26px,3.4vw,44px);border-top:4px solid #161513;padding-top:10px}
-.wire h3{font:800 .875rem/1 var(--fu);text-transform:uppercase;letter-spacing:.06em}
-.wire ol{columns:3 260px;column-gap:clamp(18px,3vw,44px);margin-top:6px}
-.wire li{break-inside:avoid;padding:10px 0 11px;border-bottom:1px solid var(--hair);display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:10px}
-.wire time{font:800 .75rem/1.45 var(--fu);font-variant-numeric:tabular-nums}
-.wire time span{display:block;font-weight:600}
-.wire a{font:500 1.0625rem/1.3 var(--ft);text-decoration:none}
-.wire a:hover{text-decoration:underline}
-
-/* cover story */
-.cs{padding-block:clamp(38px,6vw,88px)}
-.cs-grid{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:clamp(24px,4vw,64px);align-items:start}
-.cs h2{max-width:15em}
-.cs h2,.feat h2{font:400 clamp(2.2rem,5vw,4.25rem)/1.03 var(--fd);text-wrap:balance}
-.sf{font:400 clamp(1.15rem,1.65vw,1.4375rem)/1.4 var(--ft);color:var(--ink-2);max-width:36em;margin-top:.7em;text-wrap:pretty}
-.strip{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));border-block:2px solid var(--ink);margin-block:clamp(22px,3vw,38px)}
-.strip li{padding:12px 10px 12px;border-left:1px solid var(--hair);display:grid;gap:4px;align-content:start}
-.strip li:first-child{border-left:0;padding-left:0}
-.strip .n{font:600 .6875rem/1 var(--fu);letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3)}
-.strip .r{font:400 clamp(1.8rem,3.2vw,2.75rem)/1 var(--fd)}
-.strip .six .r{color:var(--red)}
-.strip .t{font:500 .75rem/1.3 var(--fu);min-height:2.6em;color:var(--ink-2)}
-.strip .tot{font:800 .8125rem/1 var(--fu);font-variant-numeric:tabular-nums;border-top:1px solid var(--hair);padding-top:7px}
-.strip .tot::before{content:"Total ";font-weight:500;color:var(--ink-3)}
-.prose p{margin-bottom:1em;max-width:66ch;text-wrap:pretty}
-.prose.cols2{columns:2;column-gap:clamp(22px,3vw,40px)}
-.prose.drop p:first-child::first-letter{float:left;font:400 4.5rem/.84 var(--fd);padding:.05em .1em 0 0}
-.box{border:2px solid var(--ink);padding:16px 18px 18px;font-family:var(--fu)}
-.box h3{font:800 .8125rem/1.2 var(--fu);letter-spacing:.06em;text-transform:uppercase;border-bottom:1px solid var(--ink);padding-bottom:9px}
-.box table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
-.box td{padding:8px 0;border-bottom:1px solid var(--hair);font-size:.9375rem;vertical-align:baseline}
-.box td.v{text-align:right;font-weight:800;font-size:1.25rem}
-.box td.s{text-align:right;color:var(--ink-3);font-size:.8125rem;padding-left:10px;white-space:nowrap}
-.box .res{font:700 .9375rem/1.35 var(--fu);margin-top:12px}
-.box .perf td{font-size:.875rem}.box .perf td.v{font-size:1rem}
-.box h4{font:700 .75rem/1 var(--fu);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin-top:18px}
-.srcline{font:500 .8125rem/1.45 var(--fu);color:var(--ink-3);margin-top:1.4em;max-width:66ch}
-.srcline b{color:var(--ink);font-weight:800}
+.seg{display:none;margin-top:16px;border:2px solid #161513}
+.seg button{flex:1;min-height:44px;padding:0 6px;border:0;border-left:2px solid #161513;background:none;font:800 .8125rem/1 var(--fu);color:#161513;cursor:pointer}
+.seg button:first-child{border-left:0}
+.seg button[aria-pressed=true]{background:#161513;color:var(--pink)}
+.seg i{font-style:normal;font-weight:600;margin-left:.4em;opacity:.75;font-variant-numeric:tabular-nums}
 
 /* reels */
 .reels{background:var(--night);color:#F3F1EA;--ink:#F3F1EA;--ink-2:#D8D4C9;--ink-3:#B4AFA3;--hair:#3B3834;--red:#F0624F;padding-block:clamp(36px,5vw,72px)}
-.reels .sub{font:400 1.125rem/1.4 var(--ft);color:var(--ink-2);max-width:30em;margin-top:.5em}
-.rbtns{display:flex;gap:8px}
+.rbtns{display:flex;gap:8px;justify-content:center;margin-top:16px}
 .rbtns button{width:46px;height:46px;border:1.5px solid #F3F1EA;background:none;border-radius:50%;cursor:pointer;display:grid;place-items:center;transition:background-color .15s,color .15s}
 .rbtns button:hover{background:#F3F1EA;color:#191816}
 .rbtns svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
@@ -181,51 +175,19 @@ figcaption{font:500 .75rem/1.4 var(--fu);color:var(--ink-3);margin-top:8px}
 .reel p a{color:#F3F1EA}
 .follow{margin-top:20px;font:500 .9375rem/1.4 var(--fu);color:var(--ink-2)}
 
-/* features */
-.feats{padding-block:clamp(10px,2vw,24px) clamp(30px,5vw,70px)}
-.feat{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4.5vw,72px);align-items:center;padding-block:clamp(30px,5vw,68px)}
-.feat+.feat{border-top:1px solid var(--ink)}
-.feat.flip{grid-template-columns:minmax(0,6fr) minmax(0,6fr)}
-.feat.flip figure{order:2}
-.feat figure img{width:100%}
-.feat.flip figure img{aspect-ratio:5/3;object-fit:cover;object-position:50% 0}
-.feat .tall img{aspect-ratio:4/5;object-fit:cover;object-position:50% 12%}
-.meta{font:600 .8125rem/1.3 var(--fu);color:var(--ink-3);margin-top:.9em}
-.meta b{color:var(--ink);font-weight:800;text-transform:uppercase;letter-spacing:.05em;margin-right:.6em}
-.feat blockquote{font:italic 500 clamp(1.4rem,2.5vw,2.125rem)/1.24 var(--ft);margin-top:1.1em;padding-left:.8em;border-left:5px solid var(--red);text-wrap:balance}
-.feat cite{display:block;font:600 .8125rem/1.3 var(--fu);font-style:normal;margin-top:.7em;color:var(--ink-3)}
-.feat .go{display:inline-block;margin-top:1.4em}
-.lead7{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 22px;align-items:center;margin-top:1.3em;border-block:1px solid var(--ink);padding-block:14px}
-.lead7 .n{font:400 clamp(3rem,6vw,5rem)/.9 var(--fd)}
-.lead7 ul{columns:2;column-gap:20px;font:500 .9375rem/1.5 var(--fu)}
-.lead7 li.in{font-weight:800}
-.lead7 li.in::after{content:" IND";font-size:.6875rem;letter-spacing:.06em;color:var(--red)}
-.pairs{margin-top:12px;font:500 .9375rem/1.5 var(--fu)}
-.pairs b{font-weight:800}
 
-/* briefing */
-.brief{padding-block:clamp(34px,5vw,72px);border-top:2px solid var(--ink)}
-.bgrid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0 clamp(18px,2.6vw,38px);margin-top:clamp(16px,2.2vw,28px)}
-.bi{grid-column:span 4;border-top:1px solid var(--ink);padding:14px 0 24px;text-decoration:none;display:block}
-.bi.lead{grid-column:span 8;grid-row:span 2}
-.bi img{width:100%;aspect-ratio:3/2;object-fit:cover;object-position:50% 18%}
-.bi h3{font:400 clamp(1.25rem,1.9vw,1.625rem)/1.12 var(--fd);margin-top:12px;text-wrap:balance}
-.bi.lead h3{font-size:clamp(1.7rem,3.4vw,2.875rem);line-height:1.06}
-.bi .dek{font-size:1rem;line-height:1.45;color:var(--ink-2);margin-top:.5em;max-width:40em}
-.bi:hover h3{color:var(--red)}
-.earlier{margin-top:clamp(18px,3vw,36px);border-top:4px double var(--ink);padding-top:12px}
-.earlier h3{font:800 .875rem/1 var(--fu);text-transform:uppercase;letter-spacing:.06em}
-.earlier ul{columns:2 320px;column-gap:clamp(18px,2.6vw,38px);margin-top:4px}
-.earlier li{break-inside:avoid;border-bottom:1px solid var(--hair);padding:10px 0}
-.earlier a{text-decoration:none;font:600 1.0625rem/1.3 var(--ft)}
-.earlier a:hover{text-decoration:underline}
-.earlier span{display:block;font:500 .75rem/1.4 var(--fu);color:var(--ink-3);margin-top:2px}
+/* a block for each sport: the big ones full width, the small ones side by side */
+.minis{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:clamp(30px,4vw,48px) clamp(20px,2.8vw,40px);align-items:start}
+.mini .hd{font-size:clamp(1.6rem,2.5vw,2.125rem)}
+.mini .lead{margin-top:clamp(14px,1.8vw,22px)}
+.mini .lead h3{font-size:clamp(1.5rem,2vw,1.75rem)}
+.mini .lead .deck{display:none}
+.mini .rows{margin-top:16px}
 
 /* unseen india */
-.ui{border-top:2px solid var(--ink);padding-block:clamp(38px,6vw,88px);overflow:hidden}
-.ui-top{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4.5vw,72px);align-items:center}
-.ui .sub{font:400 1.1875rem/1.4 var(--ft);color:var(--ink-2);max-width:32em;margin-top:.5em}
-.ui-lead{margin-top:clamp(22px,3vw,40px);border-top:1px solid var(--ink);padding-top:16px}
+.ui{padding-block:clamp(26px,4vw,56px) clamp(38px,6vw,80px);overflow:hidden}
+.ui-top{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4.5vw,72px);align-items:center;margin-top:clamp(10px,2vw,24px)}
+.ui-lead{padding-top:4px}
 .ui-lead h3{font:400 clamp(2rem,4.4vw,3.625rem)/1.03 var(--fd);margin-top:.25em;text-wrap:balance}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 20px;margin-top:1.3em;border-top:1px solid var(--hair)}
 .facts div{padding-top:12px}
@@ -255,7 +217,6 @@ details.arch li span{color:var(--ink-3)}
 
 /* over and out */
 .oao{background:var(--night);color:#F3F1EA;--ink:#F3F1EA;--ink-2:#D8D4C9;--ink-3:#B4AFA3;--hair:#3B3834;--red:#F0624F;padding-block:clamp(38px,6vw,88px)}
-.oao .sub{font:400 1.1875rem/1.4 var(--ft);color:var(--ink-2);max-width:32em;margin-top:.5em}
 .trk{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0 clamp(8px,1.6vw,22px);margin-top:clamp(22px,3vw,40px);border-top:1px solid #F3F1EA;padding-top:18px}
 .trk li{display:grid;gap:8px;align-content:start;justify-items:start}
 .trk .ball{border-color:#F3F1EA;width:clamp(38px,4.6vw,58px);font-size:clamp(.8125rem,1.3vw,1.0625rem)}
@@ -295,24 +256,12 @@ details.arch li span{color:var(--ink-3)}
 .back p{max-width:44em;margin-bottom:.7em}
 .back .small{font:500 .8125rem/1.5 var(--fu);color:var(--ink-3)}
 
-/* sticky bar */
-.bar{position:fixed;inset:0 0 auto 0;z-index:40;background:var(--paper);border-bottom:1px solid var(--ink);transform:translateY(-102%);transition:transform .3s var(--out)}
-.bar.on{transform:none}
-.bar-in{display:flex;align-items:center;gap:18px;min-height:52px}
-.bar img{width:34px;height:34px;border-radius:50%}
-.bar nav{display:flex;gap:20px;overflow-x:auto;scrollbar-width:none;white-space:nowrap;flex:1;font:700 .875rem/1 var(--fu);font-stretch:92%}
-.bar nav::-webkit-scrollbar{display:none}
-.bar nav a{text-decoration:none;padding:10px 0}
-.bar nav a:hover{color:var(--red)}
-.bar .d{font:600 .8125rem/1 var(--fu);color:var(--ink-3);white-space:nowrap}
-
 /* sound switch */
 .snd{flex:none;width:44px;height:44px;margin-inline:-8px -12px;display:grid;place-items:center;background:none;border:0;border-radius:50%;cursor:pointer}
 .snd svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .snd path:first-child{fill:currentColor;stroke-width:1.2}
 .snd[aria-pressed=true] .x,.snd[aria-pressed=false] .w{display:none}
 .snd[aria-pressed=false]{opacity:.55}
-.bar.cut{transition:none}
 .art-r{display:flex;align-items:center;gap:20px}
 
 /* opening: the closed magazine, shown only where motion is welcome (see the motion block below) */
@@ -343,49 +292,92 @@ details.arch li span{color:var(--ink-3)}
 .more a:hover{color:var(--red)}
 [hidden]{display:none!important}
 
+
+/* pieces a story page uses: the over ball by ball, the scorecard, a pulled quote */
+.strip{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));border-block:2px solid var(--ink);margin-block:clamp(22px,3vw,38px)}
+.strip li{padding:12px 10px 12px;border-left:1px solid var(--hair);display:grid;gap:4px;align-content:start}
+.strip li:first-child{border-left:0;padding-left:0}
+.strip .n{font:600 .6875rem/1 var(--fu);letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3)}
+.strip .r{font:400 clamp(1.8rem,3.2vw,2.75rem)/1 var(--fd)}
+.strip .six .r{color:var(--red)}
+.strip .t{font:500 .75rem/1.3 var(--fu);min-height:2.6em;color:var(--ink-2)}
+.strip .tot{font:800 .8125rem/1 var(--fu);font-variant-numeric:tabular-nums;border-top:1px solid var(--hair);padding-top:7px}
+.strip .tot::before{content:"Total ";font-weight:500;color:var(--ink-3)}
+.prose p{margin-bottom:1em;max-width:66ch;text-wrap:pretty}
+.prose.drop p:first-child::first-letter{float:left;font:400 4.5rem/.84 var(--fd);padding:.05em .1em 0 0}
+.box{border:2px solid var(--ink);padding:16px 18px 18px;font-family:var(--fu)}
+.box h3{font:800 .8125rem/1.2 var(--fu);letter-spacing:.06em;text-transform:uppercase;border-bottom:1px solid var(--ink);padding-bottom:9px}
+.box table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.box td{padding:8px 0;border-bottom:1px solid var(--hair);font-size:.9375rem;vertical-align:baseline}
+.box td.v{text-align:right;font-weight:800;font-size:1.25rem}
+.box td.s{text-align:right;color:var(--ink-3);font-size:.8125rem;padding-left:10px;white-space:nowrap}
+.box .res{font:700 .9375rem/1.35 var(--fu);margin-top:12px}
+.box .perf td{font-size:.875rem}.box .perf td.v{font-size:1rem}
+.box h4{font:700 .75rem/1 var(--fu);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin-top:18px}
+.box .n{display:block;font:400 clamp(3rem,6vw,4.5rem)/.9 var(--fd);margin-top:14px}
+.box .who{font:500 .9375rem/1.5 var(--fu);margin-top:8px}
+.box .who li.in{font-weight:800}
+.box .who li.in::after{content:" IND";font-size:.6875rem;letter-spacing:.06em;color:var(--red)}
+.box .pl li{font-size:.9375rem;line-height:1.4;padding:8px 0;border-bottom:1px solid var(--hair)}
+.box .pl li:last-child{border-bottom:0;padding-bottom:0}
+.srcline{font:500 .8125rem/1.45 var(--fu);color:var(--ink-3);margin-top:1.4em;max-width:66ch}
+.srcline b{color:var(--ink);font-weight:800}
+.pq{font:italic 500 clamp(1.4rem,2.4vw,2rem)/1.24 var(--ft);margin:1.1em 0 1.2em;padding-left:.8em;border-left:5px solid var(--red);text-wrap:balance;max-width:30em}
+.pq cite{display:block;font:600 .8125rem/1.3 var(--fu);font-style:normal;margin-top:.7em;color:var(--ink-3)}
+.rows.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,3.6vw,56px);margin-top:clamp(18px,2.6vw,30px);border-top:0}
+.rows.two .row{border-top:1px solid var(--ink);border-bottom:0}
+
+/* reel player, opened from a highlight */
+.player{border:0;padding:0;background:#000;color:#F3F1EA;width:min(92vw,calc((100dvh - 150px)*9/16));max-width:none;max-height:none;overflow:visible}
+.player::backdrop{background:rgba(14,13,12,.86)}
+.player video{width:100%;aspect-ratio:9/16;background:#000}
+.player p{position:absolute;inset:100% 0 auto 0;padding-top:10px;font:500 .8125rem/1.4 var(--fu);color:#B4AFA3}
+.player p strong{display:block;font:400 1.125rem/1.16 var(--fd);color:#F3F1EA;margin-bottom:3px}
+.player p a{color:#F3F1EA}
+.player .x{position:absolute;right:-6px;bottom:100%;width:48px;height:48px;border:0;background:none;color:#F3F1EA;cursor:pointer;display:grid;place-items:center}
+.player .x svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
 @media (max-width:900px){
- .cover-main,.cs-grid,.feat,.feat.flip,.ui-top,.oao-grid,.art-body{grid-template-columns:minmax(0,1fr)}
- .feat.flip figure{order:0}
- .cover-main{align-items:start}
- .cover-photo{max-width:520px}
- .cols{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*clamp(16px,4vw,48px));padding-inline:clamp(16px,4vw,48px);scroll-padding-inline:clamp(16px,4vw,48px);padding-bottom:12px;scrollbar-width:thin;scrollbar-color:#B98572 transparent}
- .col{flex:0 0 min(84%,420px);scroll-snap-align:start}
- .lines{grid-template-columns:minmax(0,1fr)}
- .lines a,.lines a:first-child{padding:12px 0;border-left:0;border-top:1px solid var(--hair)}
- .lines a:first-child{border-top:0}
+ .tn,.sec,.ui-top,.oao-grid,.art-body,.rows.two{grid-template-columns:minmax(0,1fr)}
+ .tn,.sec{gap:18px}
+ .seg{display:flex}
+ .cols{display:block;margin-top:0}
+ .col{display:none}
+ .col h3{display:none}
+ .cols[data-show=live] [data-col=live],.cols[data-show=res] [data-col=res],.cols[data-show=next] [data-col=next]{display:block}
  .strip{grid-template-columns:repeat(3,minmax(0,1fr))}
  .strip li{border-left:0;padding-left:0;border-top:1px solid var(--hair)}
  .strip li:nth-child(-n+3){border-top:0}
- .prose.cols2{columns:1}
- .bi,.bi.lead{grid-column:span 12}
  .ui-list,.balls{grid-template-columns:minmax(0,1fr)}
  .flag{margin-block:34px 40px;min-height:320px}
  .trk{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 12px}
  .back-in{grid-template-columns:minmax(0,1fr)}
+ .rbtns{display:none}
+ .tabs-s a:first-child{margin-left:0}
+}
+@media (min-width:1101px){
+ .minis .row img{display:none}
+}
+@media (max-width:1100px){
+ .minis{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:640px){
- .spine{width:12px;font-size:0;padding:0}
  .splash>i{width:12px}
- .plate{grid-template-columns:minmax(0,1fr);justify-items:start}
- .plate-r{justify-items:start}
- .issue{text-align:left}
- .nav{justify-content:flex-start;gap:4px 18px}
- .note{left:104%}
- .stamp{text-align:left}
+ .minis{grid-template-columns:minmax(0,1fr)}
+ .issue{font-size:.75rem}
+ .fol span{display:none}
+ .note{left:105%}
  .facts{grid-template-columns:minmax(0,1fr)}
  .tick .all{display:none}
- .bar .d{display:none}
- .lead7 ul{columns:1}
- .wire li{grid-template-columns:5.2em minmax(0,1fr)}
+ .hl-list li{grid-template-columns:4.6em minmax(0,1fr) auto;gap:10px}
+ .hl-list .t{font-size:1.0625rem}
 }
 @media (prefers-reduced-motion:no-preference){
  html{scroll-behavior:smooth}
- :root:not(.opened) .cover .fig{animation:stampin .45s var(--out) var(--t0) both}
- :root:not(.opened) .cover .rest{animation:rise .5s var(--out) calc(var(--t0) + .12s) both}
- :root:not(.opened) .cover .deck{animation:rise .5s var(--out) calc(var(--t0) + .2s) both}
- :root:not(.opened) .cover-photo img{animation:develop .85s var(--out) var(--t0) both}
+ :root:not(.opened) .lead.big .fig{animation:stampin .45s var(--out) var(--t0) both}
+ :root:not(.opened) .lead.big .rest,:root:not(.opened) .lead.big:not(.has-fig) h3{animation:rise .5s var(--out) calc(var(--t0) + .12s) both}
+ :root:not(.opened) .lead.big .deck{animation:rise .5s var(--out) calc(var(--t0) + .2s) both}
+ :root:not(.opened) .lead.big img{animation:develop .85s var(--out) var(--t0) both}
  :root:not(.opened) .ring path{animation:draw .9s var(--inout) calc(var(--t0) + .4s) both}
- :root:not(.opened) .over li{animation:bowl .3s var(--out) calc(var(--t0) + .55s + var(--i,0)*65ms) both}
  :root:not(.opened) .note{animation:pop .45s var(--out) calc(var(--t0) + 1.25s) both}
  .splash{display:grid;grid-template-columns:auto minmax(0,1fr);position:fixed;inset:0;z-index:90;background:var(--paper);transform-origin:0 50%;box-shadow:30px 0 80px rgba(0,0,0,.28);animation:open .64s var(--page) .62s both}
  :root.hold .splash{animation-play-state:paused}
@@ -396,13 +388,12 @@ details.arch li span{color:var(--ink-3)}
  :root[data-turn=fwd]::view-transition-new(root){z-index:1;animation:lit .58s ease-out both}
  :root[data-turn=back]::view-transition-new(root){z-index:2;animation:turn-over .5s var(--out) both}
  :root[data-turn=back]::view-transition-old(root){z-index:1;animation:dim .5s ease-in both}
- .stamp i,.nav .live i{animation:pulse 2.2s ease-in-out infinite}
+ .stamp i,.tabs-s .on::before{animation:pulse 2.2s ease-in-out infinite}
 }
 @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @keyframes stampin{from{opacity:0;transform:scale(1.07)}to{opacity:1;transform:none}}
 @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @keyframes develop{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
-@keyframes bowl{from{opacity:0;transform:translateY(-8px) scale(.6)}to{opacity:1;transform:none}}
 @keyframes open{0%{transform:perspective(220vw) rotateY(0)}70%{opacity:1}100%{transform:perspective(220vw) rotateY(-86deg);opacity:0;visibility:hidden}}
 @keyframes turn-away{0%{transform:perspective(220vw) rotateY(0)}72%{opacity:1}100%{transform:perspective(220vw) rotateY(-84deg);opacity:0}}
 @keyframes turn-over{0%{transform:perspective(220vw) rotateY(-84deg);opacity:0}28%{opacity:1}100%{transform:perspective(220vw) rotateY(0)}}
@@ -410,70 +401,67 @@ details.arch li span{color:var(--ink-3)}
 @keyframes dim{from{filter:brightness(1)}to{filter:brightness(.8)}}
 @keyframes pop{from{opacity:0;transform:rotate(-5deg) translateX(-8px)}to{opacity:1;transform:rotate(-5deg)}}
 @keyframes pulse{50%{opacity:.35}}
-@media (prefers-reduced-motion:reduce){.bar{transition:none}.play i{transition:none}}
+@media (prefers-reduced-motion:reduce){.tabs .home,.play i,.hp i{transition:none}}
 </style>
 </head>
 <body>
 <div class="splash" id="splash" aria-hidden="true"><i></i><div><img class="d-only" src="img/wordmark.png" alt="" width="544" height="363"><img class="n-only" src="img/wordmark-night.png" alt="" width="544" height="363"><p id="splash-d"></p></div></div>
 <script>document.documentElement.classList.add('hold');window.TSB_T0=performance.now();setTimeout(function(){document.documentElement.classList.remove('hold')},4000)</script>
-<div class="bar" id="bar"><div class="wrap bar-in">
- <a href="#cover" aria-label="Back to the cover"><img src="img/logo.png" alt="" width="34" height="34"></a>
- <nav aria-label="Sections"><a href="#live">Live desk</a><a href="#cover-story">Cover story</a><a href="#watch">The reels</a><a href="#features">Features</a><a href="#briefing">The briefing</a><a href="#unseen-india">Unseen India</a><a href="#over-and-out">Over and Out</a></nav>
- <span class="d" id="bar-d"></span><button type="button" class="snd" aria-pressed="true" aria-label="Page-turn sound" title="Sound is on"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.6h2.8L10 4v12l-4.2-3.6H3z"/><path class="w" d="M12.8 7.3c.9.7 1.4 1.6 1.4 2.7s-.5 2-1.4 2.7M15 5.1c1.5 1.3 2.3 2.9 2.3 4.9s-.8 3.6-2.3 4.9"/><path class="x" d="m13.2 7.6 4.8 4.8m0-4.8-4.8 4.8"/></svg></button>
-</div></div>
 
 <main id="mag">
+<header class="mast" id="top"><div class="wrap mast-in">
+ <p class="issue" id="issue"></p>
+ <a class="logo" href="#top"><img class="d-only" src="img/wordmark.png" alt="The Sports Binge, online magazine" width="544" height="363"><img class="n-only" src="img/wordmark-night.png" alt="The Sports Binge, online magazine" width="544" height="363"></a>
+ <a class="fol" href="https://www.instagram.com/thesportsbinge/" rel="noopener">Follow<span> on Instagram</span></a>
+</div></header>
+
+<nav class="tabs" id="tabs" aria-label="Sections"><div class="wrap tabs-in">
+ <a class="home" href="#top" aria-label="Back to the top of the front page" tabindex="-1"><img src="img/logo.png" alt="" width="30" height="30"></a>
+ <div class="tabs-s" id="tabs-s"></div>
+ <button type="button" class="snd" aria-pressed="true" aria-label="Page-turn sound" title="Sound is on"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.6h2.8L10 4v12l-4.2-3.6H3z"/><path class="w" d="M12.8 7.3c.9.7 1.4 1.6 1.4 2.7s-.5 2-1.4 2.7M15 5.1c1.5 1.3 2.3 2.9 2.3 4.9s-.8 3.6-2.3 4.9"/><path class="x" d="m13.2 7.6 4.8 4.8m0-4.8-4.8 4.8"/></svg></button>
+</div></nav>
+
 <section class="tick" aria-label="Latest scores"><div class="wrap tick-in">
- <span class="lab">Stop press</span><ul id="tick"></ul><a class="all" href="#live">All scores</a><button type="button" class="snd" aria-pressed="true" aria-label="Page-turn sound" title="Sound is on"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.6h2.8L10 4v12l-4.2-3.6H3z"/><path class="w" d="M12.8 7.3c.9.7 1.4 1.6 1.4 2.7s-.5 2-1.4 2.7M15 5.1c1.5 1.3 2.3 2.9 2.3 4.9s-.8 3.6-2.3 4.9"/><path class="x" d="m13.2 7.6 4.8 4.8m0-4.8-4.8 4.8"/></svg></button>
+ <span class="lab">Stop press</span><ul id="tick"></ul><a class="all" href="#live">All scores</a>
 </div></section>
 
-<header class="cover" id="cover">
- <div class="spine" aria-hidden="true"><span>The Sports Binge</span><span id="spine-d"></span></div>
- <div class="wrap">
-  <div class="plate" id="plate">
-   <a class="logo" href="#cover"><img class="d-only" src="img/wordmark.png" alt="The Sports Binge, online magazine" width="544" height="363"><img class="n-only" src="img/wordmark-night.png" alt="The Sports Binge, online magazine" width="544" height="363"></a>
-   <div class="plate-r">
-    <p class="issue" id="issue"></p>
-    <nav class="nav" aria-label="In this issue"><a class="live" href="#live"><i></i>Live desk</a><a href="#cover-story">Cover story</a><a href="#watch">The reels</a><a href="#features">Features</a><a href="#briefing">The briefing</a><a href="#unseen-india">Unseen India</a><a href="#over-and-out">Over and Out</a></nav>
-   </div>
-  </div>
-  <div class="cover-main" id="cover-main"></div>
-  <nav class="lines" id="lines" aria-label="Also in this issue"></nav>
- </div>
-</header>
+<section class="blk" id="top-news"><div class="wrap">
+ <h2 class="hd"><span>Top news</span></h2>
+ <div class="tn" id="tn"></div>
+</div></section>
+
+<section class="blk hl" id="highlights"><div class="wrap">
+ <h2 class="hd"><span>Highlights of the day</span></h2>
+ <p class="hd-sub">The big moments, newest first. Where we made a reel, tap it to watch.</p>
+ <ol class="hl-list" id="wire"></ol>
+</div></section>
 
 <section class="desk" id="live"><div class="wrap">
- <div class="sec-head"><h2 class="big">Live desk</h2><p class="stamp" id="stamp"></p></div>
- <div class="cols">
-  <div class="col"><h3>On now</h3><ul id="c-live"></ul></div>
-  <div class="col"><h3>Results</h3><ul id="c-res"></ul></div>
-  <div class="col"><h3>Coming up</h3><ul id="c-next"></ul></div>
+ <h2 class="hd"><span>Live scores</span></h2>
+ <p class="stamp" id="stamp"></p>
+ <div class="seg" id="seg" role="group" aria-label="Which scores to show"><button type="button" data-col="live" aria-pressed="true">On now<i></i></button><button type="button" data-col="res" aria-pressed="false">Results<i></i></button><button type="button" data-col="next" aria-pressed="false">Coming up<i></i></button></div>
+ <div class="cols" id="cols" data-show="live">
+  <div class="col" data-col="live"><h3>On now</h3><ul id="c-live"></ul></div>
+  <div class="col" data-col="res"><h3>Results</h3><ul id="c-res"></ul></div>
+  <div class="col" data-col="next"><h3>Coming up</h3><ul id="c-next"></ul></div>
  </div>
- <div class="wire"><h3>As it happened</h3><ol id="wire"></ol></div>
 </div></section>
 
-<section class="cs" id="cover-story"><div class="wrap" id="cs"></div></section>
-
 <section class="reels" id="watch"><div class="wrap">
- <div class="sec-head"><div><h2 class="big">The reels</h2><p class="sub">Our latest reels, newest first. Tap one to play it here.</p></div>
-  <div class="rbtns"><button type="button" id="rp" aria-label="Scroll to newer reels"><svg viewBox="0 0 18 18"><path d="M11 3 5 9l6 6"/></svg></button><button type="button" id="rn" aria-label="Scroll to older reels"><svg viewBox="0 0 18 18"><path d="m7 3 6 6-6 6"/></svg></button></div></div>
+ <h2 class="hd"><span>Reels</span></h2>
+ <p class="hd-sub">Our latest reels, newest first. Tap one to play it here.</p>
+ <div class="rbtns"><button type="button" id="rp" aria-label="Scroll to newer reels"><svg viewBox="0 0 18 18"><path d="M11 3 5 9l6 6"/></svg></button><button type="button" id="rn" aria-label="Scroll to older reels"><svg viewBox="0 0 18 18"><path d="m7 3 6 6-6 6"/></svg></button></div>
  <div class="rail" id="rail" tabindex="0" role="region" aria-label="Reels"></div>
  <p class="follow">More on Instagram at <a href="https://www.instagram.com/thesportsbinge/" rel="noopener">@thesportsbinge</a>.</p>
 </div></section>
 
-<section class="feats" id="features"><div class="wrap" id="feats"></div></section>
-
-<section class="brief" id="briefing"><div class="wrap">
- <h2 class="big">The briefing</h2>
- <div class="bgrid" id="bgrid"></div>
- <div class="earlier"><h3>Earlier this week</h3><ul id="earlier"></ul></div>
-</div></section>
+<div id="sports"></div>
 
 <section class="ui" id="unseen-india"><div class="wrap" id="ui"></div></section>
 <section class="oao" id="over-and-out"><div class="wrap" id="oao"></div></section>
 
 <footer class="back" id="back"><div class="wrap back-in">
- <a href="#cover"><img class="d-only" src="img/wordmark.png" alt="The Sports Binge" width="544" height="363"><img class="n-only" src="img/wordmark-night.png" alt="The Sports Binge" width="544" height="363"></a>
+ <a href="#top"><img class="d-only" src="img/wordmark.png" alt="The Sports Binge" width="544" height="363"><img class="n-only" src="img/wordmark-night.png" alt="The Sports Binge" width="544" height="363"></a>
  <div>
   <p>The Sports Binge is an online sports magazine. Sports beyond the game.</p>
   <p>Every story here comes from a post we checked against its sources, and the sources are listed on the story. Follow us on Instagram at <a href="https://www.instagram.com/thesportsbinge/" rel="noopener">@thesportsbinge</a>.</p>
@@ -484,6 +472,12 @@ details.arch li span{color:var(--ink-3)}
 
 <article class="art" id="art" hidden></article>
 
+<dialog class="player" id="player" aria-label="Reel player">
+ <button type="button" class="x" aria-label="Close the reel"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="m4 4 10 10M14 4 4 14"/></svg></button>
+ <video controls playsinline preload="none"></video>
+ <p id="player-t"></p>
+</dialog>
+
 <script src="data/issue.js"></script>
 <script src="data/scores.js"></script>
 <script src="data/desk.js"></script>
@@ -493,12 +487,15 @@ details.arch li span{color:var(--ink-3)}
 const T=window.TSB||{},I=T.issue,S=T.scores||{live:[],results:[],next:[]},D=T.desk||{notes:[],fixtures:[]},R=T.reels||[];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const SEC={cricket:'Cricket',football:'Football',basketball:'Basketball',chess:'Chess',boxing:'Boxing'};
+const SEC={cricket:'Cricket',football:'Football',basketball:'Basketball',chess:'Chess',tennis:'Tennis',f1:'Formula 1',hockey:'Hockey',badminton:'Badminton',athletics:'Athletics',boxing:'Boxing',mma:'UFC',pickleball:'Pickleball'};
+const secName=k=>SEC[k]||(k?k[0].toUpperCase()+k.slice(1):'More sport');
+const secLow=k=>k==='f1'||k==='mma'?secName(k):secName(k).toLowerCase();
 const st=Object.fromEntries(I.stories.map(s=>[s.id,s]));
 const ui=Object.fromEntries(I.unseen.map(u=>[u.id,u]));
 const ballId=b=>'ball-'+b.replace('.','-');
 const balls=Object.fromEntries(I.oao.balls.map(b=>[ballId(b.b),b]));
 const RING='M8,52 C6,22 40,4 96,6 C150,8 196,26 194,52 C192,80 150,98 96,96 C46,94 4,78 10,46 C12,34 22,24 34,18';
+const uniq=a=>a.filter((id,i)=>st[id]&&a.indexOf(id)===i);
 
 /* time, always shown in Indian time */
 const Z='Asia/Kolkata';
@@ -511,46 +508,80 @@ const img=(name,alt,cls)=>`<img src="img/${esc(name)}.jpg" alt="${esc(alt||'')}"
 const meta=(b,rest)=>`<p class="meta"><b>${esc(b)}</b>${esc(rest)}</p>`;
 const ps=a=>a.map(p=>`<p>${esc(p)}</p>`).join('');
 
-/* cover */
-$('#issue').innerHTML=`<b>${esc(I.day)}</b> ${esc(I.dmy)}<br>Sports beyond the game`;
-$('#spine-d').textContent=I.date; $('#bar-d').textContent=I.date;
-{const sd=$('#splash-d');if(sd)sd.textContent=I.day+' '+I.dmy}
-const C=I.cover,cs=st[C.story];
-function overRow(){let run=0;return C.over.map(([r,v,t])=>{run+=v;const k=r==='6'?'six':r==='4'?'four':r==='Wd'?'wd':'';
- return `<li><span class="ball ${k}">${esc(r)}</span>${/No-ball/.test(t)?'<i class="nb">nb</i>':''}<span class="run">${run}</span></li>`}).join('')}
-function strip(){let run=0;return `<ol class="strip" aria-label="The over, ball by ball">`+C.over.map(([r,v,t],i)=>{run+=v;
- return `<li class="${r==='6'?'six':''}"><span class="n">Ball ${i+1}</span><span class="r">${esc(r)}</span><span class="t">${esc(t)}</span><span class="tot">${run}</span></li>`}).join('')+`</ol>`}
-$('#cover-main').innerHTML=`<div><h1><span class="fig">${esc(C.fig)}<svg class="ring" viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="${RING}"/></svg><span class="note" aria-hidden="true"><svg viewBox="0 0 52 22"><path d="M50,14 C36,18 20,16 6,9 M6,9 L15,3 M6,9 L13,17"/></svg>${esc(C.note)}</span></span> <span class="rest">${esc(C.rest)}</span></h1>
-<p class="deck">${esc(cs.sf)}</p>
-<div class="overbox"><p class="lab">The over, ball by ball, with the running total</p><ol class="over">${overRow()}</ol></div>
-<a class="go" href="#cover-story">Read the cover story</a></div>
-<figure class="cover-photo"><img src="img/cover.jpg" alt="Vaibhav Sooryavanshi swings through a shot, the ball in the air above him" width="678" height="848"><figcaption>${esc(cs.cap)}</figcaption></figure>`;
-$('#lines').innerHTML=C.lines.map(id=>{const s=st[id],u=ui[id];
- return s?`<a href="#${id}">${img(s.img)}<span><span class="lab">${esc(SEC[s.sec])}</span><strong>${esc(s.hl)}</strong></span></a>`
- :`<a href="#${id}"><span class="sw" aria-hidden="true">${u.n}</span><span><span class="lab">Unseen India No. ${u.n}</span><strong>${esc(u.hl)}</strong></span></a>`}).join('');
+/* what leads: the story behind the newest line in the highlights goes first, then the issue's own order
+   (cover story, features, briefing). An issue can set the order itself with "top". */
+const C=I.cover,ch=I.chess||null,chStory=ch&&(ch.story||I.features[1]);
+const notes=(D.notes||[]).slice().sort((a,b)=>new Date(b.at)-new Date(a.at));
+const day=uniq([C.story].concat(I.features,I.briefing));
+const newest=(notes.find(n=>st[n.to])||{}).to;
+const top=uniq(I.top||(newest?[newest]:[]).concat(day));
+const all=uniq(top.concat(I.earlier||[],I.stories.map(s=>s.id)));
+const bySec={};all.forEach(id=>{const k=st[id].sec||'more';(bySec[k]=bySec[k]||[]).push(id)});
+const secs=Object.keys(SEC).filter(k=>bySec[k]).concat(Object.keys(bySec).filter(k=>!SEC[k]));
+const isList=h=>h.slice(0,4)==='all-'&&!!bySec[h.slice(4)];
+const isArt=h=>!!(st[h]||ui[h]||balls[h]||isList(h));
 
-/* live desk: drawn from data/scores.js, and drawn again whenever that file changes */
+/* masthead */
+$('#issue').innerHTML=`<b>${esc(I.day)}</b>${esc(I.dmy)}<span>Sports beyond the game</span>`;
+{const sd=$('#splash-d');if(sd)sd.textContent=I.day+' '+I.dmy}
+const TABS=[['top','Home'],['highlights','Highlights'],['live','Live scores'],['watch','Reels']].concat(secs.map(k=>[k,secName(k)]),[['unseen-india','Unseen India'],['over-and-out','Over and Out']]).filter(t=>t[0]!=='highlights'||notes.length);
+const tabsS=$('#tabs-s');
+tabsS.innerHTML=TABS.map(([id,n],i)=>`<a href="#${id}" data-tab="${id}"${i?'':' aria-current="true"'}>${esc(n)}</a>`).join('');
+
+/* one lead story, then rows: the shape every block of the front page has */
+const smeta=s=>meta(secName(s.sec),s.when);
+const row=id=>{const s=st[id];return `<a class="row" href="#${id}"><div><h3>${esc(s.hl)}</h3>${smeta(s)}</div>${s.img?img(s.img):''}</a>`};
+const lead=id=>{const s=st[id];return `<a class="lead" href="#${id}"><h3>${esc(s.hl)}</h3><p class="deck">${esc(s.sf)}</p>${smeta(s)}${s.img?`<figure>${img(s.img,s.cap)}</figure>`:''}</a>`};
+/* the top story may carry a big figure, ringed in marker pen: the cover story's, or the chess score */
+const figOf=id=>st[id].fig||(id===C.story&&C.fig)||(id===chStory&&ch.lead)||'';
+const noteOf=id=>st[id].note||(id===C.story&&C.note)||(id===chStory&&ch.note)||'';
+function leadTop(id){
+ const s=st[id],f=figOf(id),n=noteOf(id);let h=esc(s.hl);
+ if(f){const rest=s.hl.indexOf(f)===0?s.hl.slice(f.length).trim():s.hl;
+  h=`<span class="fig">${esc(f)}<svg class="ring" viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="${RING}"/></svg>${n?`<span class="note" aria-hidden="true"><svg viewBox="0 0 52 22"><path d="M50,14 C36,18 20,16 6,9 M6,9 L15,3 M6,9 L13,17"/></svg>${esc(n)}</span>`:''}</span> <span class="rest">${esc(rest)}</span>`}
+ return `<a class="lead big${f?' has-fig':''}" href="#${id}"><h3>${h}</h3><p class="deck">${esc(s.sf)}</p>${smeta(s)}${s.img?`<figure><img src="img/${esc(s.img)}.jpg" alt="${esc(s.cap)}" fetchpriority="high"><figcaption>${esc(s.cap)}</figcaption></figure>`:''}</a>`}
+$('#tn').innerHTML=leadTop(top[0])+`<div class="rows">${top.slice(1,9).map(row).join('')}</div>`;
+
+/* highlights of the day: the lines in data/desk.js, newest first, each with its reel where we made one */
+const PLAY='<svg viewBox="0 0 11 12" aria-hidden="true"><path d="M0 0l11 6-11 6z"/></svg>';
+{const used={};
+ const reelOf=n=>{const r=n.reel?R.find(x=>x.id===n.reel):R.find(x=>x.to&&x.to===n.to&&!used[x.id]);if(r)used[r.id]=1;return r};
+ if(!notes.length)$('#highlights').hidden=true;
+ $('#wire').innerHTML=notes.slice(0,8).map(n=>{const r=reelOf(n);
+  return `<li><time datetime="${esc(n.at)}">${clock(n.at)}<span>${dayOf(n.at)}</span></time>${n.to&&isArt(n.to)?`<a class="t" href="#${esc(n.to)}">${esc(n.text)}</a>`:`<span class="t">${esc(n.text)}</span>`}${r?`<button type="button" class="hp" data-reel="${esc(r.id)}" aria-label="Play the reel: ${esc(r.title)}"><img src="reels/${esc(r.id)}.jpg" alt="" loading="lazy" width="54" height="96"><i>${PLAY}</i></button>`:''}</li>`}).join('')}
+
+/* live scores: drawn from data/scores.js, and drawn again whenever that file changes */
 function drawDesk(S){
 const now=Date.now();
-const fx=(D.fixtures||[]).filter(f=>+new Date(f.at)>now-3*36e5).map(f=>Object.assign({fixture:1},f));
+/* hand-written fixtures: one still to come sits under Coming up until 3 hours after its start; one marked "done" is a result and sits on top of Results for 36 hours */
+const fxAll=(D.fixtures||[]).map(f=>Object.assign({fixture:1},f));
+const fx=fxAll.filter(f=>!f.done&&+new Date(f.at)>now-3*36e5),fxDone=fxAll.filter(f=>f.done&&+new Date(f.at)>now-36*36e5);
 const coming=(S.next||[]).concat(fx).sort((a,b)=>new Date(a.at)-new Date(b.at));
 const line=m=>`${m.a.n} ${m.a.s}, ${m.b.n} ${m.b.s}`;
-const sb=m=>m.fixture?`<li class="sb"><span class="lg">${esc(m.sport)}, ${esc(m.league)}</span><span class="tm w">${esc(m.title)}</span><span class="sc"></span><span class="st">${when(m.at)}. ${esc(m.detail)}${m.to?`. <a href="#${esc(m.to)}">Read more</a>`:''}</span></li>`
- :`<li class="sb"><span class="lg">${esc(m.sport)}, ${esc(m.league)}</span><span class="tm${m.a.w?' w':''}">${esc(m.a.n)}</span><span class="sc${m.a.w?' w':''}">${esc(m.a.s)}</span><span class="tm${m.b.w?' w':''}">${esc(m.b.n)}</span><span class="sc${m.b.w?' w':''}">${esc(m.b.s)}</span><span class="st">${m.state==='pre'?when(m.at):esc(m.status||(m.state==='in'?'Live':'Result'))+(m.state==='post'?', '+dayOf(m.at).toLowerCase():'')}</span></li>`;
+const sb=m=>m.fixture?`<li class="sb"><span class="lg">${esc(m.sport)}, ${esc(m.league)}</span><span class="tm w">${esc(m.title)}</span><span class="sc"></span><span class="st">${m.done?'Result, '+dayOf(m.at).toLowerCase():when(m.at)}. ${esc(m.detail)}${m.to?`. <a href="#${esc(m.to)}">Read more</a>`:''}</span></li>`
+ :`<li class="sb"><span class="lg">${esc(m.sport)}, ${esc(m.league)}</span><span class="tm${m.a.w?' w':''}">${esc(m.a.n)}</span><span class="sc${m.a.w?' w':''}">${esc(m.a.s)}</span><span class="tm${m.b.w?' w':''}">${esc(m.b.n)}</span><span class="sc${m.b.w?' w':''}">${esc(m.b.s)}</span><span class="st">${m.state==='pre'?when(m.at):esc(m.status||(m.state==='in'?'Live':'Result'))+(m.state==='post'?', '+dayOf(m.end||m.at).toLowerCase():'')}</span></li>`;
 const fill=(sel,list,empty)=>{$(sel).innerHTML=list.length?list.map(sb).join(''):`<li class="none">${empty}</li>`};
 fill('#c-live',S.live||[],'Nothing is live right now.');
-fill('#c-res',S.results||[],'No results yet today.');
+fill('#c-res',fxDone.concat(S.results||[]),'No results yet today.');
 fill('#c-next',coming,'Nothing scheduled in the next two days.');
 const at=S.checked||S.updated;
 if(at)$('#stamp').innerHTML=`<i></i>${S.checked?'Live scores, checked':'Scores updated'} ${clock(at)} IST, ${fmt(at,{weekday:'long',day:'numeric',month:'long'})}`;
-$('#wire').innerHTML=(D.notes||[]).map(n=>`<li><time datetime="${esc(n.at)}">${dayOf(n.at)}<span>${clock(n.at)}</span></time>${n.to?`<a href="#${esc(n.to)}">${esc(n.text)}</a>`:`<span>${esc(n.text)}</span>`}</li>`).join('');
+{const t=tabsS.querySelector('[data-tab=live]');if(t)t.classList.toggle('on',(S.live||[]).length>0)}
+{const n={live:(S.live||[]).length,res:fxDone.length+(S.results||[]).length,next:coming.length};
+ seg.querySelectorAll('button').forEach(b=>{b.querySelector('i').textContent=n[b.dataset.col]||''});
+ if(!segSet){segSet=true;showCol(n.live?'live':n.res?'res':'next')}}
 const tk=[];
 (S.live||[]).slice(0,3).forEach(m=>tk.push([m.status||'Live',line(m)]));
 coming.slice(0,2).forEach(m=>tk.push([(dayOf(m.at)==='Today'?'':dayOf(m.at)+' ')+clock(m.at),m.fixture?`${m.sport}: ${m.league}, ${m.title.toLowerCase()}`:`${m.a.n} v ${m.b.n}`]));
+fxDone.slice(0,1).forEach(m=>tk.push(['Result',`${m.sport}: ${m.title}`]));
 const seen={},res=(S.results||[]);
 res.filter(m=>!seen[m.sport]&&(seen[m.sport]=1)).concat(res.filter(m=>seen[m.sport]++>1)).slice(0,4).forEach(m=>tk.push([m.status||'Result',line(m)]));
 $('#tick').innerHTML=tk.map(([a,b])=>`<li><b>${esc(a)}</b>${esc(b)}</li>`).join('');
 }
+/* on a phone the three lists share one place, and a switch picks which one shows */
+const seg=$('#seg'),cols=$('#cols');let segSet=false;
+function showCol(k){cols.dataset.show=k;seg.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.col===k)))}
+seg.addEventListener('click',e=>{const b=e.target.closest('button');if(b)showCol(b.dataset.col)});
 drawDesk(S);
 /* A page that stays open re-reads data/scores.js every 3 minutes. Where the site build switched live
    scores on (window.TSB_LIVE, not in the preview copy), live.js also asks ESPN once a minute. */
@@ -560,15 +591,11 @@ setInterval(()=>{if(document.hidden)return;
   const s=JSON.parse(t.slice(i+18).trim().replace(/;$/,''));if(s.updated&&s.updated!==stampAt){stampAt=s.updated;live?live.adopt(s):drawDesk(s)}}).catch(()=>{})},180000);
 if(window.TSB_LIVE&&S.pool)import('./live.js').then(m=>{live=m.start(S,drawDesk)}).catch(()=>{});
 
-/* cover story */
-const card=`<aside class="box"><h3>${esc(C.place)}</h3><table>${C.card.map(r=>`<tr><td>${esc(r[0])}</td><td class="v">${esc(r[1])}</td><td class="s">${esc(r[2])}</td></tr>`).join('')}</table><p class="res">${esc(C.result)}</p><h4>Top scores</h4><table class="perf">${C.perf.map(r=>`<tr><td>${esc(r[0])}</td><td class="v">${esc(r[1])}</td><td class="s">off ${esc(r[2])}</td></tr>`).join('')}</table></aside>`;
-const srcline=s=>`<p class="srcline">${s.status?`<b>${esc(s.status)}.</b> `:''}Sources: ${esc(s.src)}</p>`;
-$('#cs').innerHTML=`<h2>${esc(cs.alt||cs.hl)}</h2>${meta(SEC[cs.sec],cs.kick+'. '+cs.when)}${strip()}<div class="cs-grid"><div><div class="prose cols2 drop">${ps(cs.body)}</div>${srcline(cs)}</div>${card}</div>`;
-
-/* reels */
+/* reels: the rail plays a reel in place; a highlight opens its reel in the player */
 const mmss=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
-$('#rail').innerHTML=R.map(r=>`<article class="reel"><div class="frame"><button type="button" class="play" data-id="${esc(r.id)}" aria-label="Play reel: ${esc(r.title)}"><img src="reels/${esc(r.id)}.jpg" alt="" loading="lazy" width="540" height="960"><i><svg viewBox="0 0 11 12" aria-hidden="true"><path d="M0 0l11 6-11 6z"/></svg>${mmss(r.secs)}</i></button></div><h3>${esc(r.title)}</h3><p>${dayOf(r.date+'T12:00:00+05:30')}. ${esc(r.credit)}${r.to?`. <a href="#${esc(r.to)}">Read the story</a>`:''}</p></article>`).join('');
+$('#rail').innerHTML=R.map(r=>`<article class="reel"><div class="frame"><button type="button" class="play" data-id="${esc(r.id)}" aria-label="Play reel: ${esc(r.title)}"><img src="reels/${esc(r.id)}.jpg" alt="" loading="lazy" width="540" height="960"><i>${PLAY}${mmss(r.secs)}</i></button></div><h3>${esc(r.title)}</h3><p>${dayOf(r.date+'T12:00:00+05:30')}. ${esc(r.credit)}${r.to?`. <a href="#${esc(r.to)}">Read the story</a>`:''}</p></article>`).join('');
 const rail=$('#rail'),still=matchMedia('(prefers-reduced-motion: reduce)');
+const player=$('#player'),pv=player.querySelector('video');
 const stopAll=keep=>document.querySelectorAll('.frame video').forEach(v=>v!==keep&&v.pause());
 rail.addEventListener('click',e=>{const b=e.target.closest('.play');if(!b)return;
  const v=document.createElement('video'),id=b.dataset.id;
@@ -577,23 +604,27 @@ rail.addEventListener('click',e=>{const b=e.target.closest('.play');if(!b)return
  b.parentNode.replaceChildren(v);v.play().catch(()=>{});v.focus({preventScroll:true})});
 const nudge=d=>rail.scrollBy({left:d*rail.clientWidth*.8,behavior:still.matches?'auto':'smooth'});
 $('#rp').addEventListener('click',()=>nudge(-1));$('#rn').addEventListener('click',()=>nudge(1));
+const shut=()=>{if(player.open)player.close()};
+$('#wire').addEventListener('click',e=>{const b=e.target.closest('.hp');if(!b)return;
+ const r=R.find(x=>x.id===b.dataset.reel);if(!r)return;
+ if(!player.showModal){location.hash='watch';return}
+ stopAll();pv.poster='reels/'+r.id+'.jpg';pv.src='reels/'+r.id+'.mp4';
+ $('#player-t').innerHTML=`<strong>${esc(r.title)}</strong>${esc(r.credit)}${r.to&&isArt(r.to)?`. <a href="#${esc(r.to)}">Read the story</a>`:''}`;
+ player.showModal();pv.play().catch(()=>{})});
+player.addEventListener('click',e=>{if(e.target===player||e.target.closest('.x')||e.target.closest('a'))shut()});
+player.addEventListener('close',()=>{pv.pause();pv.removeAttribute('src');pv.load()});
 
-/* features */
-const [fa,fb]=I.features.map(id=>st[id]),ch=I.chess;
-$('#feats').innerHTML=`<article class="feat"><figure class="tall">${img(fa.img,fa.cap)}<figcaption>${esc(fa.cap)}</figcaption></figure><div><h2>${esc(fa.hl)}</h2>${meta(SEC[fa.sec],fa.when)}<p class="sf">${esc(fa.sf)}</p>${fa.quote?`<blockquote>“${esc(fa.quote[0])}”<cite>${esc(fa.quote[1])}</cite></blockquote>`:''}<a class="go" href="#${fa.id}">Read the story</a></div></article>
-<article class="feat flip"><figure>${img(fb.img,fb.cap)}<figcaption>${esc(fb.cap)}</figcaption></figure><div><h2>${esc(fb.hl)}</h2>${meta(SEC[fb.sec],fb.when)}<p class="sf">${esc(fb.sf)}</p>
-<div class="lead7"><span class="n">${esc(ch.lead)}</span><ul>${ch.leaders.map((n,i)=>`<li${ch.india.includes(i)?' class="in"':''}>${esc(n)}</li>`).join('')}</ul></div>
-<p class="pairs"><b>${esc(ch.round)}.</b> ${ch.pairs.map(esc).join('. ')}.</p><a class="go" href="#${fb.id}">Read the story</a></div></article>`;
-
-/* briefing */
-$('#bgrid').innerHTML=I.briefing.map((id,i)=>{const s=st[id];return `<a class="bi${i?'':' lead'}" href="#${id}">${img(s.img,s.cap)}<h3>${esc(s.hl)}</h3>${i<3?`<p class="dek">${esc(s.sf)}</p>`:''}${meta(SEC[s.sec],s.when)}</a>`}).join('');
-$('#earlier').innerHTML=I.earlier.map(id=>{const s=st[id];return `<li><a href="#${id}">${esc(s.hl)}</a><span>${esc(SEC[s.sec])}. ${esc(s.when)}</span></li>`}).join('');
+/* a block for each sport: one with four or more stories runs full width, the rest sit side by side */
+{const full=secs.filter(k=>bySec[k].length>=4),mini=secs.filter(k=>bySec[k].length<4);
+ const more=(k,n)=>bySec[k].length>n?`<a class="va" href="#all-${k}">All ${bySec[k].length} ${esc(secLow(k))} stories</a>`:'';
+ $('#sports').innerHTML=full.map(k=>`<section class="blk" id="${k}"><div class="wrap"><h2 class="hd"><span>${esc(secName(k))}</span></h2><div class="sec">${lead(bySec[k][0])}<div><div class="rows">${bySec[k].slice(1,6).map(row).join('')}</div>${more(k,6)}</div></div></div></section>`).join('')
+  +(mini.length?`<div class="blk"><div class="wrap minis" style="--n:${Math.min(mini.length,4)}">${mini.map(k=>`<section class="mini" id="${k}"><h2 class="hd"><span>${esc(secName(k))}</span></h2>${lead(bySec[k][0])}${bySec[k].length>1?`<div class="rows">${bySec[k].slice(1,4).map(row).join('')}</div>`:''}</section>`).join('')}</div></div>`:'')}
 
 /* unseen india */
 const facts=u=>u.facts?`<div class="facts">${u.facts.map(f=>`<div><b>${esc(f[0])}</b><span>${esc(f[1])}</span></div>`).join('')}</div>`:'';
 const u0=I.unseen[0];
-$('#ui').innerHTML=`<div class="ui-top"><div><h2 class="big">Unseen India</h2><p class="sub">The Indian athletes you should already know. A new one every day, presented by Aditya Soni.</p>
-<div class="ui-lead"><h3>${esc(u0.hl)}</h3>${meta('No. '+u0.n,u0.name+'. '+u0.tag)}<p class="sf">${esc(u0.sf)}</p>${facts(u0)}<a class="go" href="#${u0.id}">Read No. ${u0.n}</a></div></div>
+$('#ui').innerHTML=`<h2 class="hd"><span>Unseen India</span></h2><p class="hd-sub">The Indian athletes you should already know. A new one every day, presented by Aditya Soni.</p>
+<div class="ui-top"><div class="ui-lead"><h3>${esc(u0.hl)}</h3>${meta('No. '+u0.n,u0.name+'. '+u0.tag)}<p class="sf">${esc(u0.sf)}</p>${facts(u0)}<a class="go" href="#${u0.id}">Read No. ${u0.n}</a></div>
 <div class="flag" aria-hidden="true"><div class="s"><p class="no">No. ${u0.n}</p></div><div class="w"><div><p class="nm">${esc(u0.name)}</p><p class="tg">${esc(u0.tag)}</p></div></div><div class="g"><p>${u0.facts?esc(u0.facts[0][0]+' '+u0.facts[0][1]):''}</p></div></div></div>
 <div class="ui-list">${I.unseen.slice(1).map(u=>`<a href="#${u.id}"><span class="k">${u.n}</span><strong>${esc(u.hl)}</strong><span>${esc(u.name)}. ${esc(u.tag)}</span></a>`).join('')}</div>
 <details class="arch"><summary>Every earlier athlete, No. ${I.archive[0][0]} to No. ${I.archive[I.archive.length-1][0]}</summary><ol>${I.archive.map(a=>`<li><b>${a[0]}</b><div>${esc(a[1])} <span>${esc(a[2])}</span></div></li>`).join('')}</ol></details>`;
@@ -601,43 +632,51 @@ $('#ui').innerHTML=`<div class="ui-top"><div><h2 class="big">Unseen India</h2><p
 /* over and out */
 const O=I.oao,cur=O.tracker.find(o=>o.now)||O.tracker[0],ov=cur.b.split('.')[0],b0=O.balls[0];
 const tcls=o=>o.now?'now':o.t==='next'?'next':o.t==='open'?'open':'done';
-$('#oao').innerHTML=`<div class="sec-head"><div><h2 class="big">Over and Out</h2><p class="sub">Vinol’s cricket series, one ball at a time: a vote on India’s World Cup XI, a googly, then a true story told over two balls.</p></div></div>
+$('#oao').innerHTML=`<h2 class="hd"><span>Over and Out</span></h2><p class="hd-sub">Vinol’s cricket series, one ball at a time: a vote on India’s World Cup XI, a googly, then a true story told over two balls.</p>
 <ol class="trk" aria-label="Over ${ov}">${O.tracker.filter(o=>o.b.split('.')[0]===ov).map(o=>`<li class="${tcls(o)}"><span class="ball">${esc(o.b)}</span><b>${esc(o.now?'This ball: '+o.ty:o.ty)}</b><span>${esc(o.tp)}</span></li>`).join('')}</ol>
 <div class="oao-grid"><div><h3 class="q">${esc(b0.hl)}</h3>${meta(b0.chip,b0.when)}${b0.clues?`<ol class="clues">${b0.clues.map(c=>`<li><span>${esc(c)}</span></li>`).join('')}</ol>`:''}<p class="after">${b0.body.map(esc).join(' ')}</p><a class="go" href="#${ballId(b0.b)}">Open ball ${esc(b0.b)}</a></div>
 <aside class="sheet"><h3>Janta Ki XI: India’s 2027 World Cup team, as voted</h3><ol>${O.xi.map(r=>`<li class="${esc(r[4])}"><b>${esc(r[0])}</b><strong>${esc(r[2])}</strong><em>${esc(r[1])}${r[3]?'. '+esc(r[3]):''}</em></li>`).join('')}</ol></aside></div>
 <div class="balls">${O.balls.slice(1).map(b=>`<a href="#${ballId(b.b)}"><span class="k">${esc(b.b)}</span><strong>${esc(b.hl)}</strong><span>${esc([b.chip,b.when.replace(/^Ball [\d.]+,?\s*/,'')].filter(Boolean).join('. '))}</span></a>`).join('')}</div>`;
 
-/* article pages */
+/* story pages, and the page that lists every story of one sport */
 const SND=`<button type="button" class="snd" aria-pressed="true" aria-label="Page-turn sound" title="Sound is on"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.6h2.8L10 4v12l-4.2-3.6H3z"/><path class="w" d="M12.8 7.3c.9.7 1.4 1.6 1.4 2.7s-.5 2-1.4 2.7M15 5.1c1.5 1.3 2.3 2.9 2.3 4.9s-.8 3.6-2.3 4.9"/><path class="x" d="m13.2 7.6 4.8 4.8m0-4.8-4.8 4.8"/></svg></button>`;
-const mag=$('#mag'),art=$('#art'),bar=$('#bar');
-const mark=`<a href="#cover" aria-label="Back to the cover"><img class="d-only" src="img/wordmark.png" alt="The Sports Binge" width="544" height="363"><img class="n-only" src="img/wordmark-night.png" alt="The Sports Binge" width="544" height="363"></a>`;
+const mag=$('#mag'),art=$('#art');
+const mark=`<a href="#top" aria-label="Back to the front page"><img class="d-only" src="img/wordmark.png" alt="The Sports Binge" width="544" height="363"><img class="n-only" src="img/wordmark-night.png" alt="The Sports Binge" width="544" height="363"></a>`;
+const srcline=s=>`<p class="srcline">${s.status?`<b>${esc(s.status)}.</b> `:''}Sources: ${esc(s.src)}</p>`;
+function strip(){let run=0;return `<ol class="strip" aria-label="The over, ball by ball">`+C.over.map(([r,v,t],i)=>{run+=v;
+ return `<li class="${r==='6'?'six':''}"><span class="n">Ball ${i+1}</span><span class="r">${esc(r)}</span><span class="t">${esc(t)}</span><span class="tot">${run}</span></li>`}).join('')+`</ol>`}
+const scorecard=()=>`<aside class="box"><h3>${esc(C.place)}</h3><table>${C.card.map(r=>`<tr><td>${esc(r[0])}</td><td class="v">${esc(r[1])}</td><td class="s">${esc(r[2])}</td></tr>`).join('')}</table><p class="res">${esc(C.result)}</p><h4>Top scores</h4><table class="perf">${C.perf.map(r=>`<tr><td>${esc(r[0])}</td><td class="v">${esc(r[1])}</td><td class="s">off ${esc(r[2])}</td></tr>`).join('')}</table></aside>`;
+const standings=s=>`<aside class="box"><h3>${esc(s.kick)}</h3><span class="n">${esc(ch.lead)}</span><ul class="who">${ch.leaders.map((n,i)=>`<li${ch.india.includes(i)?' class="in"':''}>${esc(n)}</li>`).join('')}</ul><h4>${esc(ch.round)}</h4><ul class="pl">${ch.pairs.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></aside>`;
+/* a story's quote is pulled out large, unless the story already prints it in full */
+const prose=s=>{const p=s.body.map(x=>`<p>${esc(x)}</p>`);
+ if(s.quote&&p.length>2&&s.body.join(' ').indexOf(s.quote[0].replace(/[.,!?]+$/,''))<0)p.splice(2,0,`<blockquote class="pq">“${esc(s.quote[0])}”<cite>${esc(s.quote[1])}</cite></blockquote>`);return p.join('')};
 function page(h){
- const s=st[h],u=ui[h],b=balls[h];let back='#briefing',body='';
- if(s){back=h===C.story?'#cover-story':I.features.includes(h)?'#features':'#briefing';
+ const s=st[h],u=ui[h],b=balls[h];let back='#top-news',body='',more=true;
+ if(isList(h)){const k=h.slice(4);back='#'+k;more=false;
+  body=`<h1>${esc(secName(k))}</h1><p class="sf">All ${bySec[k].length} ${esc(secLow(k))} stories in these pages.</p><div class="rows two">${bySec[k].map(row).join('')}</div>`}
+ else if(s){back=top.indexOf(h)>-1?'#top-news':'#'+(s.sec||'top-news');
   const fig=s.img?`<figure class="${s.tall?'tall':''}">${img(s.img,s.cap)}<figcaption>${esc(s.cap)}</figcaption></figure>`:'';
-  body=`<h1>${esc(s.hl)}</h1><p class="sf">${esc(s.sf)}</p>${meta(SEC[s.sec],s.kick+'. '+s.when)}${h===C.story?strip():''}`+
-   (s.tall?`<div class="art-body"><div class="prose drop">${ps(s.body)}${srcline(s)}</div><div class="side">${fig}</div></div>`
-          :`${fig?`<div class="wide">${fig}</div>`:''}<div class="art-body one"><div class="prose drop">${ps(s.body)}${srcline(s)}</div></div>`)}
+  const side=h===C.story?scorecard():h===chStory?standings(s):'';
+  body=`<h1>${esc(s.hl)}</h1><p class="sf">${esc(s.sf)}</p>${meta(secName(s.sec),s.kick+'. '+s.when)}${h===C.story?strip():''}`+
+   (s.tall?`<div class="art-body"><div class="prose drop">${prose(s)}${srcline(s)}</div><div class="side">${fig}</div></div>`
+          :`${fig?`<div class="wide">${fig}</div>`:''}<div class="art-body${side?'':' one'}"><div class="prose drop">${prose(s)}${srcline(s)}</div>${side?`<div class="side">${side}</div>`:''}</div>`)}
  else if(u){back='#unseen-india';
   body=`<h1>${esc(u.hl)}</h1><p class="sf">${esc(u.sf)}</p>${meta('Unseen India No. '+u.n,u.name+'. '+u.tag+'. '+u.when)}${facts(u)}<div class="art-body${u.img?'':' one'}"><div class="prose drop">${ps(u.body)}<p class="srcline">Sources: ${esc(u.src)}</p></div>${u.img?`<div class="side"><figure>${img(u.img,'Cover of Unseen India No. '+u.n)}</figure></div>`:''}</div>`}
  else{back='#over-and-out';
   body=`<h1>${esc(b.hl)}</h1>${meta('Over and Out',b.chip+'. '+b.when)}<div class="art-body${b.img?'':' one'}"><div class="prose">${b.clues?`<ol class="clues">${b.clues.map(c=>`<li><span>${esc(c)}</span></li>`).join('')}</ol>`:''}${ps(b.body)}<p class="srcline">Sources: ${esc(b.src)}</p></div>${b.img?`<div class="side"><figure>${img(b.img,'Cover of ball '+b.b)}</figure></div>`:''}</div>`}
- const more=I.features.concat(I.briefing,[C.story]).filter(id=>id!==h).slice(0,6);
- return `<div class="wrap"><div class="art-top">${mark}<span class="art-r">${SND}<a class="go" href="${back}">Back to the issue</a></span></div><div class="art-in">${body}<div class="more"><h3>More in this issue</h3><ul>${more.map(id=>`<li><a href="#${id}">${esc(st[id].hl)}</a></li>`).join('')}</ul></div></div></div>`}
-const root=document.documentElement,plate=$('#plate');
-const isArt=h=>!!(st[h]||ui[h]||balls[h]);
+ const rest=top.filter(id=>id!==h).slice(0,6);
+ return `<div class="wrap"><div class="art-top">${mark}<span class="art-r">${SND}<a class="go" href="${back}">Back to the front page</a></span></div><div class="art-in">${body}${more?`<div class="more"><h3>More top news</h3><ul>${rest.map(id=>`<li><a href="#${id}">${esc(st[id].hl)}</a></li>`).join('')}</ul></div>`:''}</div></div>`}
+const root=document.documentElement;
 const hashNow=()=>{try{return decodeURIComponent(location.hash.slice(1))}catch(e){return ''}};
 const jump=y=>scrollTo({top:y,left:0,behavior:'instant'});
-function setBar(on){bar.classList.add('cut');bar.classList.toggle('on',on);requestAnimationFrame(()=>requestAnimationFrame(()=>bar.classList.remove('cut')))}
 let prevH=hashNow(),leftH='',leftY=0;
 function route(){
  const h=hashNow();
  if(isArt(h)){if(!mag.hidden){leftY=scrollY;leftH=prevH}
-  stopAll();mag.hidden=true;art.hidden=false;art.innerHTML=page(h);paintSnd();setBar(false);jump(0);root.classList.add('opened');prevH=h;return}
+  stopAll();shut();mag.hidden=true;art.hidden=false;art.innerHTML=page(h);paintSnd();jump(0);root.classList.add('opened');prevH=h;return}
  const was=mag.hidden;art.hidden=true;mag.hidden=false;
  if(was){const t=h&&h!==leftH&&document.getElementById(h);
-  if(t)t.scrollIntoView({behavior:'instant'});else jump(h===leftH?leftY:0);
-  setBar(plate.getBoundingClientRect().bottom<0)}
+  if(t)t.scrollIntoView({behavior:'instant'});else jump(h===leftH?leftY:0)}
  prevH=h}
 
 /* sound: recorded page turns, played only when a page is turned. The switch is the speaker button. */
@@ -668,7 +707,7 @@ if(!quiet)setTimeout(()=>{try{fetchClips()}catch(e){}},1500);
 const calm=matchMedia('(prefers-reduced-motion: reduce)');let turnNo=0;
 function turn(){
  const h=hashNow(),to=isArt(h),from=mag.hidden;
- if(!to&&!from){if(h!==prevH&&document.getElementById(h||'cover'))sfx('leaf');route();return}
+ if(!to&&!from){if(h!==prevH&&document.getElementById(h||'top'))sfx('leaf');route();return}
  sfx(to?'turn':'back');
  if(!document.startViewTransition||calm.matches){route();return}
  const n=++turnNo;root.dataset.turn=to?'fwd':'back';
@@ -689,7 +728,17 @@ if(splash){
   splash.addEventListener('animationend',e=>{if(e.animationName==='open')splash.remove()});
   splash.addEventListener('pointerup',()=>{const a=opening();if(a&&a.currentTime<620){a.currentTime=620;sfx('turn')}});
   setTimeout(()=>root.classList.add('opened'),3600)}}
-if('IntersectionObserver' in window)new IntersectionObserver(([e])=>bar.classList.toggle('on',!e.isIntersecting&&!mag.hidden&&e.boundingClientRect.top<0)).observe($('#plate'));
+
+/* the tabs: the small logo appears once the masthead has scrolled away, and the tab of the block on screen is underlined */
+if('IntersectionObserver' in window){
+ const tabsEl=$('#tabs');
+ new IntersectionObserver(([e])=>{const on=!e.isIntersecting&&e.boundingClientRect.top<0;tabsEl.classList.toggle('stuck',on);tabsEl.querySelector('.home').tabIndex=on?0:-1}).observe($('#top'));
+ const where=new Map();TABS.forEach(([id])=>{const el=document.getElementById(id==='top'?'top-news':id);if(el)where.set(el,id)});
+ const setTab=id=>{tabsS.querySelectorAll('a').forEach(a=>{const on=a.dataset.tab===id;
+  if(on===a.hasAttribute('aria-current'))return;
+  if(on){a.setAttribute('aria-current','true');tabsS.scrollTo({left:a.offsetLeft-tabsS.offsetLeft-(tabsS.clientWidth-a.offsetWidth)/2,behavior:calm.matches?'auto':'smooth'})}else a.removeAttribute('aria-current')})};
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)setTab(where.get(e.target))}),{rootMargin:'-40% 0px -59% 0px'});
+ where.forEach((id,el)=>io.observe(el))}
 })();
 
 </script>

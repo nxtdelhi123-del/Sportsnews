@@ -1,15 +1,31 @@
 # The Sports Binge magazine
 
-The online magazine for @thesportsbinge: a daily cover story, a live desk with scores in Indian time,
-the page's reels, features, a briefing, Unseen India and Over and Out. It is a static site with no build
-step and no server. `index.html` draws whatever the four files in `data/` say.
+The online magazine for @thesportsbinge, laid out as a news front page: a masthead and section tabs, Top news
+(one lead story and a list), Highlights of the day, Live scores in Indian time, the page's reels, a block of
+stories for each sport, Unseen India and Over and Out. It is a static site with no build step and no server.
+`index.html` draws whatever the four files in `data/` say.
+
+## How the front page is put together
+
+- **Top news.** The story behind the newest line in `data/desk.js` leads, then the issue's own order (cover
+  story, features, briefing). To set the order by hand, give the issue a `"top": ["<story id>", …]` list. If the
+  lead is the cover story or the chess story, its figure (`cover.fig`, `chess.lead`) is set large and ringed in
+  marker pen, with the handwritten `note` beside it. Any story can carry its own `"fig"` and `"note"`.
+- **Highlights of the day.** The `notes` in `data/desk.js`, newest first, up to eight. A line that points to a
+  story (`to`) gets the newest reel made for that story as a small cover that plays in a pop-up player.
+  `"reel": "<reel id>"` on a note picks the reel by hand.
+- **Live scores.** On now, Results and Coming up. On a phone a three-way switch shows one list at a time.
+- **A block for each sport.** Built from each story's `sec`. A sport with four or more stories runs full width
+  with an "All N stories" page behind it; the rest sit side by side.
+- **Story pages.** The cover story's page carries the over, ball by ball, and the scorecard; the chess story's
+  page carries the standings box.
 
 | File | What it holds | How it changes |
 |---|---|---|
 | `data/scores.js` | Live scores, results and fixtures for the sports the page covers | Written by `tools/update-live.mjs`. Never by hand |
-| `data/desk.js` | "As it happened" lines, and fixtures the feeds do not carry (chess and so on) | By hand, newest first |
+| `data/desk.js` | The lines of Highlights of the day, and fixtures the feeds do not carry (chess and so on) | By hand, newest first |
 | `data/reels.js` | The reels rail, newest first. The files are in `reels/` | By hand, one line per reel |
-| `data/issue.js` | The day's issue: cover, stories, Unseen India, Over and Out | By hand, once a day |
+| `data/issue.js` | The day's issue: cover story, stories, Unseen India, Over and Out | By hand, once a day |
 
 ## How it goes live
 
@@ -50,8 +66,16 @@ Opening `magazine/index.html` as it is in the repo shows the page without the li
 ## Updating it
 
 - **Scores by hand:** `node magazine/tools/update-live.mjs` (about 20 seconds, no install needed).
-- **A line on the live desk:** add to `notes` in `data/desk.js`:
+  A result stays under Results for 40 hours from the match's start. The tool asks ESPN for the two days
+  behind today as well, because ESPN files matches under US dates and cricket one day at a time; without
+  that, last night's results left the page at 5:30 AM in India. A Test is counted from the start of its
+  last day (ESPN files it under its first), and each sport's three results are the ones the newsroom
+  ranks highest (`lib/importance.js`), newest first among equals. `test/magazine.test.js` covers the rules.
+- **A line in Highlights of the day:** add to `notes` in `data/desk.js`:
   `{"at":"<ISO time, UTC>","text":"One sentence, as on the card.","to":"<story id, or leave out>"}`.
+- **An event the feeds do not carry (chess and so on):** add it to `fixtures` in `data/desk.js`. It sits under
+  Coming up until 3 hours after its start. When it is over, add `"done":true` and put the result in `title` and
+  `detail`: it moves to the top of Results, and into the top strip, for 36 hours.
 - **A reel:** compress it and its cover to 540x960, then add a first line to `data/reels.js`.
   ```
   ffmpeg -i reel.mp4 -vf scale=540:960 -c:v libx264 -preset veryfast -crf 25 -pix_fmt yuv420p -r 30 -c:a aac -b:a 64k -movflags +faststart magazine/reels/<id>.mp4
@@ -70,17 +94,17 @@ Opening `magazine/index.html` as it is in the repo shows the page without the li
 ## Effects and sound
 
 - **Opening.** The site opens on the closed magazine (red spine, nameplate, the date). It waits until the issue
-  has been drawn, then swings open on the spine, and the cover draws itself in: the big figure, the photo, the
-  marker ring, the balls of the over one by one. A tap opens it at once. It is all CSS (`.splash` and the
-  `:root:not(.opened)` rules in `src/style.css`), so it still opens if a script fails.
+  has been drawn, then swings open on the spine, and the top story draws itself in: the big figure, the photo
+  and the marker ring. A tap opens it at once. It is all CSS (`.splash` and the `:root:not(.opened)` rules in
+  `src/style.css`), so it still opens if a script fails.
 - **Page turns.** Opening a story turns the page forward and going back turns it back, hinged on the left edge.
   This uses the browser's View Transitions (`turn()` in `src/render.js`); a browser without them swaps the page
-  at once. Going back with the browser's own button returns the reader to where they were in the issue.
+  at once. Going back with the browser's own button returns the reader to where they were on the front page.
 - **Sound.** Three short recordings of a page being turned, in `sfx/`: `turn.mp3` (a story opens),
-  `turn-back.mp3` (back to the issue) and `leaf.mp3` (a jump to a section). They play only on those actions,
+  `turn-back.mp3` (back to the front page) and `leaf.mp3` (a jump to a section). They play only on those actions,
   never on their own, and browsers allow no sound before the reader's first tap, so the opening is silent
-  unless they tap it. The speaker button in the top strip, the sticky bar and each story turns sound off and
-  the choice is remembered. On an iPhone the silent switch also mutes them.
+  unless they tap it. The speaker button in the section tabs and on each story turns sound off and the choice
+  is remembered. On an iPhone the silent switch also mutes them.
 - **Calm mode.** A reader who has asked their device for less motion gets no opening and no page turn, only
   the sound.
 
