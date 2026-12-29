@@ -16,7 +16,6 @@ window.TSB.desk={
  "fixtures":[
   {"at":"2026-12-28T16:32:00Z","done":true,"sport":"Chess","league":"World Rapid, Istanbul","title":"V Pranav wins the World Rapid","detail":"10/13, unbeaten. Six players on 9.5, Carlsen among them. Praggnanandhaa 9, Arjun Erigaisi 8.5. Women: Lei Tingjie 9/11, champion. Humpy 8","to":"world-rapid-final-day"},
   {"at":"2026-12-29T11:02:00Z","sport":"Chess","league":"World Blitz, Istanbul","title":"World Blitz, day 1","detail":"Open: 13 of 19 rounds. Women: 10 of 15. The top four in each reach Wednesday’s knockout"},
-  {"at":"2026-12-29T16:00:00Z","sport":"Cricket","league":"India women in South Africa","title":"South Africa Women v India Women, 2nd T20I","detail":"Potchefstroom. India lead the series 1-0"},
   {"at":"2026-12-30T11:02:00Z","sport":"Chess","league":"World Blitz, Istanbul","title":"World Blitz, final day","detail":"The last Swiss rounds, then the semi-finals and finals from about 8 PM IST"}
  ]
 };
