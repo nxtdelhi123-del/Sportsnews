@@ -1,102 +1,488 @@
 // The issue: stories, Unseen India, Over and Out. Edit this file to change what the magazine says.
 window.TSB=window.TSB||{};
 window.TSB.issue={
- "date": "Tuesday 29 December 2026",
- "day": "Tuesday",
- "dmy": "29 December 2026",
+ "date": "Friday 1 January 2027",
+ "day": "Friday",
+ "dmy": "1 January 2027",
  "cover": {
-  "story": "india-2026-t20i",
-  "fig": "439",
-  "note": "first team to 400",
-  "place": "India’s T20Is in 2026",
+  "story": "india-la28-cricket",
+  "fig": "2028",
+  "note": "men and women",
+  "place": "Cricket at Los Angeles 2028",
   "card": [
    [
-    "Played",
-    "43",
+    "Teams in each event",
+    "6",
     ""
    ],
    [
-    "Won",
-    "29",
-    "a Full Member record"
+    "Men’s teams qualified",
+    "5",
+    "one place left"
    ],
    [
-    "Sixes",
-    "439",
-    "first team to 400"
+    "Women’s teams qualified",
+    "4",
+    ""
    ]
   ],
-  "result": "T20 World Cup defended at home. New Zealand beaten by 96 runs in the final.",
-  "perfHead": "The players",
+  "result": "The last men’s place: an eight-team qualifier in Bangladesh, February 2028.",
+  "perfHead": "Qualified so far",
   "perf": [
    [
-    "Ishan Kishan",
-    "1,358",
-    "runs"
+    "India",
+    "Men",
+    "and women"
    ],
    [
-    "Arshdeep Singh",
-    "43",
-    "wickets"
+    "Australia",
+    "Men",
+    "and women"
    ],
    [
-    "Abhishek Sharma",
-    "30",
-    "balls for a hundred"
+    "South Africa",
+    "Men",
+    "and women"
    ],
    [
-    "Vaibhav Sooryavanshi",
-    "15",
-    "years, 99 days on debut"
+    "Great Britain",
+    "Men",
+    "and women"
+   ],
+   [
+    "USA",
+    "Men",
+    "only"
    ]
   ],
   "lines": [
-   "jaiswal-four-hundreds",
-   "pranav-45th-seed",
-   "unseen-india-37"
+   "india-women-one-win",
+   "city-can-cut-lead",
+   "unseen-india-38"
   ]
  },
  "features": [
-  "jaiswal-four-hundreds",
-  "pranav-45th-seed"
+  "india-women-one-win",
+  "jj-gabriel-real-madrid"
  ],
  "chess": {
-  "lead": "10/13",
-  "note": "unbeaten",
+  "lead": "2.5-0.5",
+  "note": "in the final",
   "leaders": [
-   "V Pranav"
+   "Magnus Carlsen"
   ],
-  "india": [
-   0
-  ],
-  "round": "Final ranking",
+  "india": [],
+  "round": "How he won it",
   "pairs": [
-   "Six players on 9.5, Carlsen second on tiebreak",
-   "Praggnanandhaa 9",
-   "Arjun Erigaisi 8.5"
+   "Final: Carlsen 2.5-0.5 Ediz Gurel",
+   "Semi-final: beat Yu Yangyi in sudden death",
+   "Swiss: Niemann 15, Carlsen 14",
+   "Arjun Erigaisi sixth, on 13"
   ],
-  "story": "pranav-45th-seed"
+  "story": "carlsen-10th-blitz"
  },
  "briefing": [
+  "draymond-traded",
+  "ten-dates-2027",
   "city-can-cut-lead",
-  "ronaldo-992",
-  "india-women-one-win",
-  "sooryavanshi-33",
-  "rashford-756-days",
-  "cooper-flagg-40-15"
+  "united-15th",
+  "carlsen-10th-blitz",
+  "bodhana-blitz-silver",
+  "abhishek-farhan-no-1",
+  "sir-kane-williamson",
+  "sooryavanshi-up-27"
  ],
  "earlier": [
-  "world-rapid-final-day",
-  "palace-arsenal",
-  "uday-saharan-18-sixes",
-  "kohli-kabini",
-  "shafali-1000",
-  "shafali-61-india-1-0",
-  "lebron-v-bronny",
-  "wemby-41-christmas",
-  "jake-paul-knocked-out"
+  "jaiswal-four-hundreds",
+  "india-2026-t20i",
+  "pranav-45th-seed",
+  "ronaldo-992",
+  "sooryavanshi-33",
+  "rashford-756-days"
  ],
  "stories": [
+  {
+   "id": "india-la28-cricket",
+   "sec": "cricket",
+   "kick": "Cricket at Los Angeles 2028",
+   "hl": "2028 Olympics: both India teams are in.",
+   "when": "Confirmed by the ICC on Thursday 31 Dec",
+   "sf": "India’s men and women have both qualified for cricket at the Los Angeles 2028 Olympics, the ICC has confirmed. Cricket was last played at the Games in 1900.",
+   "img": "india-fans-la28",
+   "cap": "India fans in Ahmedabad, 19 Dec. Picture: BCCI",
+   "body": [
+    "The ICC confirmed the qualified teams on Thursday, 31 December. India’s men and India’s women are both in.",
+    "The men qualified as Asia’s top-ranked T20I team. The women qualified through the 2026 T20 World Cup.",
+    "In the men’s event, India, Australia, South Africa, Great Britain and the USA have qualified. One place is left. It will be decided at an eight-team qualifier in Bangladesh in February 2028, and Pakistan and New Zealand have to go through it.",
+    "In the women’s event, India, Australia, South Africa and Great Britain have qualified. The USA women did not get a place as hosts: they are ranked 20th and needed to be in the top 15.",
+    "Six teams play in each event. The matches are in Pomona, near Los Angeles.",
+    "Cricket was last played at the Olympics in 1900."
+   ],
+   "status": "Confirmed",
+   "src": "ICC, via Sportstar and The Hindu, 31 Dec"
+  },
+  {
+   "id": "draymond-traded",
+   "sec": "basketball",
+   "kick": "NBA, Golden State Warriors",
+   "hl": "Warriors trade Draymond Green. His No. 23 will be retired.",
+   "when": "Announced on Thursday 31 Dec in the US",
+   "sf": "Golden State sent Draymond Green to Washington for Anthony Davis. Minutes after the trade was official, the Warriors said his number will be retired.",
+   "img": "draymond",
+   "cap": "Draymond Green for the Warriors, March 2023 (file). Picture: Jae C. Hong / AP",
+   "quote": [
+    "We look forward to the day his No. 23 is raised to the rafters.",
+    "Joe Lacob, the Warriors’ owner"
+   ],
+   "body": [
+    "The Golden State Warriors have traded Draymond Green to the Washington Wizards. Minutes after the deal was official, the team said his No. 23 will be retired.",
+    "Coming to Golden State is Anthony Davis, a 10-time All-Star who is averaging 24.2 points a game this season.",
+    "Going to Washington are Green, Kristaps Porzingis, Moses Moody and the Warriors’ unprotected first-round pick in 2032.",
+    "Green is 36. He won four titles in 15 seasons with the Warriors, the team that drafted him at No. 35. Stephen Curry is now the last player left from the 2015 title team.",
+    "Davis will wear No. 3. The Warriors are 17-17 and 11th in the West, and he is expected to make his debut against Brooklyn on Sunday 3 January, at 7:00 AM IST."
+   ],
+   "status": "Confirmed",
+   "src": "ESPN; Golden State Warriors statement, 31 Dec"
+  },
+  {
+   "id": "jj-gabriel-real-madrid",
+   "sec": "football",
+   "kick": "Transfer, Manchester United to Real Madrid",
+   "hl": "Real Madrid sign JJ Gabriel, 16, from United.",
+   "when": "Confirmed by both clubs on Thursday 31 Dec",
+   "sf": "JJ Gabriel scored 20 goals in 21 Under-18 Premier League games last season. He starts in Real Madrid’s youth academy, and the fee has not been announced.",
+   "img": "jj-gabriel",
+   "cap": "JJ Gabriel for Manchester United (file). Picture: Alex Livesey / Getty Images",
+   "quote": [
+    "It is an honour to play for Real Madrid. Now it is my turn to give my all for all of you.",
+    "JJ Gabriel"
+   ],
+   "body": [
+    "Real Madrid have signed JJ Gabriel from Manchester United. Both clubs have confirmed the transfer. He turned 16 in October.",
+    "He scored 20 goals in 21 Under-18 Premier League games in 2025-26 and was the league’s player of the year.",
+    "He is also the youngest winner of United’s Jimmy Murphy award, which goes to their best young player.",
+    "He joins Real Madrid’s youth academy first. The move still needs international clearance, and he cannot play for them in the UEFA Youth League this season.",
+    "The clubs have not announced the fee."
+   ],
+   "status": "Confirmed",
+   "src": "Real Madrid and Manchester United, via ESPN and The Hindu, 31 Dec"
+  },
+  {
+   "id": "ten-dates-2027",
+   "sec": "cricket",
+   "kick": "The 2027 calendar",
+   "hl": "Happy New Year. Ten dates to save for 2027.",
+   "when": "Friday 1 January 2027",
+   "sf": "Five Tests against Australia, the first Women’s Champions Trophy, an IPL and a men’s ODI World Cup are all on the calendar this year.",
+   "body": [
+    "Happy New Year from The Sports Binge. Here are ten dates to save, in order.",
+    "3 January: India v Zimbabwe, first ODI, in Kolkata.",
+    "21 January to 3 March: India v Australia, five Tests for the Border-Gavaskar Trophy. The series starts in Nagpur.",
+    "14 to 28 February: the first Women’s Champions Trophy, a T20 event in Mumbai and Vadodara. India play South Africa in Vadodara on 20 February.",
+    "27 March to 30 May: IPL 2027.",
+    "9 to 13 June: the World Test Championship final, at The Oval.",
+    "24 June to 25 July: the FIFA Women’s World Cup, in Brazil.",
+    "14 to 25 July: the Badminton World Championships, in Mississauga, Canada.",
+    "10 to 19 September: the World Athletics Championships, in Beijing.",
+    "2 October: the men’s ODI World Cup begins in South Africa, Zimbabwe and Namibia. The final is in Johannesburg on 21 November.",
+    "One more to watch for: R Vaishali plays Ju Wenjun for the Women’s World Chess title this year. The dates are not out yet."
+   ],
+   "status": "Confirmed",
+   "src": "Sportstar’s 2027 calendar; BCCI; ICC; World Athletics"
+  },
+  {
+   "id": "india-women-one-win",
+   "sec": "cricket",
+   "kick": "India women in South Africa, 3rd T20I",
+   "hl": "12 wins in a row. Then the series was lost.",
+   "when": "Wednesday night, 30 Dec, Potchefstroom",
+   "sf": "South Africa chased 135 with 16 balls left in the decider and won the T20I series 2-1. India women had won the first match, and 12 T20Is in a row before this week.",
+   "img": "mandhana-3rd-t20i",
+   "cap": "Smriti Mandhana in the third T20I, Potchefstroom, 30 Dec. Picture: Sumeet Parmar / CREIMAS for BCCI",
+   "body": [
+    "South Africa beat India women by seven wickets in the third T20I in Potchefstroom on Wednesday night and won the series 2-1. India had won the first match.",
+    "South Africa chose to field. India went from 53 for 1 to 58 for 4 and finished on 134 for 7. Smriti Mandhana top-scored with 37 off 28 balls, and Deepti Sharma made 29 off 27. Tumi Sekhukhune took 4 for 20.",
+    "South Africa got there in 17.2 overs. Sune Luus made 66 not out off 51 balls and Laura Wolvaardt 54 off 37. They put on 96 together.",
+    "India had won 12 T20Is in a row, their longest run in the format. The previous best was seven, in 2018. It ended on Tuesday with a 29-run defeat, when Marizanne Kapp was dropped on 0 and made 71 off 39 balls, and Chloe Tryon took 5 for 16.",
+    "“We dropped a few crucial catches,” captain Smriti Mandhana said after that match.",
+    "South Africa also beat India 4-1 at home in April.",
+    "The teams meet again on 20 February in Vadodara, at the first Women’s Champions Trophy."
+   ],
+   "extra": {
+    "place": "3rd T20I, Potchefstroom, Wednesday 30 December",
+    "card": [
+     [
+      "India",
+      "134/7",
+      "20 overs"
+     ],
+     [
+      "South Africa",
+      "136/3",
+      "17.2 overs"
+     ]
+    ],
+    "result": "South Africa won by 7 wickets. Series: South Africa 2-1",
+    "perf": [
+     [
+      "Sune Luus",
+      "66*",
+      "51"
+     ],
+     [
+      "Laura Wolvaardt",
+      "54",
+      "37"
+     ],
+     [
+      "Smriti Mandhana",
+      "37",
+      "28"
+     ],
+     [
+      "Deepti Sharma",
+      "29",
+      "27"
+     ]
+    ]
+   },
+   "status": "Confirmed",
+   "src": "ESPNcricinfo scorecards, 29 and 30 Dec; ANI; PTI; ICC"
+  },
+  {
+   "id": "city-can-cut-lead",
+   "sec": "football",
+   "kick": "Premier League, Fulham 1-2 Arsenal",
+   "hl": "Fulham 1-2 Arsenal. Six points clear.",
+   "when": "Wednesday night, 30 Dec, Craven Cottage",
+   "sf": "Arsenal came from behind to win at Fulham and end 2026 six points clear. The winner began with a long throw from their goalkeeper, David Raya.",
+   "img": "raya",
+   "cap": "David Raya at Craven Cottage, Fulham 1-2 Arsenal, 30 Dec. Picture: Stuart MacFarlane / Arsenal FC via Getty Images",
+   "quote": [
+    "I want to thank David first.",
+    "Christos Tzolis, who scored the winner"
+   ],
+   "body": [
+    "Arsenal beat Fulham 2-1 at Craven Cottage on Wednesday night and end the year six points clear at the top of the Premier League.",
+    "Fulham led first. Calvin Bassey scored after a corner in the 12th minute. Piero Hincapié equalised in the 20th, from Noni Madueke’s pass.",
+    "The winner came in the 41st minute and started with the goalkeeper. David Raya threw the ball long to Kai Havertz, who squared it for Christos Tzolis to score. Raya said Tzolis “ran about 80 metres in six seconds”.",
+    "Arsenal have 41 points, Manchester City 35, Brighton 34 and Liverpool 33. All four have played 18 games.",
+    "City had drawn 0-0 at Everton the night before, with one shot on target. Liverpool won 5-2 at Aston Villa on Wednesday.",
+    "Arsenal are at home to Ipswich on Saturday 2 January, at 8:30 PM IST."
+   ],
+   "extra": {
+    "place": "Premier League, the top four after Wednesday 30 December",
+    "card": [
+     [
+      "Arsenal",
+      "41",
+      "18 played"
+     ],
+     [
+      "Man City",
+      "35",
+      "18 played"
+     ],
+     [
+      "Brighton",
+      "34",
+      "18 played"
+     ],
+     [
+      "Liverpool",
+      "33",
+      "18 played"
+     ]
+    ],
+    "result": "Next: Arsenal v Ipswich, Saturday 2 January, 8:30 PM IST"
+   },
+   "status": "Confirmed",
+   "src": "ESPN match report, match events, table and fixtures; Sky Sports, 30 Dec"
+  },
+  {
+   "id": "united-15th",
+   "sec": "football",
+   "kick": "Premier League, Man United 2-0 Sunderland",
+   "hl": "Bottom at Christmas. 15th at New Year.",
+   "when": "Wednesday night, 30 Dec, Old Trafford",
+   "sf": "Marcus Rashford scored inside two minutes and set up Bruno Fernandes as Manchester United beat Sunderland 2-0. It is their first back-to-back league wins of the season.",
+   "img": "rashford-sunderland",
+   "cap": "Marcus Rashford, Manchester United 2-0 Sunderland, 30 Dec. Picture: AP",
+   "body": [
+    "Manchester United were bottom of the Premier League at Christmas. They beat Sunderland 2-0 at Old Trafford on Wednesday night and ended 2026 in 15th.",
+    "Marcus Rashford scored in the second minute, from Bryan Mbeumo’s pass. In the 67th he set up Bruno Fernandes for the second.",
+    "Fernandes had a penalty saved by Sunderland’s Robin Roefs in the 25th minute.",
+    "Rashford has a goal or an assist in each of United’s last four games.",
+    "It is the first time United have won two league games in a row this season. They have 17 points from 18 games and are four points clear of the relegation zone.",
+    "They go to Brighton on Saturday 2 January, a 6:00 PM IST kick-off."
+   ],
+   "extra": {
+    "place": "Old Trafford, Wednesday 30 December",
+    "card": [
+     [
+      "Man United",
+      "2",
+      ""
+     ],
+     [
+      "Sunderland",
+      "0",
+      ""
+     ]
+    ],
+    "result": "Goals: Rashford 2 min, Fernandes 67 min"
+   },
+   "status": "Confirmed",
+   "src": "ESPN match report, match events and table, 30 Dec"
+  },
+  {
+   "id": "carlsen-10th-blitz",
+   "sec": "chess",
+   "kick": "World Blitz, Istanbul",
+   "hl": "Carlsen wins a 10th World Blitz title.",
+   "when": "Wednesday night, 30 Dec, Istanbul",
+   "sf": "Magnus Carlsen beat 18-year-old Ediz Gurel 2.5-0.5 in the final. R Praggnanandhaa had beaten him with the black pieces the day before.",
+   "img": "carlsen-blitz",
+   "cap": "Magnus Carlsen at the World Rapid, Istanbul, 27 Dec. Picture: FIDE",
+   "body": [
+    "Magnus Carlsen is World Blitz champion again. He beat Turkey’s Ediz Gurel 2.5-0.5 in the final in Istanbul on Wednesday night. It is his 10th World Blitz title.",
+    "Gurel is 18 and started the tournament as the 45th seed.",
+    "Carlsen needed sudden death to get past Yu Yangyi in the semi-final, after four draws.",
+    "In the 19-round Swiss that came first, Hans Niemann finished top on 15 points and Carlsen second on 14. The top four went through to the knockout.",
+    "R Praggnanandhaa beat Carlsen with the black pieces in round 7, in 51 moves. He had also beaten him twice at Norway Chess in 2026.",
+    "Arjun Erigaisi finished sixth in the Swiss on 13 points, half a point short of the last four.",
+    "In the women’s event, China’s Zhu Jiner beat England’s Bodhana Sivanandan, who is 11, 3-1 in the final."
+   ],
+   "status": "Confirmed",
+   "src": "Lichess broadcast results and standings; FIDE, 30 Dec. Praggnanandhaa’s win: PTI, 29 Dec"
+  },
+  {
+   "id": "bodhana-blitz-silver",
+   "sec": "chess",
+   "kick": "Women’s World Blitz, Istanbul",
+   "hl": "She is 11. She won World Blitz silver.",
+   "when": "Wednesday night, 30 Dec, Istanbul",
+   "sf": "England’s Bodhana Sivanandan beat India’s Koneru Humpy on her way to the final of the Women’s World Blitz, where she lost 3-1 to China’s Zhu Jiner.",
+   "img": "bodhana",
+   "cap": "Bodhana Sivanandan at the World Blitz, Istanbul, 29 Dec. Picture: FIDE",
+   "body": [
+    "Bodhana Sivanandan is 11 years old, and she has a World Blitz silver medal. She lost the final of the Women’s World Blitz 3-1 to China’s Zhu Jiner in Istanbul on Wednesday night.",
+    "She plays for England and is an International Master. FIDE describes her as the youngest girl ever awarded both the IM and WGM titles.",
+    "In the 15-round Swiss she finished second of 152 players on 11.5 points, with 10 wins and only two defeats. Only Zhu scored more, with 12.",
+    "One of those wins was against India’s Koneru Humpy, who finished seventh. She also beat Bibisara Assaubayeva, a former world blitz champion, and Mariya Muzychuk, a former world champion.",
+    "The top four went into the knockout, where all four semi-finalists get medals. She beat China’s Lu Miaoyi in her semi-final.",
+    "She was born in London, and her parents are from Tiruchirappalli in Tamil Nadu. She began playing chess during the 2020 lockdown.",
+    "The youngest winner of this title is still Assaubayeva, who was 17 when she won it in 2021."
+   ],
+   "status": "Confirmed",
+   "src": "Lichess broadcast results and standings; FIDE; Guinness World Records, 29 and 30 Dec"
+  },
+  {
+   "id": "abhishek-farhan-no-1",
+   "sec": "cricket",
+   "kick": "ICC T20I batting rankings",
+   "hl": "One Indian, one Pakistani. Both No. 1.",
+   "when": "Rankings of Wednesday 30 Dec",
+   "sf": "Abhishek Sharma and Pakistan’s Sahibzada Farhan are level on 883 points at the top of the T20I batting rankings. Ishan Kishan is one point behind them.",
+   "img": "abhishek-farhan",
+   "cap": "Abhishek Sharma, left (picture: BCCI), and Sahibzada Farhan (picture: ESPNcricinfo). File pictures",
+   "body": [
+    "Abhishek Sharma and Sahibzada Farhan are the joint No. 1 T20I batters in the world. Both have 883 points in the new ICC rankings.",
+    "Ishan Kishan is third on 882, one point behind them.",
+    "Farhan made 697 runs in 16 T20Is in 2026, with two hundreds. He was also the top scorer at the 2026 T20 World Cup, with 383 runs.",
+    "He is only the fourth Pakistan batter to reach No. 1 in T20Is, after Misbah-ul-Haq, Babar Azam and Mohammad Rizwan.",
+    "Five Indians are in the top 14: Abhishek at 1, Kishan at 3, Shreyas Iyer at 9, Tilak Varma at 11 and Vaibhav Sooryavanshi at 14."
+   ],
+   "extra": {
+    "place": "T20I batting rankings, 30 December",
+    "card": [
+     [
+      "Abhishek Sharma",
+      "883",
+      "joint No. 1"
+     ],
+     [
+      "Sahibzada Farhan",
+      "883",
+      "joint No. 1"
+     ],
+     [
+      "Ishan Kishan",
+      "882",
+      "No. 3"
+     ],
+     [
+      "Vaibhav Sooryavanshi",
+      "678",
+      "No. 14"
+     ]
+    ]
+   },
+   "status": "Confirmed",
+   "src": "ICC rankings, 30 Dec, via ESPNcricinfo and Cricbuzz"
+  },
+  {
+   "id": "sir-kane-williamson",
+   "sec": "cricket",
+   "kick": "New Zealand’s New Year honours",
+   "hl": "He thought the letter was a scam. Sir Kane.",
+   "when": "Announced on Thursday 31 Dec",
+   "sf": "Kane Williamson, 36, has been knighted for services to cricket. He is the second New Zealand cricketer to be knighted, after Sir Richard Hadlee.",
+   "img": "sir-kane",
+   "cap": "Kane Williamson (file). Picture via ESPNcricinfo",
+   "quote": [
+    "It was so unexpected, and I’m honoured.",
+    "Kane Williamson"
+   ],
+   "body": [
+    "Kane Williamson has been knighted for services to cricket in New Zealand’s New Year honours. When the letter came, he thought it was a scam.",
+    "He made 9,515 Test runs and 33 Test hundreds. Both are New Zealand records.",
+    "He led New Zealand to the first World Test Championship title.",
+    "He played 110 Tests, 175 ODIs and 93 T20Is, made more than 19,000 international runs, and retired from international cricket in June.",
+    "He is the second New Zealand cricketer to be knighted, after Sir Richard Hadlee."
+   ],
+   "status": "Confirmed",
+   "src": "AP; ESPNcricinfo; Sportstar, 31 Dec"
+  },
+  {
+   "id": "sooryavanshi-up-27",
+   "sec": "cricket",
+   "kick": "ICC T20I batting rankings",
+   "hl": "He is 15. He just jumped 27 places.",
+   "when": "Rankings of Wednesday 30 Dec",
+   "sf": "Vaibhav Sooryavanshi is 14th in the T20I batting rankings after his 66 off 25 balls against Sri Lanka in Pune.",
+   "img": "sooryavanshi-27",
+   "cap": "Vaibhav Sooryavanshi v Sri Lanka, Pune, 27 Dec. Picture: Pankaj Nangia / CREIMAS for BCCI",
+   "body": [
+    "Vaibhav Sooryavanshi, 15, has jumped 27 places to 14th in the ICC T20I batting rankings. He has 678 points.",
+    "The jump follows his 66 off 25 balls against Sri Lanka in Pune on Sunday 27 December.",
+    "Five Indians are now in the top 14: Abhishek Sharma at 1, Ishan Kishan at 3, Shreyas Iyer at 9, Tilak Varma at 11 and Sooryavanshi at 14.",
+    "He turns 16 on 27 March.",
+    "India also have the top two ODI batters, Shubman Gill and Virat Kohli."
+   ],
+   "status": "Confirmed",
+   "src": "ICC rankings, 30 Dec, via Sportstar and Cricbuzz"
+  },
+  {
+   "id": "jaiswal-four-hundreds",
+   "sec": "cricket",
+   "kick": "Vijay Hazare Trophy, Mumbai v Haryana",
+   "hl": "Four hundreds. No ODI place.",
+   "when": "Tuesday 29 Dec, Alur",
+   "sf": "Yashasvi Jaiswal made 137 not out for Mumbai, his fourth hundred of this Vijay Hazare Trophy. He is not in India’s squad for the Zimbabwe ODIs.",
+   "img": "jaiswal",
+   "cap": "Yashasvi Jaiswal for Mumbai this season (file). Picture: K. Murali Kumar / Sportstar",
+   "body": [
+    "He made 137 not out off 136 balls against Haryana, with 15 fours and a six. Mumbai made 307 in 49.5 overs.",
+    "It is his fourth hundred of the tournament. That puts him level with Prithvi Shaw’s Mumbai record for the most in a single edition, Sportstar reports.",
+    "His scores this season: 93, 13, 106 not out, 166 not out, 133 not out, 16 and 137 not out. That is 664 runs in seven innings, and he has been out only three times.",
+    "His average is 221.33. Mumbai topped Group B, and the quarter-finals are on 2 and 3 January.",
+    "His last ODI for India was in June, against Afghanistan. The BCCI named a 15-man squad for the Zimbabwe ODIs on 23 December, and he is not in it. The series starts on 3 January.",
+    "India’s openers, Rohit Sharma and Shubman Gill, each made four ODI hundreds in 2026."
+   ],
+   "status": "Confirmed",
+   "src": "ESPN scorecard; Sportstar, 29 Dec; Hindustan Times and PTI, 29 Dec. India’s squad of 23 Dec as listed by Outlook"
+  },
   {
    "id": "india-2026-t20i",
    "sec": "cricket",
@@ -117,24 +503,6 @@ window.TSB.issue={
    "src": "Times of India and ANI year round-ups, 28 Dec"
   },
   {
-   "id": "jaiswal-four-hundreds",
-   "sec": "cricket",
-   "kick": "Vijay Hazare Trophy, Mumbai v Haryana",
-   "hl": "Four hundreds. No ODI place.",
-   "when": "Tuesday 29 Dec, Alur",
-   "sf": "Yashasvi Jaiswal made 137 not out for Mumbai, his fourth hundred of this Vijay Hazare Trophy. He is not in India’s squad for the Zimbabwe ODIs.",
-   "img": "jaiswal",
-   "cap": "Yashasvi Jaiswal for Mumbai this season (file). Picture: K. Murali Kumar / Sportstar",
-   "body": [
-    "He made 137 not out off 136 balls against Haryana, with 15 fours and a six. Mumbai made 307 in 49.5 overs.",
-    "It is his fourth hundred of the tournament. That puts him level with Prithvi Shaw’s Mumbai record for the most in a single edition, Sportstar reports.",
-    "His scores this season: 93, 13, 106 not out, 166 not out, 133 not out, 16 and 137 not out. That is 664 runs in seven innings, and he has been out only three times.",
-    "His last ODI for India was in June, against Afghanistan. The BCCI named a 15-man squad for the Zimbabwe ODIs on 23 December, and he is not in it. The series starts on 3 January."
-   ],
-   "status": "Confirmed",
-   "src": "ESPN scorecard; Sportstar, 29 Dec. India’s squad of 23 Dec as listed by Outlook"
-  },
-  {
    "id": "pranav-45th-seed",
    "sec": "chess",
    "kick": "World Rapid, Istanbul",
@@ -152,7 +520,7 @@ window.TSB.issue={
     "He scored 3.5 out of 4 on the last day, and beat R Praggnanandhaa in the final round.",
     "On the top board, Magnus Carlsen was heading for a win over Nodirbek Abdusattorov that would have forced a play-off. He “overlooked a perpetual-check resource”, FIDE’s report says, and finished second.",
     "Pranav’s nickname is “Buddy”. It stuck after he played for Carlsen’s club, Offerspill, which won the 2023 Club Cup.",
-    "Next is the World Blitz in Istanbul, from 4:32 PM IST on Tuesday. “I would really like to play against Magnus because I’ve never faced him over the board,” he said."
+    "He also played the World Blitz that followed in Istanbul, and did not reach the last four."
    ],
    "status": "Confirmed",
    "src": "FIDE day 3 report, 28 Dec; the winner’s press conference via India Today and PTI"
@@ -161,130 +529,20 @@ window.TSB.issue={
    "id": "ronaldo-992",
    "sec": "football",
    "kick": "Cristiano Ronaldo, the road to 1,000",
-   "hl": "Ronaldo is eight goals from 1,000.",
+   "hl": "Ronaldo on goal No. 1,000: “I dream about that.”",
    "when": "He spoke on Monday 28 Dec, in Dubai",
-   "sf": "Cristiano Ronaldo has 992 career goals. He says No. 1,000 would mean more to him than his first Champions League or his first Ballon d’Or.",
+   "sf": "Cristiano Ronaldo had 992 career goals when he spoke in Dubai on Monday 28 December. He said No. 1,000 would mean more to him than his first Champions League or his first Ballon d’Or.",
    "img": "ronaldo-992",
    "tall": 1,
    "cap": "Ronaldo celebrates for Al Nassr. Picture: Yasser Bakhsh / Getty Images",
    "body": [
     "He was speaking at the Globe Soccer Awards in Dubai on Monday. “I dream about that,” he said.",
-    "He has 992 career goals. No. 992 was a penalty in Al Nassr’s 3-1 Saudi Super Cup win over Al Ahli.",
-    "Of those, 143 are for Portugal, in 225 games. That is the men’s international record.",
-    "He admitted he feels “anxious” about the chase. He turns 42 on 5 February.",
-    "His next game is Al Nassr v Al Hilal on 1 January, at 10 PM IST."
+    "He had 992 career goals when he spoke. No. 992 was a penalty in Al Nassr’s 3-1 Saudi Super Cup win over Al Ahli.",
+    "Of those, 143 were for Portugal, in 225 games. That is the men’s international record.",
+    "He admitted he feels “anxious” about the chase. He turns 42 on 5 February."
    ],
    "status": "Confirmed",
    "src": "ESPN and Reuters, 28 Dec"
-  },
-  {
-   "id": "india-women-one-win",
-   "sec": "cricket",
-   "kick": "India women in South Africa, 2nd T20I",
-   "hl": "1-1 in South Africa. Decider on Wednesday.",
-   "when": "Tuesday night, 29 Dec, Potchefstroom",
-   "sf": "South Africa beat India women by 29 runs in the second T20I. Marizanne Kapp made 71 and Chloe Tryon took 5 for 16.",
-   "fig": "1-1",
-   "note": "India women lose by 29",
-   "img": "mandhana-2nd-t20i",
-   "cap": "Smriti Mandhana made 27 off 15 balls in the chase. Potchefstroom, 29 Dec. Picture: Sumeet Parmar / CREIMAS for BCCI",
-   "body": [
-    "South Africa beat India women by 29 runs in the second T20I in Potchefstroom on Tuesday night. The three-match series is level at 1-1.",
-    "India won the toss and bowled. Marizanne Kapp made 71 off 39 balls, with six fours and three sixes, and got to her fifty in 29. South Africa finished on 179 for 6.",
-    "India were 81 for 4 at the halfway mark and ended on 150 for 9. Amanjot Kaur top-scored with 39 not out off 32 balls. Smriti Mandhana made 27 off 15.",
-    "Chloe Tryon took 5 for 16 in her four overs. Kapp added 2 for 32 to her 71.",
-    "Prema Rawat, with 2 for 23, was the pick of India’s bowlers.",
-    "It is India’s first defeat of the tour. The Test was drawn, and they won the ODIs 3-0 and the first T20I by five wickets.",
-    "The decider is at the same ground on Wednesday, 30 December, at 9:30 PM IST."
-   ],
-   "extra": {
-    "place": "2nd T20I, Potchefstroom, Tuesday 29 December",
-    "card": [
-     [
-      "South Africa",
-      "179/6",
-      "20 overs"
-     ],
-     [
-      "India",
-      "150/9",
-      "20 overs"
-     ]
-    ],
-    "result": "South Africa won by 29 runs. Series: 1-1",
-    "perf": [
-     [
-      "Marizanne Kapp",
-      "71",
-      "39"
-     ],
-     [
-      "Amanjot Kaur",
-      "39*",
-      "32"
-     ],
-     [
-      "Smriti Mandhana",
-      "27",
-      "15"
-     ],
-     [
-      "Sune Luus",
-      "26",
-      "14"
-     ]
-    ]
-   },
-   "status": "Confirmed",
-   "src": "ESPNcricinfo scorecard, 29 Dec; BCCI.tv match gallery; Sportstar/PTI preview, 28 Dec"
-  },
-  {
-   "id": "city-can-cut-lead",
-   "sec": "football",
-   "kick": "Premier League, the title race",
-   "hl": "Everton 0-0 Man City. The gap is three.",
-   "when": "Tuesday night’s games, 29 Dec",
-   "sf": "Manchester City had one shot on target at Everton and dropped two points. Arsenal, on 38, can go six clear at Fulham.",
-   "body": [
-    "Everton and Manchester City drew 0-0 at the Hill Dickinson Stadium on Tuesday night. City had nine shots and one on target. Everton had 11, three of them on target.",
-    "City move to 35 points from 18 games. Arsenal have 38 from 17, so the gap is three. A win at Fulham would make it six.",
-    "Brighton drew 1-1 at Tottenham and stay third on 34. Their goal difference of +25 is still the best in the league.",
-    "Leeds won 5-0 at Hull and are fourth on 30, level on points with Liverpool, who have played a game fewer.",
-    "Fulham v Arsenal kicks off at 1:00 AM IST on Thursday."
-   ],
-   "extra": {
-    "place": "Premier League, the top five",
-    "card": [
-     [
-      "Arsenal",
-      "38",
-      "17 played"
-     ],
-     [
-      "Man City",
-      "35",
-      "18 played"
-     ],
-     [
-      "Brighton",
-      "34",
-      "18 played"
-     ],
-     [
-      "Leeds",
-      "30",
-      "18 played"
-     ],
-     [
-      "Liverpool",
-      "30",
-      "17 played"
-     ]
-    ],
-    "result": "Next: Fulham v Arsenal, Thursday 1:00 AM IST"
-   },
-   "status": "Confirmed",
-   "src": "ESPN match figures, Premier League table and fixtures, 29 Dec"
   },
   {
    "id": "sooryavanshi-33",
@@ -415,188 +673,41 @@ window.TSB.issue={
    ],
    "status": "Confirmed",
    "src": "ESPN match report via PA; Pochettino’s press conference, 27 Dec"
-  },
-  {
-   "id": "world-rapid-final-day",
-   "sec": "chess",
-   "kick": "World Rapid, Istanbul",
-   "hl": "V Pranav is world rapid champion.",
-   "when": "Monday night, 28 Dec",
-   "sf": "The 20-year-old beat R Praggnanandhaa in the last round to finish unbeaten on 10/13, half a point clear of a group led by Magnus Carlsen.",
-   "img": "pranav",
-   "cap": "V Pranav, right, at the Global Chess League, Sept 2026 (file). Picture: Global Chess League via FIDE",
-   "body": [
-    "Four players went into the 13th and last round level on 9: Pranav, Praggnanandhaa, Magnus Carlsen and Nodirbek Abdusattorov. Pranav had the white pieces against Praggnanandhaa and won. Carlsen and Abdusattorov drew on the top board.",
-    "Pranav did not lose a game in Istanbul: seven wins and six draws. He won his last three, against Ruslan Ponomariov, Bu Xiangzhi and Praggnanandhaa. He started as the 45th seed, with a rapid rating of 2594.",
-    "Six players finished half a point behind on 9.5. Carlsen is second and Alexey Sarana third on tiebreak, ahead of Abdusattorov, Fabiano Caruana, Levon Aronian and Anish Giri.",
-    "Praggnanandhaa ended on 9. Arjun Erigaisi, who shared the lead with him going into the final day, lost to Giri in the last round and ended on 8.5.",
-    "Pranav is the second Indian to win the open title, after Viswanathan Anand. In the women’s event, Lei Tingjie won the title on 9/11 and Koneru Humpy finished on 8."
-   ],
-   "status": "Confirmed",
-   "src": "FIDE World Rapid 2026 final ranking (chess-results) and round 13 results (live broadcast), 28 Dec. Anand: Indian Express"
-  },
-  {
-   "id": "palace-arsenal",
-   "sec": "football",
-   "kick": "Premier League, Crystal Palace 1-1 Arsenal",
-   "hl": "Palace cut Arsenal’s lead to four.",
-   "when": "Sunday night in London, 27 Dec",
-   "sf": "Crystal Palace drew 1-1 with Arsenal at Selhurst Park with their only shot on target of the night.",
-   "img": "palace-arsenal",
-   "cap": "Martin Ødegaard at Selhurst Park, 27 Dec. Picture: Getty Images via ESPN",
-   "body": [
-    "Kai Havertz put Arsenal ahead in the 71st minute from Martin Ødegaard’s through ball, and the goal stood after a VAR review. Nine minutes later Axel Disasi headed Palace level from Daichi Kamada’s cross after a set piece.",
-    "That header was Palace’s only shot on target. Arsenal had 66.5% of the ball and seven shots on target, and the Palace keeper made six saves.",
-    "Arsenal stay top on 38 points, four clear of Manchester City on 34. City visit Everton on Tuesday night, UK time, and a win there would cut the gap to one. Arsenal go to Fulham the next night.",
-    "Palace move to 13 points, so Manchester United stay 17th, out of the bottom three."
-   ],
-   "status": "Confirmed",
-   "src": "ESPN match data and Premier League table"
-  },
-  {
-   "id": "uday-saharan-18-sixes",
-   "sec": "cricket",
-   "kick": "Vijay Hazare Trophy, Punjab v Goa",
-   "hl": "Uday Saharan: 18 sixes, a new Vijay Hazare record.",
-   "when": "Sunday 27 Dec",
-   "sf": "Punjab captain Uday Saharan hit 18 sixes against Goa, the most ever in a Vijay Hazare Trophy innings.",
-   "img": "uday",
-   "cap": "Uday Saharan in India U19 colours (file). Picture: Getty Images via Sportstar",
-   "body": [
-    "He made 196 off 107 balls, with seven fours and 18 sixes, and was out four short of a double hundred. He had come in at 86 for 2 in the 16th over. Punjab finished on 410 for 6.",
-    "The record he broke was three days old. Sameer Rizvi hit 17 sixes for Uttar Pradesh against Assam on Thursday.",
-    "It was his third hundred of the tournament, after 117 and 162, and he has passed fifty in all six of Punjab’s games.",
-    "He is 22, led India to the 2024 Under-19 World Cup final, and was bought by Lucknow Super Giants for ₹6.40 crore for IPL 2027."
-   ],
-   "status": "Confirmed",
-   "src": "ESPNcricinfo scorecard; Sportstar, 27 Dec"
-  },
-  {
-   "id": "cooper-flagg-40-15",
-   "sec": "basketball",
-   "kick": "NBA, Mavericks 117-109 Suns, Dallas",
-   "hl": "Youngest ever to go 40 and 15.",
-   "when": "Saturday night in Dallas, 26 Dec",
-   "sf": "Cooper Flagg, 20, is the youngest player in NBA history with 40 points and 15 assists in a game.",
-   "img": "flagg",
-   "cap": "Cooper Flagg against Phoenix in Dallas. Frame: ESPN",
-   "body": [
-    "He had 41 points, 15 assists and 7 rebounds as Dallas beat Phoenix 117-109. He shot 13 of 23 from the floor and 15 of 16 at the line.",
-    "The Mavericks were 14 down late in the third quarter and finished on a 15-2 run. His alley-oop to Daniel Gafford broke a 109-109 tie with 1:29 left.",
-    "He turned 20 on Monday. Dallas are 19-11 and have won four straight."
-   ],
-   "status": "Confirmed",
-   "src": "AP; ESPN box score, 26 Dec (US time)"
-  },
-  {
-   "id": "shafali-1000",
-   "sec": "cricket",
-   "kick": "India women, T20I record",
-   "hl": "First woman to 1,000 T20I runs in a year.",
-   "when": "Reached on Saturday 26 Dec, Benoni",
-   "sf": "Shafali Verma has 1,052 T20I runs in 2026. No woman had reached 1,000 in a calendar year.",
-   "img": "shafali-1000",
-   "tall": 1,
-   "cap": "Shafali Verma, player of the match, Benoni, 26 Dec. Picture: BCCI",
-   "body": [
-    "She has 1,052 runs from 28 T20Is in 2026. She went past 1,000 during her 61 not out against South Africa in Benoni, as India won by 5 wickets to go 1-0 up.",
-    "She is the fourth Indian to reach 1,000 T20I runs in a year, after Suryakumar Yadav, Abhishek Sharma and Ishan Kishan.",
-    "India have two games left this year, in Potchefstroom on 29 and 30 December."
-   ],
-   "status": "Confirmed",
-   "src": "ICC; Livemint, 27 Dec"
-  },
-  {
-   "id": "kohli-kabini",
-   "sec": "cricket",
-   "kick": "Virat Kohli on X",
-   "hl": "“Calling it fandom doesn’t make it acceptable.”",
-   "when": "Posted Sunday 27 Dec",
-   "sf": "Virat Kohli has called out fans who stopped his family’s car and banged on the windows during their holiday in Kabini.",
-   "img": "kohli",
-   "cap": "Virat Kohli in the 3rd ODI v Sri Lanka, Ahmedabad (file). Picture: BCCI",
-   "body": [
-    "He wrote on X that it happened on the highway, on the way from the airport and on the way back.",
-    "“People stopped our car, hung on to it and banged on the windows. Our kids were inside with us. They were scared and confused.”",
-    "“I understand that people get excited to see me, and I appreciate the love. But stopping our car and frightening our children crosses a line.”",
-    "“My family’s safety comes first, and I’m not okay with what happened.” He asked people to give the family “the space and privacy you would want for your own family”."
-   ],
-   "status": "Confirmed",
-   "src": "Virat Kohli on X, 27 Dec"
-  },
-  {
-   "id": "shafali-61-india-1-0",
-   "sec": "cricket",
-   "kick": "Cricket, India women, 1st T20I, Benoni",
-   "hl": "Shafali 61*. India go 1-0 up.",
-   "when": "Saturday night, 26 Dec",
-   "sf": "India chased 158 with 15 balls to spare to beat South Africa by five wickets in the first T20I in Benoni.",
-   "img": "shafali",
-   "cap": "Shafali Verma after her 131 in the 3rd ODI, Bloemfontein, 22 Dec (file). Picture: BCCI",
-   "body": [
-    "Shafali Verma made 61 not out off 45 balls, with three fours and three sixes, and was there at the finish.",
-    "Richa Ghosh hit 26 not out off 10 balls in her 100th T20I. She is the sixth Indian woman to play 100, and the second-youngest after Shafali. Harmanpreet Kaur made 34 off 22.",
-    "South Africa made 157 for 9. Tazmin Brits scored 51 and Annerie Dercksen 40, and Renuka Singh took 2 for 23.",
-    "India haven’t lost a T20I since the World Cup in June. The second and third T20Is are in Potchefstroom on 29 and 30 December."
-   ],
-   "status": "Confirmed",
-   "src": "ESPNcricinfo scorecard, 26 Dec"
-  },
-  {
-   "id": "lebron-v-bronny",
-   "sec": "basketball",
-   "kick": "NBA, Christmas Day, Los Angeles",
-   "hl": "LeBron v Bronny: an NBA first.",
-   "when": "Christmas Day in LA (Saturday morning IST)",
-   "sf": "LeBron James and his son Bronny faced each other on Christmas Day, the first father-son matchup in NBA history, and dad’s 76ers won 126-104.",
-   "img": "lebron-bronny",
-   "cap": "LeBron James (76ers) and Bronny James (Lakers). Frame: ESPN",
-   "body": [
-    "LeBron had 24 points, 12 rebounds and 6 assists in his first game back in Los Angeles. It was his 21st Christmas game, a record.",
-    "Bronny scored 7 points in 6 minutes for the Lakers. In the final minutes LeBron checked back in, and father and son guarded each other to the crowd’s delight.",
-    "The Lakers welcomed LeBron back with a tribute video. They played without Luka Doncic, who had a bruised quad and an illness.",
-    "Tyrese Maxey scored 29 and VJ Edgecombe 21 for Philadelphia. Austin Reaves led the Lakers with 25."
-   ],
-   "status": "Confirmed",
-   "src": "ESPN box score; AP via ESPN, 25 Dec"
-  },
-  {
-   "id": "wemby-41-christmas",
-   "sec": "basketball",
-   "kick": "NBA, Christmas Day, Madison Square Garden",
-   "hl": "On Christmas, Wemby drops 41.",
-   "when": "Christmas Day in New York",
-   "sf": "Victor Wembanyama scored 41 as the Spurs beat the Knicks 93-91 at Madison Square Garden, in a rematch of the NBA Finals.",
-   "img": "wemby",
-   "cap": "Victor Wembanyama dunks against the Knicks. Frame: ESPN",
-   "body": [
-    "Wembanyama had 41 points and 13 rebounds in 35 minutes.",
-    "His and-one three with 1:03 left put the Spurs up 84-80 and fouled out Karl-Anthony Towns.",
-    "Jalen Brunson scored 32 for the Knicks. Mikal Bridges went 0 for 9 and didn’t score.",
-    "The Spurs move to 27-6; the Knicks drop to 15-16."
-   ],
-   "status": "Confirmed",
-   "src": "ESPN box score, 25 Dec"
-  },
-  {
-   "id": "jake-paul-knocked-out",
-   "sec": "boxing",
-   "kick": "Boxing, Cruiserweight, Dubai",
-   "hl": "Knocked out cold. Again.",
-   "when": "Early hours of Christmas Day, Dubai",
-   "sf": "Jake Paul was knocked out by Cedric Doumbe in Dubai: one left hand, at 2:59 of the sixth round.",
-   "img": "jake-paul",
-   "cap": "Jake Paul on the canvas, Coca-Cola Arena, Dubai, 25 Dec. Picture: Fadel Senna / AFP via Getty Images",
-   "body": [
-    "It was Paul’s first fight since Anthony Joshua broke his jaw a year ago, and Doumbe’s punch landed on that same jaw. It is his second straight knockout loss, and he is now 12-3.",
-    "Doumbe, 34, is a French kickboxing veteran who hadn’t fought since May 2024. “What did I tell you? I told you I would knock him out, and I always back it up.”",
-    "KSI walked into the ring straight after and called Paul out. Paul, 29, said the next day: “This is one chapter, not the book.”"
-   ],
-   "status": "Confirmed",
-   "src": "ESPN; Sportstar via Reuters, 25 Dec"
   }
  ],
  "unseen": [
+  {
+   "n": 38,
+   "id": "unseen-india-38",
+   "name": "Divyanshi Jain",
+   "tag": "Squash, Jaipur",
+   "hl": "Under-13 in May. Under-15 champion in December.",
+   "when": "Hong Kong title: Tuesday 29 Dec 2026. Told here on 1 Jan 2027",
+   "sf": "Divyanshi Jain won the girls’ Under-15 title at the HKFC International Junior Squash Open in Hong Kong as the top seed, in straight games.",
+   "facts": [
+    [
+     "11-4, 11-6, 11-4",
+     "in the final in Hong Kong, as the top seed"
+    ],
+    [
+     "Bronze",
+     "at the Asian Junior Championship in May, in the Under-13s"
+    ],
+    [
+     "2028",
+     "squash’s Olympic debut, in Los Angeles"
+    ]
+   ],
+   "body": [
+    "Divyanshi Jain is from Jaipur. She trains at the Rajasthan Squash Academy, at the Sawai Mansingh Stadium.",
+    "In Hong Kong on Tuesday 29 December she won the girls’ Under-15 title at the HKFC International Junior Squash Open. She was the top seed, and she beat Hong Kong’s Luo Wan Hei 11-4, 11-6, 11-4 in the final. Her quarter-final and her semi-final each went to four games.",
+    "In May she won bronze in the girls’ Under-13s at the Asian Junior Championship in China. She lost her semi-final in five games, 12-10 in the fifth.",
+    "In July she won the Under-13 girls’ title at the Dutch Junior Open in Amsterdam as the second seed. Her academy director, Surbhi Misra, said she did not drop a game all week.",
+    "She is also the reigning Under-15 national girls’ champion.",
+    "Squash makes its Olympic debut at Los Angeles 2028."
+   ],
+   "src": "PTI, 29 Dec, via The Hindu, ThePrint and Rediff; Times of India, 27 May and 9 Jul 2026; Sportstar, 29 Dec; olympics.com"
+  },
   {
    "n": 37,
    "id": "unseen-india-37",
@@ -721,7 +832,8 @@ window.TSB.issue={
     "His first-class debut for Mizoram, the match before, ended with him run out on 99. His only Vijay Hazare game for Mumbai, in January, ended with him run out for 2.",
     "He is 29, from Mumbai, and bowled leg-spin as a boy, wanting to be “the next Shane Warne”. He was playing club cricket in the UK when Mizoram called him for a trial. His father Rajesh played 7 Ranji Trophy and 30 List A matches for Mumbai."
    ],
-   "src": "Wisden, ANI via The Tribune, SportsTak, BCCI.tv, PTI, India Today"
+   "src": "Wisden, ANI via The Tribune, SportsTak, BCCI.tv, PTI, India Today",
+   "img": "ui-33"
   },
   {
    "n": 32,
@@ -987,17 +1099,41 @@ window.TSB.issue={
     "b": "2.5",
     "t": "fo",
     "ty": "Follow-On, part 1",
-    "tp": "Lord’s 2002: 146 for 5, chasing 326",
-    "now": 1
+    "tp": "Lord’s 2002: 146 for 5, chasing 326"
    },
    {
     "b": "2.6",
+    "t": "fo",
+    "ty": "Follow-On, part 2",
+    "tp": "Lord’s 2002: Kaif 87 not out, India win",
+    "now": 1
+   },
+   {
+    "b": "3.1",
     "t": "next",
     "ty": "Next ball",
-    "tp": "Follow-On, part 2: the chase at Lord’s"
+    "tp": "Janta Ki XI: who keeps wicket?"
    }
   ],
   "balls": [
+   {
+    "b": "2.6",
+    "t": "fo",
+    "chip": "Follow-On, Part 2",
+    "hl": "Kaif, 87 not out. India chase 326 at Lord’s.",
+    "img": "oao-2.6",
+    "when": "Ball 2.6, 31 Dec",
+    "body": [
+     "India were 146 for 5 at Lord’s, chasing 326, with 180 needed from 26 overs. Yuvraj Singh was 20 and Mohammad Kaif was 21.",
+     "Yuvraj made 69 off 63 balls, with nine fours and a six. The two added 121 for the sixth wicket.",
+     "Yuvraj was out at 267 for 6 in the 42nd over, with 59 still needed off 50 balls. Kaif added 47 more with Harbhajan Singh, who made 15 off 13.",
+     "Then Andrew Flintoff took two wickets in three balls, Harbhajan and Anil Kumble. India were 314 for 8 and needed 12 off 13 balls.",
+     "Kaif edged a four at the end of the 49th over. Two were needed off the last, with Zaheer Khan on strike: a dot, a dot, then a nudge and an overthrow. India won by two wickets with three balls to spare. Kaif finished on 87 not out off 75 balls.",
+     "On the Lord’s balcony, captain Sourav Ganguly took off his shirt and swung it over his head. The Cricket Monthly calls it his reply to Andrew Flintoff, who had run around the Wankhede shirtless six months earlier, when England levelled that series.",
+     "Next ball: Janta Ki XI is back. Who keeps wicket for India at the World Cup?"
+    ],
+    "src": "ESPNcricinfo scorecard and ball-by-ball, ODI no. 1856; The Cricket Monthly, “The two-man heist”"
+   },
    {
     "b": "2.5",
     "t": "fo",
