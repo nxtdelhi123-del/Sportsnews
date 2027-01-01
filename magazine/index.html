@@ -4,36 +4,36 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Sports Binge magazine</title>
-<meta name="claude:search" content="The Sports Binge online sports magazine, laid out as a news front page. Top news with one lead story and a list, highlights of the day with the reel for each moment, live scores, results and fixtures in Indian time for cricket, football, basketball and chess, a rail of the page's reels that play in place, a block of stories for each sport, the Unseen India series on Indian athletes, and the Over and Out cricket series. Every story opens as a full article with its sources.">
-<meta name="description" content="The Sports Binge online magazine. Sports beyond the game: top news, highlights of the day, live scores in Indian time, our reels, Unseen India and Over and Out.">
+<meta name="claude:search" content="The Sports Binge online sports magazine, laid out as a news front page. A live ticker of scores and headlines, top news with one lead story and a list, live scores, results and fixtures in Indian time for cricket, football, Formula 1, tennis, basketball and chess, the news wire, highlights of the day with the reel for each moment, player ratings out of ten for the key games, the team of the week and the team of the series, a rail of the page's reels that play in place, a block of stories for each sport, the Unseen India series on Indian athletes, and the Over and Out cricket series. Every story opens as a full article with its sources.">
+<meta name="description" content="The Sports Binge online magazine. Sports beyond the game: a live ticker, top news, live scores in Indian time, player ratings, the team of the week, our reels, Unseen India and Over and Out.">
+<meta name="theme-color" content="#FAF8F3">
+<meta name="color-scheme" content="light">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="The Sports Binge">
 <meta property="og:title" content="The Sports Binge magazine">
-<meta property="og:description" content="Sports beyond the game: top news, highlights of the day, live scores in Indian time, our reels, Unseen India and Over and Out.">
+<meta property="og:description" content="Sports beyond the game: a live ticker, top news, live scores in Indian time, player ratings, the team of the week, our reels, Unseen India and Over and Out.">
 <!--share-->
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Archivo:wdth,wght@62..125,400..900&family=Kalam:wght@700&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Barlow+Condensed:ital,wght@0,800;0,900;1,900&family=Kalam:wght@700&family=Newsreader:ital,opsz,wght@0,6..72,400..800;1,6..72,400..700&display=swap" rel="stylesheet">
 <style>
 :root{
- color-scheme:light dark;
- --paper:light-dark(#F3F1EA,#171614);
- --paper-2:light-dark(#E8E5DB,#211F1C);
- --ink:light-dark(#161513,#EFECE3);
- --ink-2:light-dark(#3F3C36,#C9C5BA);
- --ink-3:light-dark(#69655D,#9B968B);
- --hair:light-dark(#C9C5B9,#3A3733);
- --red:light-dark(#C8281C,#F0624F);
- --pink:#F4C7B6; --night:#191816; --saffron:#F08A24; --green:#127A3A;
- --fd:"Abril Fatface","Times New Roman",serif;
+ color-scheme:light;
+ --paper:#FAF8F3; --paper-2:#F3EFE6; --card:#FFFEFB;
+ --ink:#1B1A18; --ink-2:#47443E; --ink-3:#6B675F;
+ --hair:#E3DED2; --line:#CFC9BB;
+ --red:#C8281C; --pink:#FBE9E1;
+ --top:#1B7F45; --good:#BFE0B4; --par:#EAE4D3; --low:#F4C9BE;
+ --pitch:#2E8B4B; --pitch-2:#297F45;
+ --saffron:#F58A1F; --green:#0F7A36; --navy:#0B1432; --navy-2:#16245C; --yellow:#FFD23F; --ball:#D3261A;
+ --fd:"Newsreader","Times New Roman",Georgia,serif;
  --ft:"Newsreader",Georgia,serif;
  --fu:"Archivo","Helvetica Neue",Arial,sans-serif;
  --fh:"Kalam","Comic Sans MS",cursive;
+ --fx:"Barlow Condensed","Archivo","Arial Narrow",sans-serif;
  --out:cubic-bezier(.23,1,.32,1); --inout:cubic-bezier(.77,0,.175,1); --page:cubic-bezier(.66,0,.3,1); --t0:.95s;
 }
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:62px}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.55 var(--ft);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
@@ -46,211 +46,350 @@ button{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--red);outline-offset:3px}
 .wrap{max-width:1320px;margin-inline:auto;padding-inline:clamp(16px,4vw,48px)}
 .lab{font:700 .75rem/1.25 var(--fu);font-stretch:90%;letter-spacing:.06em;text-transform:uppercase}
-.go{font:700 .9375rem/1.2 var(--fu);text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:.3em}
+.go{font:700 .9375rem/1.2 var(--fu);text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:.3em;background:none;border:0;padding:0;cursor:pointer}
 .go:hover{color:var(--red)}
-.d-only{display:block}.n-only{display:none}
-:root[data-theme=dark] .d-only{display:none}:root[data-theme=dark] .n-only{display:block}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .d-only{display:none}:root:not([data-theme=light]) .n-only{display:block}}
+.nb{white-space:nowrap}
 
 
 /* masthead: date, nameplate, follow */
-.mast{border-bottom:4px double var(--ink)}
-.mast-in{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px clamp(12px,3vw,32px);padding-block:clamp(14px,2vw,22px) clamp(12px,1.6vw,18px)}
+.mast{border-bottom:1px solid var(--ink)}
+.mast-in{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px clamp(12px,3vw,32px);padding-block:clamp(12px,1.8vw,20px) clamp(10px,1.4vw,16px)}
 .issue{font:500 .875rem/1.35 var(--fu);text-wrap:balance}
 .issue b{font-weight:800;display:block}
 .issue span{display:block;color:var(--ink-3)}
-.logo img{width:clamp(112px,14vw,196px);height:auto}
-.fol{justify-self:end;font:800 .8125rem/1 var(--fu);padding:11px 14px 10px;background:var(--ink);color:var(--paper);text-decoration:none;white-space:nowrap;transition:background-color .15s}
-.fol:hover{background:var(--red);color:#fff}
+.logo img{width:clamp(108px,13vw,184px);height:auto}
+.fol{justify-self:end;font:800 .8125rem/1 var(--fu);padding:11px 14px 10px;background:var(--red);color:#fff;text-decoration:none;white-space:nowrap;transition:background-color .15s}
+.fol:hover{background:var(--ink)}
 
 /* section tabs: stay at the top of the screen */
-.tabs{position:sticky;top:0;z-index:40;background:var(--paper);border-bottom:2px solid var(--ink)}
-.tabs-in{display:flex;align-items:center;min-height:50px}
+.tabs{position:sticky;top:0;z-index:40;background:rgba(250,248,243,.95);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.tabs-in{display:flex;align-items:center;min-height:48px}
 .tabs .home{flex:none;width:0;opacity:0;overflow:hidden;transition:width .25s var(--out),margin .25s var(--out),opacity .2s}
 .tabs.stuck .home{width:30px;margin-right:14px;opacity:1}
 .tabs .home img{width:30px;height:30px;border-radius:50%}
 .tabs-s{display:flex;gap:clamp(18px,2.2vw,30px);overflow-x:auto;scrollbar-width:none;white-space:nowrap;flex:1;font:700 .9375rem/1 var(--fu);font-stretch:92%;mask-image:linear-gradient(90deg,#000 calc(100% - 30px),transparent)}
 .tabs-s::-webkit-scrollbar{display:none}
-.tabs-s a{text-decoration:none;padding:18px 0 13px;border-bottom:4px solid transparent}
+.tabs-s a{text-decoration:none;padding:17px 0 13px;border-bottom:3px solid transparent;color:var(--ink-2)}
 .tabs-s a:first-child{margin-left:auto}.tabs-s a:last-child{margin-right:auto;padding-right:26px}
 .tabs-s a:hover{color:var(--red)}
-.tabs-s a[aria-current]{border-bottom-color:var(--red)}
-.tabs-s .on::before,.stamp i{content:"";display:inline-block;width:.5em;height:.5em;border-radius:50%;background:#C8281C;margin-right:.45em;vertical-align:.08em}
+.tabs-s a[aria-current]{border-bottom-color:var(--red);color:var(--ink)}
+.dot,.tabs-s .on::before{content:"";display:inline-block;width:.5em;height:.5em;border-radius:50%;background:var(--red);margin-right:.45em;vertical-align:.08em}
 
-/* stop-press strip */
-.tick{background:var(--pink);color:#161513;border-bottom:2px solid #161513}
-.tick-in{display:flex;align-items:center;gap:14px;min-height:44px}
-.tick .lab{background:#161513;color:var(--pink);padding:6px 9px 5px;white-space:nowrap}
-.tick ul{display:flex;gap:28px;overflow-x:auto;scrollbar-width:none;white-space:nowrap;flex:1;font:500 .875rem/1 var(--fu);padding-block:8px;mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}
-.tick ul::-webkit-scrollbar{display:none}
-.tick li b{font-weight:800;margin-right:.5em}
-.tick .all{white-space:nowrap;font:700 .8125rem/1 var(--fu);padding:8px 0}
+/* the ticker: live scores, our own lines and the wire's headlines, moving */
+.tick{background:var(--pink);border-bottom:1px solid #F1D3C6}
+.tick-in{display:flex;align-items:stretch;min-height:42px}
+.tick .lab{display:flex;align-items:center;background:var(--red);color:#fff;padding:1px 12px 0;white-space:nowrap}
+.tick .lab .dot{background:#fff;display:none}
+.tick .lab.on .dot{display:inline-block}
+.tick-run{flex:1;min-width:0;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 18px,#000 calc(100% - 36px),transparent)}
+#tick{display:flex;width:max-content;white-space:nowrap;font:500 .875rem/42px var(--fu)}
+#tick li{padding-left:30px}
+#tick b{font-weight:800;font-size:.6875rem;letter-spacing:.05em;text-transform:uppercase;color:var(--red);margin-right:.6em}
+#tick a{text-decoration:none}
+#tick a:hover{text-decoration:underline}
+.tick-pause{flex:none;width:44px;margin-right:-12px;border:0;background:none;cursor:pointer;display:grid;place-items:center;color:var(--ink-2)}
+.tick-pause svg{width:12px;height:12px;fill:currentColor}
+.tick-pause .go-i,.tick.paused .tick-pause .stop-i{display:none}
+.tick.paused .tick-pause .go-i{display:block}
 
 
-/* a block of the front page: a centred heading between two rules, one lead story, then a list */
-.blk{padding-block:clamp(26px,4vw,56px)}
-.hd{display:flex;align-items:center;gap:clamp(12px,2.2vw,26px);font:400 clamp(1.75rem,4.4vw,3rem)/1.04 var(--fd);letter-spacing:-.005em;text-align:center;text-wrap:balance}
-.hd::before,.hd::after{content:"";flex:1;min-width:16px;border-top:4px double var(--ink)}
-.hd-sub{font:400 1.0625rem/1.4 var(--ft);color:var(--ink-2);text-align:center;max-width:34em;margin:.5em auto 0;text-wrap:balance}
-.tn,.sec{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,3.6vw,56px);align-items:start;margin-top:clamp(16px,2.4vw,30px)}
+/* a block of the front page: a rule with the heading hung from it, one lead story, then a list */
+.blk{padding-block:clamp(26px,3.8vw,52px)}
+.hd{border-top:1px solid var(--ink);font:700 clamp(1.5rem,2.8vw,2.125rem)/1.1 var(--fd);letter-spacing:-.012em;text-wrap:balance}
+.hd span{display:inline-block;border-top:4px solid var(--red);margin-top:-1px;padding-top:.42em}
+.hd-sub{font:400 1rem/1.45 var(--ft);color:var(--ink-2);max-width:44em;margin-top:.35em;text-wrap:pretty}
+/* the ring and the note around the lead figure may reach past the page edge on a narrow screen */
+#top-news{overflow-x:clip}
+.tn,.sec{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,3.6vw,56px);align-items:start;margin-top:clamp(16px,2.2vw,28px)}
 .lead{display:block;text-decoration:none}
-.lead h3{font:400 clamp(1.6rem,3vw,2.375rem)/1.06 var(--fd);text-wrap:balance}
-.lead.big h3{font-size:clamp(2rem,4.6vw,3.625rem);line-height:1.03}
+.lead h3{font:700 clamp(1.5rem,2.8vw,2.125rem)/1.1 var(--fd);letter-spacing:-.012em;text-wrap:balance}
+.lead.big h3{font-size:clamp(1.9rem,4.3vw,3.25rem);line-height:1.05;letter-spacing:-.018em}
 .lead .deck{font-size:clamp(1rem,1.3vw,1.125rem);line-height:1.45;color:var(--ink-2);max-width:38em;margin-top:.6em;text-wrap:pretty}
 .lead.big .deck{font-size:clamp(1.0625rem,1.45vw,1.25rem)}
-.lead figure{margin-top:14px}
-.lead img{width:100%;aspect-ratio:3/2;object-fit:cover;object-position:50% 18%}
+.lead figure{margin-top:14px;overflow:hidden}
+.lead img{width:100%;aspect-ratio:3/2;object-fit:cover;object-position:50% 18%;transition:transform .5s var(--out)}
 .lead:hover h3{color:var(--red)}
 .lead:hover .fig{color:var(--ink)}
-.fig{position:relative;display:inline-block;font:400 clamp(5.4rem,19vw,10.5rem)/.8 var(--fd);letter-spacing:-.02em;margin:.08em 0 0 -.03em}
+.lead:hover img{transform:scale(1.025)}
+.fig{position:relative;display:inline-block;font:800 clamp(5rem,17vw,9.5rem)/.82 var(--fd);letter-spacing:-.035em;margin:.08em 0 0 -.03em}
 .fig svg.ring{position:absolute;left:-8%;top:-5%;width:116%;height:118%;overflow:visible;pointer-events:none}
 .ring path{fill:none;stroke:var(--red);stroke-width:1.7;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0}
 .note{position:absolute;left:107%;top:38%;display:flex;align-items:center;gap:.3em;white-space:nowrap;font:700 clamp(1.05rem,2vw,1.6rem)/1 var(--fh);letter-spacing:0;color:var(--red);transform:rotate(-5deg)}
 .note svg{width:1.7em;height:.75em;overflow:visible}.note path{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .rest{display:block;margin-top:.5em}
-.rows{border-top:1px solid var(--ink)}
+.rows{border-top:1px solid var(--line)}
 .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:start;padding:14px 0 15px;border-bottom:1px solid var(--hair);text-decoration:none}
-.row h3{font:400 clamp(1.1875rem,1.65vw,1.375rem)/1.14 var(--fd);text-wrap:balance}
+.row h3{font:700 clamp(1.125rem,1.5vw,1.3125rem)/1.18 var(--fd);letter-spacing:-.006em;text-wrap:balance}
 .row img{width:clamp(96px,10vw,132px);aspect-ratio:4/3;object-fit:cover;object-position:50% 18%}
 .row .meta{margin-top:.55em}
 .row:hover h3{color:var(--red)}
-.va{display:block;width:max-content;max-width:100%;margin:20px auto 0;padding:13px 18px 12px;border:2px solid var(--ink);font:800 .875rem/1 var(--fu);text-decoration:none;transition:background-color .15s,color .15s}
+.va{display:block;width:max-content;max-width:100%;margin:20px auto 0;padding:12px 18px 11px;border:1px solid var(--ink);font:800 .875rem/1 var(--fu);text-decoration:none;transition:background-color .15s,color .15s}
 .va:hover{background:var(--ink);color:var(--paper)}
 .meta{font:600 .8125rem/1.3 var(--fu);color:var(--ink-3);margin-top:.9em}
 .meta b{color:var(--red);font-weight:800;text-transform:uppercase;letter-spacing:.05em;margin-right:.6em}
 .sf{font:400 clamp(1.15rem,1.65vw,1.4375rem)/1.4 var(--ft);color:var(--ink-2);max-width:36em;margin-top:.7em;text-wrap:pretty}
 figcaption{font:500 .75rem/1.4 var(--fu);color:var(--ink-3);margin-top:8px}
-.ball{width:clamp(30px,4.1vw,52px);aspect-ratio:1;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font:800 clamp(.8125rem,1.5vw,1.25rem)/1 var(--fu);font-stretch:80%}
 
-/* highlights of the day */
-.hl{padding-top:0}
-.hl-list{columns:2 420px;column-gap:clamp(24px,3.6vw,56px);margin-top:clamp(14px,2vw,24px);border-top:1px solid var(--ink)}
-.hl-list li{break-inside:avoid;display:grid;grid-template-columns:5.2em minmax(0,1fr) auto;gap:12px;align-items:start;padding:13px 0 14px;border-bottom:1px solid var(--hair)}
-.hl-list time{font:800 .8125rem/1.45 var(--fu);font-variant-numeric:tabular-nums}
-.hl-list time span{display:block;font-weight:600;color:var(--ink-3)}
-.hl-list .t{font:500 1.125rem/1.32 var(--ft);text-decoration:none;text-wrap:pretty}
-.hl-list a.t:hover{text-decoration:underline}
-.hp{position:relative;flex:none;width:46px;aspect-ratio:9/16;padding:0;border:0;background:#000;cursor:pointer;overflow:hidden}
-.hp img{width:100%;height:100%;object-fit:cover}
-.hp i{position:absolute;left:50%;bottom:6px;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:#F3F1EA;color:#191816;display:grid;place-items:center;transition:transform .18s var(--out)}
-.hp svg{width:8px;height:9px;fill:currentColor;margin-left:2px}
-.hp:hover i{transform:scale(1.12)}
-
-/* live desk */
-.desk{background:var(--pink);color:#161513;--ink:#161513;--ink-2:#40302A;--ink-3:#5E4A42;--hair:#D7A18E;border-bottom:2px solid #161513;padding-block:clamp(30px,4.4vw,60px) clamp(34px,5vw,68px)}
-.stamp{font:600 .875rem/1.35 var(--fu);text-align:center;margin-top:.7em}
-.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(18px,3vw,44px);margin-top:clamp(18px,2.4vw,30px)}
-.col h3{font:800 .875rem/1 var(--fu);text-transform:uppercase;letter-spacing:.06em;border-top:4px solid #161513;padding-top:10px}
+/* live scores */
+.desk{background:var(--paper-2);border-block:1px solid var(--hair);padding-block:clamp(26px,3.8vw,52px) clamp(30px,4.4vw,60px)}
+.stamp{font:600 .8125rem/1.35 var(--fu);color:var(--ink-2);margin-top:.5em}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:16px calc(-1*clamp(16px,4vw,48px)) 0;padding-inline:clamp(16px,4vw,48px)}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;min-height:38px;padding:0 13px;border:1px solid var(--line);background:var(--card);font:700 .8125rem/1 var(--fu);white-space:nowrap;cursor:pointer;transition:background-color .15s,color .15s,border-color .15s}
+.chips button:hover{border-color:var(--ink)}
+.chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.chips .dot{margin:0 0 0 .5em}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,26px);margin-top:16px;align-items:start}
+/* with nothing on, the wide page gives the room to results and what is coming */
+.quiet-note{display:none;font:500 .9375rem/1.4 var(--fu);color:var(--ink-2);margin-top:14px}
+@media (min-width:901px){.cols.quiet{grid-template-columns:repeat(2,minmax(0,1fr))}.cols.quiet [data-col=live]{display:none}.quiet-note.show{display:block}}
+.col{background:var(--card);border:1px solid var(--hair);border-top:3px solid var(--ink);padding:0 clamp(12px,1.4vw,18px) 4px}
+.col[data-col=live]{border-top-color:var(--red)}
+.col h3{font:800 .8125rem/1 var(--fu);text-transform:uppercase;letter-spacing:.06em;padding:13px 0 11px;border-bottom:1px solid var(--line)}
+.col h3 i{font-style:normal;font-weight:600;color:var(--ink-3);margin-left:.5em;font-variant-numeric:tabular-nums}
 .sb{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 12px;padding:11px 0 12px;border-bottom:1px solid var(--hair)}
+.col li:last-child{border-bottom:0}
 .sb .lg{grid-column:1/-1;font:600 .6875rem/1.3 var(--fu);letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3);margin-bottom:2px}
 .sb .tm{font:500 1rem/1.3 var(--fu);font-stretch:95%}
-.sb .sc{font:600 1rem/1.3 var(--fu);font-variant-numeric:tabular-nums;text-align:right}
+.sb .tm small{font-size:.75rem;color:var(--ink-3);margin-left:.4em;white-space:nowrap}
+.sb .sc{font:600 1rem/1.3 var(--fu);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
 .sb .w{font-weight:800}
-.sb .st{grid-column:1/-1;font:600 .75rem/1.3 var(--fu);color:var(--ink-3);margin-top:3px}
-.sb .st a{color:#161513}
-.none{font:500 .9375rem/1.4 var(--fu);color:var(--ink-3);padding:12px 0}
-.seg{display:none;margin-top:16px;border:2px solid #161513}
-.seg button{flex:1;min-height:44px;padding:0 6px;border:0;border-left:2px solid #161513;background:none;font:800 .8125rem/1 var(--fu);color:#161513;cursor:pointer}
+.sb .st{grid-column:1/-1;font:600 .75rem/1.35 var(--fu);color:var(--ink-3);margin-top:3px}
+.sb.on .st,.sb .soon{color:var(--red)}
+.sb .soon{font-weight:800}
+.sb .st a,.sb .rt{color:var(--ink);font:700 .75rem/1.35 var(--fu);text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:.25em;background:none;border:0;padding:0;margin-left:.6em;cursor:pointer}
+.sb .rt:hover{color:var(--red)}
+.none{font:500 .9375rem/1.4 var(--fu);color:var(--ink-3);padding:14px 0}
+.seg{display:none;margin-top:14px;border:1px solid var(--ink)}
+.seg button{flex:1;min-height:44px;padding:0 6px;border:0;border-left:1px solid var(--ink);background:var(--card);font:800 .8125rem/1 var(--fu);cursor:pointer}
 .seg button:first-child{border-left:0}
-.seg button[aria-pressed=true]{background:#161513;color:var(--pink)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
 .seg i{font-style:normal;font-weight:600;margin-left:.4em;opacity:.75;font-variant-numeric:tabular-nums}
 
+/* highlights of the day beside the wire */
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(26px,3.6vw,56px);align-items:start}
+.two.solo{grid-template-columns:minmax(0,1fr)}
+.hl-list,.nw{margin-top:clamp(12px,1.6vw,18px);border-top:1px solid var(--line)}
+.hl-list li{display:grid;grid-template-columns:5.2em minmax(0,1fr) auto;gap:12px;align-items:start;padding:13px 0 14px;border-bottom:1px solid var(--hair)}
+.hl-list time,.nw time{font:800 .8125rem/1.45 var(--fu);font-variant-numeric:tabular-nums}
+.hl-list time span{display:block;font-weight:600;color:var(--ink-3)}
+.hl-list .t{font:500 1.125rem/1.32 var(--ft);text-decoration:none;text-wrap:pretty}
+.hl-list a.t:hover{color:var(--red)}
+.hp{position:relative;flex:none;width:46px;aspect-ratio:9/16;padding:0;border:0;background:#000;cursor:pointer;overflow:hidden}
+.hp img{width:100%;height:100%;object-fit:cover}
+.hp i{position:absolute;left:50%;bottom:6px;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:#FAF8F3;color:#1B1A18;display:grid;place-items:center;transition:transform .18s var(--out)}
+.hp svg{width:8px;height:9px;fill:currentColor;margin-left:2px}
+.hp:hover i{transform:scale(1.12)}
+.nw li{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:12px;align-items:start;padding:12px 0 13px;border-bottom:1px solid var(--hair)}
+.nw time{color:var(--ink-3);font-weight:700}
+.nw a{font:500 1.125rem/1.32 var(--ft);text-decoration:none;text-wrap:pretty}
+.nw a:hover{color:var(--red)}
+.nw small{display:block;font:600 .6875rem/1.3 var(--fu);letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3);margin-top:5px}
+.nw small b{color:var(--red);font-weight:800;margin-right:.6em}
+.nw-more{margin-top:14px}
+
+/* marks out of ten */
+.mk{display:inline-grid;place-items:center;min-width:2.6em;height:2em;padding:0 .3em;font:800 .9375rem/1 var(--fu);font-variant-numeric:tabular-nums;background:var(--par);color:var(--ink)}
+.mk.a{background:var(--top);color:#fff}.mk.b{background:var(--good)}.mk.d{background:var(--low)}
+.mk.none{background:none;color:var(--ink-3);font-weight:600}
+.games{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,26px);margin-top:clamp(16px,2.2vw,26px)}
+.game{background:var(--card);border:1px solid var(--hair);border-top:3px solid var(--ink);padding:13px clamp(12px,1.4vw,18px) 16px;display:grid;align-content:start}
+.game .lg{font:600 .6875rem/1.3 var(--fu);letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3)}
+.score{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;margin-top:8px;font:500 1.0625rem/1.3 var(--fu);font-stretch:95%}
+.score b{font-weight:600;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.score .w{font-weight:800}
+.score small{font-size:.75rem;font-weight:500;color:var(--ink-3);margin-left:.4em}
+.game .res{font:600 .75rem/1.35 var(--fu);color:var(--ink-3);margin-top:4px}
+.star{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;margin-top:12px;padding:12px 0;border-block:1px solid var(--line)}
+.star .mk{min-width:3.1em;height:2.5em;font-size:1.25rem}
+.star strong{display:block;font:700 1.25rem/1.15 var(--fd);letter-spacing:-.006em}
+.star div span{display:block;font:500 .8125rem/1.35 var(--fu);color:var(--ink-2);margin-top:2px}
+.top4 li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--hair);font:500 .9375rem/1.25 var(--fu)}
+.top4 li div span{color:var(--ink-3);font-size:.8125rem}
+.top4 .mk{font-size:.8125rem;height:1.8em}
+.game .go{justify-self:start;margin-top:14px}
+.how{font:500 .8125rem/1.5 var(--fu);color:var(--ink-3);max-width:62em;margin-top:18px}
+
+/* every mark of one game, in a pop-up */
+.match{border:0;padding:0;width:min(94vw,900px);max-width:none;max-height:min(92dvh,900px);background:var(--paper);color:var(--ink);overflow:auto;box-shadow:0 30px 80px rgba(20,18,14,.35)}
+.match::backdrop{background:rgba(27,26,24,.62)}
+.match-in{padding:18px clamp(16px,3vw,30px) 26px}
+.match .x{position:sticky;top:0;float:right;width:48px;height:48px;border:0;background:var(--paper);cursor:pointer;display:grid;place-items:center;z-index:2}
+.match .x svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+.match h3{font:700 clamp(1.375rem,3vw,1.875rem)/1.12 var(--fd);letter-spacing:-.012em;margin-top:6px;text-wrap:balance}
+.match .lg{font:600 .6875rem/1.3 var(--fu);letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3);padding-top:6px}
+.match .res{font:600 .8125rem/1.4 var(--fu);color:var(--ink-2);margin-top:6px}
+.sides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(20px,3vw,40px);margin-top:16px}
+.side h4{font:800 .8125rem/1.2 var(--fu);letter-spacing:.06em;text-transform:uppercase;border-top:3px solid var(--ink);padding:11px 0 9px;border-bottom:1px solid var(--line)}
+.side li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--hair)}
+.side li b{display:block;font:600 .9375rem/1.25 var(--fu)}
+.side li b i{font:600 .6875rem/1 var(--fu);font-style:normal;letter-spacing:.05em;color:var(--ink-3);margin-left:.6em}
+.side li div span{display:block;font:500 .8125rem/1.3 var(--fu);color:var(--ink-3);margin-top:1px}
+.match .how{margin-top:16px}
+.wait{font:500 1rem/1.4 var(--fu);color:var(--ink-2);padding:26px 0}
+
+/* team of the week, on a pitch; team of the series, on a team sheet */
+.xi-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(26px,4vw,60px);align-items:start;margin-top:clamp(16px,2.2vw,26px)}
+.xi-grid.one{grid-template-columns:minmax(0,1fr);max-width:860px}
+.xi-h{font:700 clamp(1.25rem,2vw,1.5rem)/1.15 var(--fd);letter-spacing:-.008em}
+.xi-s{font:500 .875rem/1.45 var(--fu);color:var(--ink-2);margin-top:4px;max-width:40em}
+.pitch{position:relative;margin-top:14px;padding:48px clamp(6px,1.5vw,16px) 46px;color:#fff;display:grid;gap:clamp(18px,3vw,30px);overflow:hidden;
+ background:linear-gradient(rgba(255,255,255,.5),rgba(255,255,255,.5)) 50% 50%/calc(100% - 28px) 2px no-repeat,repeating-linear-gradient(180deg,var(--pitch) 0 12.5%,var(--pitch-2) 12.5% 25%)}
+.pitch::before{content:"";position:absolute;inset:12px 14px;border:2px solid rgba(255,255,255,.5);pointer-events:none}
+.pitch::after{content:"";position:absolute;left:50%;top:50%;width:min(24%,150px);aspect-ratio:1;border:2px solid rgba(255,255,255,.5);border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}
+.pbox{position:absolute;left:50%;width:44%;height:24px;border:2px solid rgba(255,255,255,.5);transform:translateX(-50%);pointer-events:none}
+.pbox.t{top:12px;border-top:0}.pbox.b{bottom:12px;border-bottom:0}
+.prow{position:relative;z-index:1;display:flex;justify-content:space-evenly;align-items:start}
+.pl{width:24%;display:grid;justify-items:center;gap:5px;text-align:center}
+.pl .mk{min-width:2.9em;height:2.9em;border-radius:50%;background:#FFFEFB;color:#1B1A18;font-size:1rem;box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.pl .mk.a{background:#FFD23F;color:#1B1A18}
+.pl b{font:800 clamp(.75rem,1.5vw,.9375rem)/1.12 var(--fu);font-stretch:92%;text-shadow:0 1px 2px rgba(0,0,0,.35);overflow-wrap:anywhere}
+.pl span{font:600 .6875rem/1 var(--fu);letter-spacing:.05em;opacity:.9}
+.why{margin-top:12px;columns:2 250px;column-gap:28px}
+.why li{break-inside:avoid;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:7px 0;border-bottom:1px solid var(--hair);font:500 .875rem/1.3 var(--fu)}
+.why li span{color:var(--ink-3)}
+.why li em{font-style:normal;font-weight:800;font-variant-numeric:tabular-nums}
+.card11{margin-top:14px;background:var(--card);border:1px solid var(--hair);border-top:3px solid var(--ball);padding:0 clamp(12px,1.4vw,18px) 4px}
+.card11 li{display:grid;grid-template-columns:1.5rem minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--hair)}
+.card11 li:last-child{border-bottom:0}
+.card11 i{font:800 .8125rem/1 var(--fu);font-style:normal;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.card11 b{display:block;font:600 1rem/1.25 var(--fu)}
+.card11 b small{font:700 .6875rem/1 var(--fu);letter-spacing:.05em;color:var(--red);margin-left:.6em}
+.card11 div span{display:block;font:500 .8125rem/1.3 var(--fu);color:var(--ink-3);margin-top:1px}
+
 /* reels */
-.reels{background:var(--night);color:#F3F1EA;--ink:#F3F1EA;--ink-2:#D8D4C9;--ink-3:#B4AFA3;--hair:#3B3834;--red:#F0624F;padding-block:clamp(36px,5vw,72px)}
-.rbtns{display:flex;gap:8px;justify-content:center;margin-top:16px}
-.rbtns button{width:46px;height:46px;border:1.5px solid #F3F1EA;background:none;border-radius:50%;cursor:pointer;display:grid;place-items:center;transition:background-color .15s,color .15s}
-.rbtns button:hover{background:#F3F1EA;color:#191816}
-.rbtns svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.rail{display:flex;gap:clamp(12px,1.6vw,22px);overflow-x:auto;scroll-snap-type:x mandatory;margin-top:clamp(18px,2.4vw,30px);padding-bottom:16px;scrollbar-color:#5E5950 transparent;overscroll-behavior-x:contain}
-.reel{flex:0 0 clamp(196px,21vw,262px);scroll-snap-align:start}
+.reels{background:var(--paper-2);border-block:1px solid var(--hair);padding-block:clamp(26px,3.8vw,52px) clamp(30px,4.4vw,60px)}
+.reels .wrap{position:relative}
+.rbtns{position:absolute;right:clamp(16px,4vw,48px);top:10px;display:flex;gap:8px}
+.rbtns button{width:42px;height:42px;border:1px solid var(--ink);background:var(--card);border-radius:50%;cursor:pointer;display:grid;place-items:center;transition:background-color .15s,color .15s}
+.rbtns button:hover{background:var(--ink);color:var(--paper)}
+.rbtns svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.rail{display:flex;gap:clamp(12px,1.6vw,22px);overflow-x:auto;scroll-snap-type:x mandatory;margin-top:clamp(16px,2.2vw,26px);padding-bottom:16px;scrollbar-color:var(--line) transparent;overscroll-behavior-x:contain}
+.reel{flex:0 0 clamp(190px,20vw,250px);scroll-snap-align:start}
 .frame{position:relative;aspect-ratio:9/16;background:#000;overflow:hidden}
 .frame img,.frame video{width:100%;height:100%;object-fit:cover}
 .play{position:absolute;inset:0;border:0;padding:0;background:none;cursor:pointer;display:block;width:100%}
-.play i{position:absolute;left:12px;bottom:12px;display:flex;align-items:center;gap:8px;background:#F3F1EA;color:#191816;border-radius:30px;padding:8px 13px 8px 11px;font:800 .75rem/1 var(--fu);font-style:normal;font-variant-numeric:tabular-nums;transition:transform .18s var(--out)}
+.play img{transition:transform .5s var(--out)}
+.play:hover img{transform:scale(1.03)}
+.play i{position:absolute;left:12px;bottom:12px;display:flex;align-items:center;gap:8px;background:#FAF8F3;color:#1B1A18;border-radius:30px;padding:8px 13px 8px 11px;font:800 .75rem/1 var(--fu);font-style:normal;font-variant-numeric:tabular-nums;transition:transform .18s var(--out)}
 .play:hover i{transform:scale(1.06)}
 .play:active i{transform:scale(.97)}
 .play svg{width:11px;height:12px;fill:currentColor}
-.reel h3{font:400 1.125rem/1.16 var(--fd);margin-top:11px;text-wrap:balance}
+.reel h3{font:700 1.0625rem/1.2 var(--fd);margin-top:11px;text-wrap:balance}
 .reel p{font:500 .75rem/1.4 var(--fu);color:var(--ink-3);margin-top:5px}
-.reel p a{color:#F3F1EA}
-.follow{margin-top:20px;font:500 .9375rem/1.4 var(--fu);color:var(--ink-2)}
+.reel p a{color:var(--ink)}
+.follow{margin-top:14px;font:500 .9375rem/1.4 var(--fu);color:var(--ink-2)}
 
 
 /* a block for each sport: the big ones full width, the small ones side by side */
 .minis{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:clamp(30px,4vw,48px) clamp(20px,2.8vw,40px);align-items:start}
-.mini .hd{font-size:clamp(1.6rem,2.5vw,2.125rem)}
+.mini .hd{font-size:clamp(1.375rem,2.1vw,1.75rem)}
 .mini .lead{margin-top:clamp(14px,1.8vw,22px)}
-.mini .lead h3{font-size:clamp(1.5rem,2vw,1.75rem)}
+.mini .lead h3{font-size:clamp(1.375rem,1.8vw,1.5625rem)}
 .mini .lead .deck{display:none}
 .mini .rows{margin-top:16px}
 
-/* unseen india */
-.ui{padding-block:clamp(26px,4vw,56px) clamp(38px,6vw,80px);overflow:hidden}
-.ui-top{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4.5vw,72px);align-items:center;margin-top:clamp(10px,2vw,24px)}
-.ui-lead{padding-top:4px}
-.ui-lead h3{font:400 clamp(2rem,4.4vw,3.625rem)/1.03 var(--fd);margin-top:.25em;text-wrap:balance}
+/* Unseen India: the series' own look. Saffron, white and green bands cut on a slant, heavy italic capitals. */
+.ui{position:relative;overflow:hidden;color:#141414;padding-block:4.4vw;--ink:#141414;--ink-2:#33312D;--ink-3:#5C5952;--hair:#E3DED2;--red:#C8281C}
+.band{position:relative;padding-block:clamp(30px,4.6vw,72px)}
+.band::before{content:"";position:absolute;inset:-2vw 0;transform:skewY(-2.4deg);background:var(--bg)}
+.band>.wrap{position:relative}
+.band.s{--bg:var(--saffron);padding-block:clamp(40px,6vw,84px) clamp(34px,5vw,70px)}
+.band.w{--bg:#FFFFFF}
+.band.g{--bg:var(--green);color:#fff;--ink:#fff;--ink-2:#EAF5EC;--ink-3:#E6F4E8;--hair:rgba(255,255,255,.3);padding-bottom:clamp(44px,6vw,84px)}
+.ui-kick{display:inline-block;background:#141414;color:#fff;font:800 .75rem/1 var(--fu);letter-spacing:.14em;text-transform:uppercase;padding:8px 10px 7px}
+.ui-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-top:14px}
+.ui-title{font:italic 900 clamp(3.6rem,13vw,9rem)/.82 var(--fx);letter-spacing:-.01em;text-transform:uppercase}
+.ui-no{flex:none;width:clamp(84px,12vw,148px);aspect-ratio:1;border-radius:50%;background:var(--navy-2);color:#fff;display:grid;place-content:center;text-align:center;transform:rotate(8deg)}
+.ui-no small{font:800 clamp(.6875rem,1.1vw,.875rem)/1 var(--fu);letter-spacing:.14em}
+.ui-no b{font:italic 900 clamp(2.4rem,5.4vw,4.5rem)/.9 var(--fx)}
+.ui-sub{font:600 clamp(1rem,1.5vw,1.1875rem)/1.4 var(--fu);max-width:34em;margin-top:16px}
+.ui-top{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4.5vw,72px);align-items:center}
+.ui-name{font:italic 900 clamp(2.6rem,7vw,5.25rem)/.88 var(--fx);text-transform:uppercase;letter-spacing:-.005em}
+.ui-tag{display:inline-block;background:#141414;color:#fff;font:800 .8125rem/1 var(--fu);letter-spacing:.1em;text-transform:uppercase;padding:8px 10px 7px;margin-top:12px}
+.ui-lead h3{font:700 clamp(1.5rem,3vw,2.25rem)/1.1 var(--fd);letter-spacing:-.012em;margin-top:.7em;text-wrap:balance}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 20px;margin-top:1.3em;border-top:1px solid var(--hair)}
 .facts div{padding-top:12px}
-.facts b{display:block;font:400 clamp(1.4rem,2.5vw,2.125rem)/1.05 var(--fd)}
+.facts b{display:block;font:700 clamp(1.4rem,2.5vw,2.125rem)/1.05 var(--fd)}
+.ui .facts b{font:italic 900 clamp(2rem,4vw,3.25rem)/.9 var(--fx);color:var(--green)}
 .facts span{display:block;font:500 .8125rem/1.35 var(--fu);color:var(--ink-3);margin-top:5px}
-.ui-lead .go{display:inline-block;margin-top:1.3em}
-.flag{display:grid;grid-template-rows:repeat(3,minmax(0,1fr));min-height:clamp(340px,36vw,470px);transform:skewY(-7deg);margin-block:42px;color:#161513}
+.btn{display:inline-block;background:#141414;color:#fff;font:800 .9375rem/1 var(--fu);text-decoration:none;padding:14px 18px 13px;margin-top:1.4em;transition:background-color .15s}
+.btn:hover{background:var(--saffron);color:#141414}
+.flag{display:grid;grid-template-rows:repeat(3,minmax(0,1fr));min-height:clamp(320px,34vw,440px);transform:skewY(-7deg);margin-block:42px;color:#141414;box-shadow:14px 14px 0 #141414}
 .flag>div{display:grid;align-content:center;padding:14px clamp(18px,2.4vw,30px)}
 .flag>div>*{transform:skewY(7deg)}
-.flag .s{background:var(--saffron)}.flag .w{background:#FAF8F2;outline:1px solid #D9D5C9;outline-offset:-1px}.flag .g{background:var(--green);color:#fff}
-.flag .no{font:400 clamp(3.2rem,6.4vw,5.5rem)/.9 var(--fd)}
-.flag .nm{font:400 clamp(1.8rem,3.6vw,3rem)/1 var(--fd)}
+.flag .s{background:var(--saffron)}.flag .w{background:#fff;outline:1px solid #E3DED2;outline-offset:-1px}.flag .g{background:var(--green);color:#fff}
+.flag .no{font:italic 900 clamp(3.4rem,6.6vw,5.75rem)/.86 var(--fx)}
+.flag .nm{font:italic 900 clamp(2rem,3.8vw,3.25rem)/.9 var(--fx);text-transform:uppercase}
 .flag .tg{font:700 .875rem/1.3 var(--fu);letter-spacing:.05em;text-transform:uppercase;margin-top:6px}
 .flag .g p{font:600 1.0625rem/1.3 var(--fu)}
-.ui-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(18px,2.6vw,38px);margin-top:clamp(26px,4vw,52px);border-top:4px double var(--ink)}
-.ui-list a{display:grid;grid-template-columns:3.4rem minmax(0,1fr);gap:4px 14px;padding:14px 0 16px;border-bottom:1px solid var(--hair);text-decoration:none;align-items:baseline}
-.ui-list .k{font:400 2rem/1 var(--fd);grid-row:span 2;color:var(--ink)}
-.ui-list strong{font:400 1.3125rem/1.12 var(--fd)}
-.ui-list a:hover strong{color:var(--red)}
+.ui-more{font:italic 900 clamp(1.6rem,3vw,2.25rem)/1 var(--fx);text-transform:uppercase}
+.ui-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(18px,2.6vw,38px);margin-top:14px;border-top:2px solid #fff}
+.ui-list a{display:grid;grid-template-columns:3.6rem minmax(0,1fr);gap:4px 14px;padding:14px 0 16px;border-bottom:1px solid var(--hair);text-decoration:none;align-items:baseline}
+.ui-list .k{font:italic 900 2.4rem/.9 var(--fx);grid-row:span 2;color:var(--yellow)}
+.ui-list strong{font:700 1.25rem/1.16 var(--fd)}
+.ui-list a:hover strong{text-decoration:underline}
 .ui-list span{font:500 .8125rem/1.35 var(--fu);color:var(--ink-3)}
 details.arch{margin-top:18px}
-details.arch summary{cursor:pointer;font:700 .9375rem/1.2 var(--fu);padding:8px 0;width:max-content;text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:.3em}
+details.arch summary{cursor:pointer;font:700 .9375rem/1.2 var(--fu);padding:8px 0;width:max-content;max-width:100%;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.3em}
 details.arch ol{columns:3 240px;column-gap:28px;margin-top:10px;font:500 .875rem/1.35 var(--fu)}
 details.arch li{break-inside:avoid;padding:6px 0;border-bottom:1px solid var(--hair);display:grid;grid-template-columns:2em minmax(0,1fr);gap:8px}
 details.arch li b{font-weight:800;font-variant-numeric:tabular-nums}
 details.arch li span{color:var(--ink-3)}
 
-/* over and out */
-.oao{background:var(--night);color:#F3F1EA;--ink:#F3F1EA;--ink-2:#D8D4C9;--ink-3:#B4AFA3;--hair:#3B3834;--red:#F0624F;padding-block:clamp(38px,6vw,88px)}
-.trk{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0 clamp(8px,1.6vw,22px);margin-top:clamp(22px,3vw,40px);border-top:1px solid #F3F1EA;padding-top:18px}
+/* Over and Out: the series' own look. Night sky over the pitch, the red ball, yellow for the ball in play. */
+.oao{position:relative;overflow:hidden;color:#fff;--ink:#fff;--ink-2:#DDE3F5;--ink-3:#AEB8D6;--hair:rgba(255,255,255,.18);--red:var(--yellow);padding-block:clamp(40px,6vw,88px);
+ background:radial-gradient(120% 90% at 50% 0,var(--navy-2),var(--navy) 62%)}
+.oao .wrap{position:relative}
+.oao-head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,3vw,36px);align-items:center}
+.cball{width:clamp(74px,12vw,150px);aspect-ratio:1;border-radius:50%;position:relative;background:radial-gradient(circle at 34% 30%,#FF6A55,var(--ball) 46%,#8E140C);box-shadow:0 14px 40px rgba(211,38,26,.45)}
+.cball::before,.cball::after{content:"";position:absolute;top:6%;bottom:6%;left:50%;width:0;border-left:2px dashed rgba(255,255,255,.85);transform:translateX(-5px) rotate(14deg)}
+.cball::after{transform:translateX(3px) rotate(14deg)}
+.oao-title{font:900 clamp(3.4rem,12vw,8.5rem)/.84 var(--fx);text-transform:uppercase;letter-spacing:.005em}
+.oao-with{font:700 .8125rem/1.3 var(--fu);letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3);margin-top:12px}
+.oao-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.oao-tags span{font:800 .75rem/1 var(--fu);letter-spacing:.12em;text-transform:uppercase;padding:8px 10px 7px;background:#1F4FE0}
+.oao-tags span:nth-child(2){background:#7A35D8}.oao-tags span:nth-child(3){background:#E2531C}
+.oao-line{font:900 clamp(1.4rem,3vw,2.25rem)/1 var(--fx);text-transform:uppercase;margin-top:18px}
+.oao-line b{color:var(--yellow)}
+.trk{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0 clamp(8px,1.6vw,22px);margin-top:clamp(26px,3.6vw,46px);border-top:1px solid var(--hair);padding-top:18px}
 .trk li{display:grid;gap:8px;align-content:start;justify-items:start}
-.trk .ball{border-color:#F3F1EA;width:clamp(38px,4.6vw,58px);font-size:clamp(.8125rem,1.3vw,1.0625rem)}
-.trk .done .ball{background:#F3F1EA;color:#191816}
-.trk .now .ball{background:#F0624F;border-color:#F0624F;color:#191816}
-.trk .next .ball,.trk .open .ball{border-style:dashed}
+.ball{width:clamp(38px,4.6vw,58px);aspect-ratio:1;border-radius:50%;border:2px solid #fff;display:grid;place-items:center;font:800 clamp(.8125rem,1.3vw,1.0625rem)/1 var(--fu);font-stretch:80%}
+.trk .done .ball{background:#fff;color:var(--navy)}
+.trk .now .ball{background:radial-gradient(circle at 34% 30%,#FF6A55,var(--ball) 55%,#8E140C);border-color:transparent;color:#fff;box-shadow:0 0 0 4px rgba(255,210,63,.9)}
+.trk .next .ball,.trk .open .ball{border-style:dashed;border-color:rgba(255,255,255,.6)}
 .trk b{font:800 .75rem/1.2 var(--fu);letter-spacing:.05em;text-transform:uppercase}
-.trk .now b{color:#F0624F}
-.trk span{font:500 .8125rem/1.35 var(--fu);color:var(--ink-3)}
+.trk .now b{color:var(--yellow)}
+.trk span:not(.ball){font:500 .8125rem/1.35 var(--fu);color:var(--ink-3)}
 .oao-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4.5vw,72px);margin-top:clamp(28px,4vw,56px);align-items:start}
-.oao h3.q{font:400 clamp(1.9rem,4vw,3.25rem)/1.05 var(--fd);margin-top:.3em;text-wrap:balance}
+.oao h3.q{font:700 clamp(1.75rem,3.6vw,2.75rem)/1.08 var(--fd);letter-spacing:-.014em;margin-top:.3em;text-wrap:balance}
+.oao .meta b{color:var(--yellow)}
 .clues{margin-top:1.2em;counter-reset:c}
 .clues li{counter-increment:c;display:grid;grid-template-columns:2.2rem minmax(0,1fr);gap:10px;padding:12px 0;border-top:1px solid var(--hair);font-size:1.0625rem;line-height:1.45}
-.clues li::before{content:counter(c);font:400 1.75rem/1 var(--fd);color:var(--red)}
+.clues li::before{content:counter(c);font:800 1.75rem/1 var(--fd);color:var(--red)}
 .oao .after{margin-top:1em;color:var(--ink-2)}
-.oao .go{display:inline-block;margin-top:1.2em}
-.oao .go:hover{color:#F0624F}
-.sheet{border:1.5px solid #F3F1EA;padding:16px 18px 10px;font-family:var(--fu)}
-.sheet h3{font:800 .8125rem/1.2 var(--fu);letter-spacing:.06em;text-transform:uppercase;border-bottom:1px solid #F3F1EA;padding-bottom:9px}
-.sheet li{display:grid;grid-template-columns:1.6rem minmax(0,1fr) auto;gap:10px;padding:8px 0;border-bottom:1px solid var(--hair);font-size:.9375rem;align-items:baseline}
+.oao .btn{background:var(--yellow);color:var(--navy)}
+.oao .btn:hover{background:#fff}
+.sheet{background:rgba(255,255,255,.06);border-top:3px solid var(--yellow);padding:16px 18px 10px;font-family:var(--fu)}
+.sheet h3{font:900 clamp(1.5rem,2.6vw,2rem)/1 var(--fx);text-transform:uppercase;padding-bottom:12px;border-bottom:1px solid var(--hair)}
+.sheet h3 b{color:var(--yellow)}
+.sheet h3 small{display:block;font:700 .6875rem/1.3 var(--fu);letter-spacing:.14em;color:var(--ink-3);margin-top:6px}
+.sheet li{display:grid;grid-template-columns:1.6rem minmax(0,1fr) auto;gap:10px;padding:9px 0;border-bottom:1px solid var(--hair);font-size:.9375rem;align-items:baseline}
 .sheet li:last-child{border-bottom:0}
-.sheet li b{font-weight:800;font-variant-numeric:tabular-nums}
+.sheet li b{font-weight:800;font-variant-numeric:tabular-nums;color:var(--ink-3)}
 .sheet li em{font-style:normal;color:var(--ink-3);font-size:.8125rem;text-align:right}
-.sheet li.vote strong{color:#F0624F}
+.sheet li.vote{background:rgba(255,210,63,.14);margin-inline:-18px;padding-inline:18px;box-shadow:inset 3px 0 0 var(--yellow)}
+.sheet li.vote strong{color:var(--yellow)}
 .sheet li.open strong{color:var(--ink-3);font-weight:500}
-.balls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(18px,2.6vw,38px);margin-top:clamp(26px,4vw,52px);border-top:1px solid #F3F1EA}
-.balls a{display:grid;grid-template-columns:3.2rem minmax(0,1fr);gap:2px 12px;padding:13px 0 14px;border-bottom:1px solid var(--hair);text-decoration:none;align-items:baseline}
-.balls .k{font:400 1.5rem/1 var(--fd);grid-row:span 2;color:#F3F1EA}
-.balls strong{font:400 1.1875rem/1.15 var(--fd)}
-.balls a:hover strong{color:#F0624F}
+.balls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(18px,2.6vw,38px);margin-top:clamp(26px,4vw,52px);border-top:1px solid rgba(255,255,255,.5)}
+.balls a{display:grid;grid-template-columns:3.4rem minmax(0,1fr);gap:2px 12px;padding:13px 0 14px;border-bottom:1px solid var(--hair);text-decoration:none;align-items:baseline}
+.balls .k{font:900 1.875rem/.9 var(--fx);grid-row:span 2;color:var(--yellow)}
+.balls strong{font:700 1.1875rem/1.18 var(--fd)}
+.balls a:hover strong{text-decoration:underline}
 .balls span{font:500 .8125rem/1.35 var(--fu);color:var(--ink-3)}
 
 /* back */
-.back{padding-block:clamp(30px,5vw,64px) clamp(40px,6vw,80px);border-top:2px solid var(--ink)}
+.back{padding-block:clamp(30px,5vw,64px) clamp(40px,6vw,80px)}
 .back-in{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,60px);align-items:start}
 .back img{width:clamp(120px,14vw,180px)}
 .back p{max-width:44em;margin-bottom:.7em}
@@ -266,17 +405,17 @@ details.arch li span{color:var(--ink-3)}
 
 /* opening: the closed magazine, shown only where motion is welcome (see the motion block below) */
 .splash{display:none}
-.splash>i{width:36px;background:#C8281C}
+.splash>i{width:36px;background:var(--red)}
 .splash>div{display:grid;place-content:center;justify-items:center;gap:16px;padding:24px}
 .splash img{width:clamp(220px,34vw,460px);height:auto}
 .splash p{font:600 clamp(.875rem,1.15vw,1.0625rem)/1.3 var(--fu)}
 
 /* article */
 .art{padding-block:0 clamp(40px,6vw,80px)}
-.art-top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:14px;border-bottom:4px double var(--ink)}
+.art-top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:14px;border-bottom:1px solid var(--ink)}
 .art-top img{width:clamp(96px,11vw,132px)}
 .art-in{max-width:1080px;margin-inline:auto;padding-top:clamp(24px,4vw,52px)}
-.art h1{font:400 clamp(2.2rem,6vw,4.5rem)/1.03 var(--fd);text-wrap:balance}
+.art h1{font:700 clamp(2rem,5.4vw,3.875rem)/1.05 var(--fd);letter-spacing:-.02em;text-wrap:balance}
 .art .meta{margin-top:1.1em}
 .art-body{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(22px,4vw,56px);margin-top:clamp(20px,3vw,36px);align-items:start}
 .art-body.one{grid-template-columns:minmax(0,1fr)}
@@ -284,29 +423,29 @@ details.arch li span{color:var(--ink-3)}
 .art .prose{font-size:1.125rem;line-height:1.6}
 .art .side figure.tall img{aspect-ratio:4/5;object-fit:cover;object-position:50% 12%}
 .art .wide{margin-top:clamp(18px,3vw,32px)}
-.more{margin-top:clamp(30px,5vw,60px);border-top:4px double var(--ink);padding-top:12px}
+.more{margin-top:clamp(30px,5vw,60px);border-top:1px solid var(--ink);padding-top:12px}
 .more h3{font:800 .875rem/1 var(--fu);text-transform:uppercase;letter-spacing:.06em}
 .more ul{columns:2 300px;column-gap:38px;margin-top:4px}
 .more li{break-inside:avoid;border-bottom:1px solid var(--hair);padding:10px 0}
-.more a{text-decoration:none;font:400 1.1875rem/1.2 var(--fd)}
+.more a{text-decoration:none;font:700 1.125rem/1.22 var(--fd)}
 .more a:hover{color:var(--red)}
 [hidden]{display:none!important}
 
 
 /* pieces a story page uses: the over ball by ball, the scorecard, a pulled quote */
-.strip{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));border-block:2px solid var(--ink);margin-block:clamp(22px,3vw,38px)}
+.strip{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));border-block:1px solid var(--ink);margin-block:clamp(22px,3vw,38px)}
 .strip li{padding:12px 10px 12px;border-left:1px solid var(--hair);display:grid;gap:4px;align-content:start}
 .strip li:first-child{border-left:0;padding-left:0}
 .strip .n{font:600 .6875rem/1 var(--fu);letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3)}
-.strip .r{font:400 clamp(1.8rem,3.2vw,2.75rem)/1 var(--fd)}
+.strip .r{font:800 clamp(1.8rem,3.2vw,2.75rem)/1 var(--fd)}
 .strip .six .r{color:var(--red)}
 .strip .t{font:500 .75rem/1.3 var(--fu);min-height:2.6em;color:var(--ink-2)}
 .strip .tot{font:800 .8125rem/1 var(--fu);font-variant-numeric:tabular-nums;border-top:1px solid var(--hair);padding-top:7px}
 .strip .tot::before{content:"Total ";font-weight:500;color:var(--ink-3)}
 .prose p{margin-bottom:1em;max-width:66ch;text-wrap:pretty}
-.prose.drop p:first-child::first-letter{float:left;font:400 4.5rem/.84 var(--fd);padding:.05em .1em 0 0}
-.box{border:2px solid var(--ink);padding:16px 18px 18px;font-family:var(--fu)}
-.box h3{font:800 .8125rem/1.2 var(--fu);letter-spacing:.06em;text-transform:uppercase;border-bottom:1px solid var(--ink);padding-bottom:9px}
+.prose.drop p:first-child::first-letter{float:left;font:700 4.4rem/.84 var(--fd);padding:.05em .1em 0 0}
+.box{background:var(--card);border:1px solid var(--hair);border-top:3px solid var(--ink);padding:14px 18px 18px;font-family:var(--fu)}
+.box h3{font:800 .8125rem/1.2 var(--fu);letter-spacing:.06em;text-transform:uppercase;border-bottom:1px solid var(--line);padding-bottom:9px}
 .box table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 .box td{padding:8px 0;border-bottom:1px solid var(--hair);font-size:.9375rem;vertical-align:baseline}
 .box td.v{text-align:right;font-weight:800;font-size:1.25rem}
@@ -314,7 +453,7 @@ details.arch li span{color:var(--ink-3)}
 .box .res{font:700 .9375rem/1.35 var(--fu);margin-top:12px}
 .box .perf td{font-size:.875rem}.box .perf td.v{font-size:1rem}
 .box h4{font:700 .75rem/1 var(--fu);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin-top:18px}
-.box .n{display:block;font:400 clamp(3rem,6vw,4.5rem)/.9 var(--fd);margin-top:14px}
+.box .n{display:block;font:800 clamp(3rem,6vw,4.5rem)/.9 var(--fd);margin-top:14px}
 .box .who{font:500 .9375rem/1.5 var(--fu);margin-top:8px}
 .box .who li.in{font-weight:800}
 .box .who li.in::after{content:" IND";font-size:.6875rem;letter-spacing:.06em;color:var(--red)}
@@ -322,37 +461,41 @@ details.arch li span{color:var(--ink-3)}
 .box .pl li:last-child{border-bottom:0;padding-bottom:0}
 .srcline{font:500 .8125rem/1.45 var(--fu);color:var(--ink-3);margin-top:1.4em;max-width:66ch}
 .srcline b{color:var(--ink);font-weight:800}
-.pq{font:italic 500 clamp(1.4rem,2.4vw,2rem)/1.24 var(--ft);margin:1.1em 0 1.2em;padding-left:.8em;border-left:5px solid var(--red);text-wrap:balance;max-width:30em}
+.pq{font:italic 500 clamp(1.4rem,2.4vw,2rem)/1.24 var(--ft);margin:1.1em 0 1.2em;padding-left:.8em;border-left:4px solid var(--red);text-wrap:balance;max-width:30em}
 .pq cite{display:block;font:600 .8125rem/1.3 var(--fu);font-style:normal;margin-top:.7em;color:var(--ink-3)}
 .rows.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,3.6vw,56px);margin-top:clamp(18px,2.6vw,30px);border-top:0}
-.rows.two .row{border-top:1px solid var(--ink);border-bottom:0}
+.rows.two .row{border-top:1px solid var(--line);border-bottom:0}
 
 /* reel player, opened from a highlight */
-.player{border:0;padding:0;background:#000;color:#F3F1EA;width:min(92vw,calc((100dvh - 150px)*9/16));max-width:none;max-height:none;overflow:visible}
-.player::backdrop{background:rgba(14,13,12,.86)}
+.player{border:0;padding:0;background:#000;color:#FAF8F3;width:min(92vw,calc((100dvh - 150px)*9/16));max-width:none;max-height:none;overflow:visible}
+.player::backdrop{background:rgba(27,26,24,.82)}
 .player video{width:100%;aspect-ratio:9/16;background:#000}
-.player p{position:absolute;inset:100% 0 auto 0;padding-top:10px;font:500 .8125rem/1.4 var(--fu);color:#B4AFA3}
-.player p strong{display:block;font:400 1.125rem/1.16 var(--fd);color:#F3F1EA;margin-bottom:3px}
-.player p a{color:#F3F1EA}
-.player .x{position:absolute;right:-6px;bottom:100%;width:48px;height:48px;border:0;background:none;color:#F3F1EA;cursor:pointer;display:grid;place-items:center}
+.player p{position:absolute;inset:100% 0 auto 0;padding-top:10px;font:500 .8125rem/1.4 var(--fu);color:#D6D1C5}
+.player p strong{display:block;font:700 1.125rem/1.16 var(--fd);color:#FAF8F3;margin-bottom:3px}
+.player p a{color:#FAF8F3}
+.player .x{position:absolute;right:-6px;bottom:100%;width:48px;height:48px;border:0;background:none;color:#FAF8F3;cursor:pointer;display:grid;place-items:center}
 .player .x svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
 @media (max-width:900px){
- .tn,.sec,.ui-top,.oao-grid,.art-body,.rows.two{grid-template-columns:minmax(0,1fr)}
+ .tn,.sec,.ui-top,.oao-grid,.art-body,.rows.two,.two,.xi-grid,.sides{grid-template-columns:minmax(0,1fr)}
  .tn,.sec{gap:18px}
  .seg{display:flex}
  .cols{display:block;margin-top:0}
- .col{display:none}
+ .col{display:none;border-top:0}
  .col h3{display:none}
  .cols[data-show=live] [data-col=live],.cols[data-show=res] [data-col=res],.cols[data-show=next] [data-col=next]{display:block}
+ .games{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*clamp(16px,4vw,48px));padding-inline:clamp(16px,4vw,48px);padding-bottom:12px;scrollbar-width:none}
+ .games::-webkit-scrollbar{display:none}
+ .game{flex:0 0 min(84%,340px);scroll-snap-align:center}
  .strip{grid-template-columns:repeat(3,minmax(0,1fr))}
  .strip li{border-left:0;padding-left:0;border-top:1px solid var(--hair)}
  .strip li:nth-child(-n+3){border-top:0}
  .ui-list,.balls{grid-template-columns:minmax(0,1fr)}
- .flag{margin-block:34px 40px;min-height:320px}
+ .flag{margin-block:34px 40px;min-height:300px;box-shadow:10px 10px 0 #141414}
  .trk{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 12px}
  .back-in{grid-template-columns:minmax(0,1fr)}
  .rbtns{display:none}
  .tabs-s a:first-child{margin-left:0}
+ .side+.side{margin-top:18px}
 }
 @media (min-width:1101px){
  .minis .row img{display:none}
@@ -365,11 +508,16 @@ details.arch li span{color:var(--ink-3)}
  .minis{grid-template-columns:minmax(0,1fr)}
  .issue{font-size:.75rem}
  .fol span{display:none}
- .note{left:105%}
+ .note{left:104%;white-space:normal;max-width:34vw;line-height:1.05;align-items:flex-start}
+ .note svg{flex:none;margin-top:.15em}
  .facts{grid-template-columns:minmax(0,1fr)}
- .tick .all{display:none}
+ .ui .facts{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 12px}
  .hl-list li{grid-template-columns:4.6em minmax(0,1fr) auto;gap:10px}
- .hl-list .t{font-size:1.0625rem}
+ .nw li{grid-template-columns:4.6em minmax(0,1fr);gap:10px}
+ .hl-list .t,.nw a{font-size:1.0625rem}
+ .pl{width:25%}
+ .oao-head{grid-template-columns:minmax(0,1fr)}
+ .cball{width:64px}
 }
 @media (prefers-reduced-motion:no-preference){
  html{scroll-behavior:smooth}
@@ -379,7 +527,7 @@ details.arch li span{color:var(--ink-3)}
  :root:not(.opened) .lead.big img{animation:develop .85s var(--out) var(--t0) both}
  :root:not(.opened) .ring path{animation:draw .9s var(--inout) calc(var(--t0) + .4s) both}
  :root:not(.opened) .note{animation:pop .45s var(--out) calc(var(--t0) + 1.25s) both}
- .splash{display:grid;grid-template-columns:auto minmax(0,1fr);position:fixed;inset:0;z-index:90;background:var(--paper);transform-origin:0 50%;box-shadow:30px 0 80px rgba(0,0,0,.28);animation:open .64s var(--page) .62s both}
+ .splash{display:grid;grid-template-columns:auto minmax(0,1fr);position:fixed;inset:0;z-index:90;background:var(--paper);transform-origin:0 50%;box-shadow:30px 0 80px rgba(0,0,0,.2);animation:open .64s var(--page) .62s both}
  :root.hold .splash{animation-play-state:paused}
  .splash img{animation:stampin .45s var(--out) both}
  .splash p{animation:rise .45s var(--out) .14s both}
@@ -388,7 +536,25 @@ details.arch li span{color:var(--ink-3)}
  :root[data-turn=fwd]::view-transition-new(root){z-index:1;animation:lit .58s ease-out both}
  :root[data-turn=back]::view-transition-new(root){z-index:2;animation:turn-over .5s var(--out) both}
  :root[data-turn=back]::view-transition-old(root){z-index:1;animation:dim .5s ease-in both}
- .stamp i,.tabs-s .on::before{animation:pulse 2.2s ease-in-out infinite}
+ .dot,.tabs-s .on::before{animation:pulse 1.8s ease-in-out infinite}
+ /* the ticker runs; it stops under a pointer, on focus, and on its own button */
+ #tick.run{animation:tick var(--dur,80s) linear infinite}
+ .tick-run:hover #tick,.tick-run:focus-within #tick,.tick.paused #tick{animation-play-state:paused}
+ /* a score that has just changed, and a headline that has just landed */
+ .sb.flash{animation:flash 2.4s var(--out)}
+ .sb.flash .sc{animation:bump .5s var(--out);transform-origin:100% 50%}
+ .nw li.new{animation:flash 2.4s var(--out)}
+ /* marks and players arrive when their block scrolls into view */
+ .see .mk,.see .pl{opacity:0;transform:translateY(8px)}
+ .see.seen .mk,.see.seen .pl{opacity:1;transform:none;transition:opacity .45s var(--out),transform .45s var(--out);transition-delay:calc(var(--i,0)*45ms)}
+ .cball{animation:float 5s ease-in-out infinite}
+ .trk .now .ball{animation:glow 2s ease-in-out infinite}
+ .ui-no{animation:stampin .5s var(--out) both;animation-timeline:view();animation-range:entry 0% cover 30%}
+}
+@media (prefers-reduced-motion:reduce){
+ .tabs .home,.play i,.hp i,.lead img,.play img{transition:none}
+ .tick-run{overflow-x:auto;scrollbar-width:none}
+ .tick-pause,#tick .again{display:none}
 }
 @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @keyframes stampin{from{opacity:0;transform:scale(1.07)}to{opacity:1;transform:none}}
@@ -400,18 +566,22 @@ details.arch li span{color:var(--ink-3)}
 @keyframes lit{from{filter:brightness(.8)}to{filter:brightness(1)}}
 @keyframes dim{from{filter:brightness(1)}to{filter:brightness(.8)}}
 @keyframes pop{from{opacity:0;transform:rotate(-5deg) translateX(-8px)}to{opacity:1;transform:rotate(-5deg)}}
-@keyframes pulse{50%{opacity:.35}}
-@media (prefers-reduced-motion:reduce){.tabs .home,.play i,.hp i{transition:none}}
+@keyframes pulse{50%{opacity:.3}}
+@keyframes tick{to{transform:translateX(-50%)}}
+@keyframes flash{0%,35%{background-color:#FFF0B3}100%{background-color:transparent}}
+@keyframes bump{0%{transform:scale(1.25);color:var(--red)}100%{transform:none}}
+@keyframes float{50%{transform:translateY(-6px) rotate(8deg)}}
+@keyframes glow{50%{box-shadow:0 0 0 7px rgba(255,210,63,.35)}}
 </style>
 </head>
 <body>
-<div class="splash" id="splash" aria-hidden="true"><i></i><div><img class="d-only" src="img/wordmark.png" alt="" width="544" height="363"><img class="n-only" src="img/wordmark-night.png" alt="" width="544" height="363"><p id="splash-d"></p></div></div>
+<div class="splash" id="splash" aria-hidden="true"><i></i><div><img src="img/wordmark.png" alt="" width="544" height="363"><p id="splash-d"></p></div></div>
 <script>document.documentElement.classList.add('hold');window.TSB_T0=performance.now();setTimeout(function(){document.documentElement.classList.remove('hold')},4000)</script>
 
 <main id="mag">
 <header class="mast" id="top"><div class="wrap mast-in">
  <p class="issue" id="issue"></p>
- <a class="logo" href="#top"><img class="d-only" src="img/wordmark.png" alt="The Sports Binge, online magazine" width="544" height="363"><img class="n-only" src="img/wordmark-night.png" alt="The Sports Binge, online magazine" width="544" height="363"></a>
+ <a class="logo" href="#top"><img src="img/wordmark.png" alt="The Sports Binge, online magazine" width="544" height="363"></a>
  <a class="fol" href="https://www.instagram.com/thesportsbinge/" rel="noopener">Follow<span> on Instagram</span></a>
 </div></header>
 
@@ -421,8 +591,10 @@ details.arch li span{color:var(--ink-3)}
  <button type="button" class="snd" aria-pressed="true" aria-label="Page-turn sound" title="Sound is on"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.6h2.8L10 4v12l-4.2-3.6H3z"/><path class="w" d="M12.8 7.3c.9.7 1.4 1.6 1.4 2.7s-.5 2-1.4 2.7M15 5.1c1.5 1.3 2.3 2.9 2.3 4.9s-.8 3.6-2.3 4.9"/><path class="x" d="m13.2 7.6 4.8 4.8m0-4.8-4.8 4.8"/></svg></button>
 </div></nav>
 
-<section class="tick" aria-label="Latest scores"><div class="wrap tick-in">
- <span class="lab">Stop press</span><ul id="tick"></ul><a class="all" href="#live">All scores</a>
+<section class="tick" id="ticker" aria-label="Latest scores and headlines"><div class="wrap tick-in">
+ <span class="lab" id="tick-lab"><i class="dot"></i><span>Latest</span></span>
+ <div class="tick-run"><ul id="tick"></ul></div>
+ <button type="button" class="tick-pause" id="tick-pause" aria-pressed="false" aria-label="Pause the ticker"><svg class="stop-i" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg><svg class="go-i" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 0l10 6-10 6z"/></svg></button>
 </div></section>
 
 <section class="blk" id="top-news"><div class="wrap">
@@ -430,21 +602,42 @@ details.arch li span{color:var(--ink-3)}
  <div class="tn" id="tn"></div>
 </div></section>
 
-<section class="blk hl" id="highlights"><div class="wrap">
- <h2 class="hd"><span>Highlights of the day</span></h2>
- <p class="hd-sub">The big moments, newest first. Where we made a reel, tap it to watch.</p>
- <ol class="hl-list" id="wire"></ol>
-</div></section>
-
 <section class="desk" id="live"><div class="wrap">
  <h2 class="hd"><span>Live scores</span></h2>
  <p class="stamp" id="stamp"></p>
+ <div class="chips" id="chips" role="group" aria-label="Which sport to show"></div>
  <div class="seg" id="seg" role="group" aria-label="Which scores to show"><button type="button" data-col="live" aria-pressed="true">On now<i></i></button><button type="button" data-col="res" aria-pressed="false">Results<i></i></button><button type="button" data-col="next" aria-pressed="false">Coming up<i></i></button></div>
+ <p class="quiet-note" id="quiet"></p>
  <div class="cols" id="cols" data-show="live">
-  <div class="col" data-col="live"><h3>On now</h3><ul id="c-live"></ul></div>
-  <div class="col" data-col="res"><h3>Results</h3><ul id="c-res"></ul></div>
-  <div class="col" data-col="next"><h3>Coming up</h3><ul id="c-next"></ul></div>
+  <div class="col" data-col="live"><h3>On now<i></i></h3><ul id="c-live"></ul></div>
+  <div class="col" data-col="res"><h3>Results<i></i></h3><ul id="c-res"></ul></div>
+  <div class="col" data-col="next"><h3>Coming up<i></i></h3><ul id="c-next"></ul></div>
  </div>
+</div></section>
+
+<section class="blk" id="highlights"><div class="wrap two" id="two">
+ <div id="hl-box">
+  <h2 class="hd"><span>Highlights of the day</span></h2>
+  <p class="hd-sub">The big moments, newest first. Where we made a reel, tap it to watch.</p>
+  <ol class="hl-list" id="wire"></ol>
+ </div>
+ <div id="nw-box">
+  <h2 class="hd"><span>The wire</span></h2>
+  <p class="hd-sub">Headlines as they land, from ESPN and ESPNcricinfo. Each one opens on their site.</p>
+  <ol class="nw" id="nw"></ol>
+ </div>
+</div></section>
+
+<section class="blk see" id="ratings"><div class="wrap">
+ <h2 class="hd"><span>Player ratings</span></h2>
+ <p class="hd-sub">Marks out of ten for the key games. They are our own marks, worked out by one formula from the match figures ESPN publishes, not an official rating.</p>
+ <div class="games" id="games"></div>
+</div></section>
+
+<section class="blk see" id="team"><div class="wrap">
+ <h2 class="hd"><span id="team-h">Team of the week</span></h2>
+ <p class="hd-sub">Picked by the numbers: the highest marks in each position from our player ratings. It is the formula’s pick, not a vote.</p>
+ <div class="xi-grid" id="xi"></div>
 </div></section>
 
 <section class="reels" id="watch"><div class="wrap">
@@ -457,15 +650,15 @@ details.arch li span{color:var(--ink-3)}
 
 <div id="sports"></div>
 
-<section class="ui" id="unseen-india"><div class="wrap" id="ui"></div></section>
+<section class="ui" id="unseen-india"><div id="ui"></div></section>
 <section class="oao" id="over-and-out"><div class="wrap" id="oao"></div></section>
 
 <footer class="back" id="back"><div class="wrap back-in">
- <a href="#top"><img class="d-only" src="img/wordmark.png" alt="The Sports Binge" width="544" height="363"><img class="n-only" src="img/wordmark-night.png" alt="The Sports Binge" width="544" height="363"></a>
+ <a href="#top"><img src="img/wordmark.png" alt="The Sports Binge" width="544" height="363"></a>
  <div>
   <p>The Sports Binge is an online sports magazine. Sports beyond the game.</p>
   <p>Every story here comes from a post we checked against its sources, and the sources are listed on the story. Follow us on Instagram at <a href="https://www.instagram.com/thesportsbinge/" rel="noopener">@thesportsbinge</a>.</p>
-  <p class="small">Scores come from ESPN and are shown in Indian time. Photographs and video belong to the owners credited beside them.</p>
+  <p class="small">Scores come from ESPN and are shown in Indian time. The wire lists ESPN’s and ESPNcricinfo’s own headlines, which open on their sites. Player ratings, the team of the week and the team of the series are our own marks, worked out from ESPN’s match figures by one fixed formula for each sport; they cannot see what the figures leave out. Photographs and video belong to the owners credited beside them.</p>
  </div>
 </div></footer>
 </main>
@@ -478,13 +671,23 @@ details.arch li span{color:var(--ink-3)}
  <p id="player-t"></p>
 </dialog>
 
+<dialog class="match" id="match" aria-label="Player ratings for one game">
+ <button type="button" class="x" aria-label="Close the ratings"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="m4 4 10 10M14 4 4 14"/></svg></button>
+ <div class="match-in" id="match-in"></div>
+</dialog>
+
 <script src="data/issue.js"></script>
 <script src="data/scores.js"></script>
 <script src="data/desk.js"></script>
 <script src="data/reels.js"></script>
+<script src="data/wire.js"></script>
+<script src="data/ratings.js"></script>
 <script>
 (function(){
 const T=window.TSB||{},I=T.issue,S=T.scores||{live:[],results:[],next:[]},D=T.desk||{notes:[],fixtures:[]},R=T.reels||[];
+/* the wire and the ratings are extras: a copy of the site without those two files still draws */
+let W=T.wire&&Array.isArray(T.wire.items)?T.wire:{items:[]};
+const RT=T.ratings&&Array.isArray(T.ratings.games)?T.ratings:{games:[],xi:{}};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const SEC={cricket:'Cricket',football:'Football',basketball:'Basketball',chess:'Chess',tennis:'Tennis',f1:'Formula 1',hockey:'Hockey',badminton:'Badminton',athletics:'Athletics',boxing:'Boxing',mma:'UFC',pickleball:'Pickleball'};
@@ -504,6 +707,15 @@ const clock=d=>fmt(d,{hour:'numeric',minute:'2-digit',hour12:true}).replace(/\s?
 const dkey=d=>fmt(d,{year:'numeric',month:'2-digit',day:'2-digit'});
 const dayOf=d=>{const n=Date.now(),k=dkey(d);return k===dkey(n)?'Today':k===dkey(n+864e5)?'Tomorrow':k===dkey(n-864e5)?'Yesterday':fmt(d,{weekday:'short',day:'numeric',month:'short'})};
 const when=d=>dayOf(d)+', '+clock(d)+' IST';
+const dayLow=d=>{const x=dayOf(d);return /^(Today|Tomorrow|Yesterday)$/.test(x)?x.toLowerCase():x};
+const dm=d=>fmt(d,{weekday:'short',day:'numeric',month:'short'});
+const ago=d=>{const m=Math.round((Date.now()-new Date(d))/6e4);return m<1?'Just now':m<60?m+' min ago':m<720?Math.round(m/60)+' hr ago':dayOf(d)};
+/* a match about to start counts down */
+const soon=at=>{const d=new Date(at)-Date.now();return d>0&&d<=36e5?'Starts in '+Math.max(1,Math.round(d/6e4))+' min':d<=0&&d>-6e5?'Starting now':when(at)};
+/* a cricket score carries its overs in brackets: "159/2 (17.4/20 ov, target 156)" is shown as the score, with the rest small */
+const split=s=>{const m=/^(.*?)\s*\((.*)\)\s*$/.exec(String(s||''));return m?[m[1],m[2]]:[String(s||''),'']};
+/* marks out of ten: green for an 8 or better, pale green from 7, plain from 6, pale red below */
+const mk=(r,i)=>`<span class="mk${r==null?' none':r>=8?' a':r>=7?' b':r<6?' d':''}"${i!=null?` style="--i:${i}"`:''}>${r==null?'–':Number(r).toFixed(1)}</span>`;
 const img=(name,alt,cls)=>`<img src="img/${esc(name)}.jpg" alt="${esc(alt||'')}" loading="lazy"${cls?` class="${cls}"`:''}>`;
 const meta=(b,rest)=>`<p class="meta"><b>${esc(b)}</b>${esc(rest)}</p>`;
 const ps=a=>a.map(p=>`<p>${esc(p)}</p>`).join('');
@@ -524,7 +736,9 @@ const isArt=h=>!!(st[h]||ui[h]||balls[h]||isList(h));
 /* masthead */
 $('#issue').innerHTML=`<b>${esc(I.day)}</b>${esc(I.dmy)}<span>Sports beyond the game</span>`;
 {const sd=$('#splash-d');if(sd)sd.textContent=I.day+' '+I.dmy}
-const TABS=[['top','Home'],['highlights','Highlights'],['live','Live scores'],['watch','Reels']].concat(secs.map(k=>[k,secName(k)]),[['unseen-india','Unseen India'],['over-and-out','Over and Out']]).filter(t=>t[0]!=='highlights'||notes.length);
+const xiF=RT.xi&&RT.xi.football,xiC=RT.xi&&RT.xi.cricket,teamName=xiF||!xiC?'Team of the week':'Team of the series';
+const TABS=[['top','Home'],['live','Live scores'],['highlights',notes.length?'Highlights':'The wire'],['ratings','Player ratings'],['team',teamName],['watch','Reels']].concat(secs.map(k=>[k,secName(k)]),[['unseen-india','Unseen India'],['over-and-out','Over and Out']])
+ .filter(t=>(t[0]!=='highlights'||notes.length||W.items.length)&&(t[0]!=='ratings'||RT.games.length)&&(t[0]!=='team'||xiF||xiC));
 const tabsS=$('#tabs-s');
 tabsS.innerHTML=TABS.map(([id,n],i)=>`<a href="#${id}" data-tab="${id}"${i?'':' aria-current="true"'}>${esc(n)}</a>`).join('');
 
@@ -546,50 +760,152 @@ $('#tn').innerHTML=leadTop(top[0])+`<div class="rows">${top.slice(1,9).map(row).
 const PLAY='<svg viewBox="0 0 11 12" aria-hidden="true"><path d="M0 0l11 6-11 6z"/></svg>';
 {const used={};
  const reelOf=n=>{const r=n.reel?R.find(x=>x.id===n.reel):R.find(x=>x.to&&x.to===n.to&&!used[x.id]);if(r)used[r.id]=1;return r};
- if(!notes.length)$('#highlights').hidden=true;
+ $('#hl-box').hidden=!notes.length;
  $('#wire').innerHTML=notes.slice(0,8).map(n=>{const r=reelOf(n);
   return `<li><time datetime="${esc(n.at)}">${clock(n.at)}<span>${dayOf(n.at)}</span></time>${n.to&&isArt(n.to)?`<a class="t" href="#${esc(n.to)}">${esc(n.text)}</a>`:`<span class="t">${esc(n.text)}</span>`}${r?`<button type="button" class="hp" data-reel="${esc(r.id)}" aria-label="Play the reel: ${esc(r.title)}"><img src="reels/${esc(r.id)}.jpg" alt="" loading="lazy" width="54" height="96"><i>${PLAY}</i></button>`:''}</li>`}).join('')}
 
-/* live scores: drawn from data/scores.js, and drawn again whenever that file changes */
-function drawDesk(S){
-const now=Date.now();
+/* the ticker: what is live, our own lines, the wire's headlines, results and what is coming, moving right to left.
+   It is written twice over so that it can loop; the second copy is hidden from screen readers. */
+const tickEl=$('#tick'),tickBox=$('#ticker');let deskNow=S,tickKey='';
+const okUrl=u=>/^https:\/\/([a-z0-9-]+\.)*(espn\.com|espn\.in|espncricinfo\.com)\//.test(u||'');
+function drawTick(){
+ const S=deskNow,now=Date.now(),out=[];
+ const line=(m,full)=>m.fixture?`${m.league}: ${m.title}${m.detail&&m.state&&m.state!=='pre'?', '+m.detail:''}`:`${m.a.n} ${full?m.a.s:split(m.a.s)[0]}, ${m.b.n} ${full?m.b.s:split(m.b.s)[0]}`;
+ (S.live||[]).slice(0,4).forEach(m=>out.push(['Live',line(m,1)+(m.status&&!/^live$/i.test(m.status)?' ('+m.status+')':''),'#live']));
+ const news=notes.slice(0,4).map(n=>({at:n.at,k:'Sports Binge',t:n.text,u:n.to&&isArt(n.to)?'#'+n.to:''})).concat(W.items.filter(x=>okUrl(x.u)).slice(0,8).map(x=>({at:x.at,k:x.by||'ESPN',t:x.t,u:x.u,ext:1}))).sort((a,b)=>new Date(b.at)-new Date(a.at));
+ const fxDone=(D.fixtures||[]).filter(f=>f.done&&+new Date(f.at)>now-36*36e5).map(f=>Object.assign({fixture:1,state:'post'},f));
+ const seen={},res0=(S.results||[]),res=fxDone.concat(res0.filter(m=>!seen[m.sport]&&(seen[m.sport]=1)),res0.filter(m=>seen[m.sport]++>1)).slice(0,6);
+ const coming=(S.next||[]).concat((D.fixtures||[]).filter(f=>!f.done&&+new Date(f.at)>now).map(f=>Object.assign({fixture:1},f))).sort((a,b)=>new Date(a.at)-new Date(b.at)).slice(0,4);
+ for(let i=0;i<8;i++){
+  const n=news[i],r=res[i],c=coming[i];
+  if(n)out.push([n.k,n.t,n.u,n.ext]);
+  if(r)out.push(['Result',line(r),'#live']);
+  if(c)out.push([(dayOf(c.at)==='Today'?'':dayOf(c.at)+' ')+clock(c.at),c.fixture?`${c.sport}: ${c.league}, ${c.title}`:`${c.a.n} v ${c.b.n}`,'#live'])}
+ /* the label says Live only while something is */
+ {const lab=$('#tick-lab'),on=(S.live||[]).length>0;lab.classList.toggle('on',on);lab.lastElementChild.textContent=on?'Live':'Latest'}
+ const key=JSON.stringify(out);if(key===tickKey)return;tickKey=key;
+ const item=(x,again)=>`<li${again?' class="again" aria-hidden="true"':''}><b>${esc(x[0])}</b>${x[2]?`<a href="${esc(x[2])}"${x[3]?' target="_blank" rel="noopener"':''}${again?' tabindex="-1"':''}>${esc(x[1])}</a>`:esc(x[1])}</li>`;
+ /* the place the ticker has reached is kept when its lines change */
+ const an=tickEl.getAnimations?tickEl.getAnimations()[0]:null,was=parseFloat(tickEl.style.getPropertyValue('--dur'))||0;
+ const at=an&&was&&an.currentTime!=null?(an.currentTime/1000%was)/was:0;
+ tickEl.innerHTML=out.map(x=>item(x)).join('')+out.map(x=>item(x,1)).join('');
+ const dur=Math.max(40,Math.round(tickEl.scrollWidth/2/52)||60);
+ tickEl.style.setProperty('--dur',dur+'s');tickEl.classList.toggle('run',out.length>1);
+ if(an&&at)try{an.currentTime=at*dur*1000}catch(e){}
+ tickBox.hidden=!out.length}
+{const pb=$('#tick-pause');pb.addEventListener('click',()=>{const p=tickBox.classList.toggle('paused');pb.setAttribute('aria-pressed',String(p));pb.setAttribute('aria-label',p?'Start the ticker again':'Pause the ticker')})}
+
+/* the wire: ESPN's and ESPNcricinfo's newest headlines. Every one opens on their site, in a new tab. */
+let wireSeen=null;
+function drawWire(w){
+ if(w&&Array.isArray(w.items))W=w;
+ const items=W.items.filter(x=>okUrl(x.u)).slice(0,9);
+ $('#nw-box').hidden=!items.length;$('#two').classList.toggle('solo',!items.length||!notes.length);
+ $('#highlights').hidden=!items.length&&!notes.length;
+ $('#nw').innerHTML=items.map(x=>`<li${wireSeen&&!wireSeen.has(x.id)?' class="new"':''}><time datetime="${esc(x.at)}">${ago(x.at)}</time><div><a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a><small><b>${esc(x.s)}</b>${esc(x.by||'ESPN')}</small></div></li>`).join('');
+ wireSeen=new Set(W.items.map(x=>x.id));drawTick()}
+
+/* live scores: drawn from data/scores.js, and drawn again whenever a score changes */
+const CHIPS=['Cricket','Football','F1','Tennis','IPL'],LOW={F1:'Formula 1',IPL:'IPL',UFC:'UFC'},UNIT={F1:'session',Chess:'game'};
+const chips=$('#chips'),seenScore=new Map();let sportSel='all',live=null;
+const isIPL=m=>/indian premier league|\bipl\b/i.test(m.league||'');
+const pass=m=>sportSel==='all'||(sportSel==='IPL'?isIPL(m):m.sport===sportSel);
+const gameOf=Object.fromEntries(RT.games.map(g=>[g.id,g]));
+function drawDesk(S,same){
+deskNow=S;const now=Date.now();
 /* hand-written fixtures: one still to come sits under Coming up until 3 hours after its start; one marked "done" is a result and sits on top of Results for 36 hours */
 const fxAll=(D.fixtures||[]).map(f=>Object.assign({fixture:1},f));
 const fx=fxAll.filter(f=>!f.done&&+new Date(f.at)>now-3*36e5),fxDone=fxAll.filter(f=>f.done&&+new Date(f.at)>now-36*36e5);
-const coming=(S.next||[]).concat(fx).sort((a,b)=>new Date(a.at)-new Date(b.at));
-const line=m=>`${m.a.n} ${m.a.s}, ${m.b.n} ${m.b.s}`;
-const sb=m=>m.fixture?`<li class="sb"><span class="lg">${esc(m.sport)}, ${esc(m.league)}</span><span class="tm w">${esc(m.title)}</span><span class="sc"></span><span class="st">${m.done?'Result, '+dayOf(m.at).toLowerCase():when(m.at)}. ${esc(m.detail)}${m.to?`. <a href="#${esc(m.to)}">Read more</a>`:''}</span></li>`
- :`<li class="sb"><span class="lg">${esc(m.sport)}, ${esc(m.league)}</span><span class="tm${m.a.w?' w':''}">${esc(m.a.n)}</span><span class="sc${m.a.w?' w':''}">${esc(m.a.s)}</span><span class="tm${m.b.w?' w':''}">${esc(m.b.n)}</span><span class="sc${m.b.w?' w':''}">${esc(m.b.s)}</span><span class="st">${m.state==='pre'?when(m.at):esc(m.status||(m.state==='in'?'Live':'Result'))+(m.state==='post'?', '+dayOf(m.end||m.at).toLowerCase():'')}</span></li>`;
-const fill=(sel,list,empty)=>{$(sel).innerHTML=list.length?list.map(sb).join(''):`<li class="none">${empty}</li>`};
-fill('#c-live',S.live||[],'Nothing is live right now.');
-fill('#c-res',fxDone.concat(S.results||[]),'No results yet today.');
-fill('#c-next',coming,'Nothing scheduled in the next two days.');
+const liveL=S.live||[],resL=fxDone.concat(S.results||[]),nextL=(S.next||[]).concat(fx).sort((a,b)=>new Date(a.at)-new Date(b.at)),every=liveL.concat(resL,nextL);
+/* a line whose score has changed since it was last drawn flashes once */
+const key=m=>m.id+'|'+(m.p||''),changed=new Set();
+if(!same)every.forEach(m=>{if(m.fixture||!m.id)return;const v=m.a.s+'|'+m.b.s+'|'+m.state;if(seenScore.has(key(m))&&seenScore.get(key(m))!==v)changed.add(key(m));seenScore.set(key(m),v)});
+/* the marks can be opened for a football or cricket match that has started: from data/ratings.js, or worked out on the spot by live.js */
+const rateable=m=>!m.fixture&&m.state!=='pre'&&!!(gameOf[m.id]||(live&&live.rate&&(/^soccer\//.test(m.p||'')||(m.sport==='Cricket'&&m.sid))));
+const side=x=>{const v=split(x.s);return `<span class="tm${x.w?' w':''}">${esc(x.n)}${v[1]?`<small>${esc(v[1])}</small>`:''}</span><span class="sc${x.w?' w':''}">${esc(v[0])}</span>`};
+const fxStat=m=>m.done||m.state==='post'?'Result, '+dayLow(m.at):m.state==='in'?'On now':when(m.at);
+const sb=m=>m.fixture?`<li class="sb${m.state==='in'?' on':''}"><span class="lg">${esc(m.sport)}, ${esc(m.league)}</span><span class="tm w">${esc(m.title)}</span><span class="sc"></span><span class="st">${m.state==='in'?'<i class="dot"></i>':''}${fxStat(m)}${m.detail?'. '+esc(m.detail):''}${m.to?`.<a href="#${esc(m.to)}">Read more</a>`:''}</span></li>`
+ :`<li class="sb${m.state==='in'?' on':''}${changed.has(key(m))?' flash':''}"><span class="lg">${esc(m.sport)}, ${esc(m.league)}</span>${side(m.a)}${side(m.b)}<span class="st">${m.state==='in'?'<i class="dot"></i>':''}${m.state==='pre'?`<span data-at="${esc(m.at)}"${/^Start/.test(soon(m.at))?' class="soon"':''}>${soon(m.at)}</span>`:esc(m.status||(m.state==='in'?'Live':'Result'))+(m.state==='post'?', '+dayLow(m.end||m.at):'')}${rateable(m)?`<button type="button" class="rt" data-rate="${esc(m.id)}">Player ratings</button>`:''}</span></li>`;
+/* the sport chips: the five the desk always carries, then any other sport that has a line today */
+const sports=CHIPS.concat(every.map(m=>m.sport).filter((s,i,a)=>CHIPS.indexOf(s)<0&&a.indexOf(s)===i));
+if(sportSel!=='all'&&sports.indexOf(sportSel)<0)sportSel='all';
+chips.innerHTML=['all'].concat(sports).map(s=>`<button type="button" data-sport="${esc(s)}" aria-pressed="${s===sportSel}">${s==='all'?'All sport':esc(s)}${s!=='all'&&liveL.some(m=>s==='IPL'?isIPL(m):m.sport===s)?'<i class="dot"></i>':''}</button>`).join('');
+const low=LOW[sportSel]||sportSel.toLowerCase(),unit=UNIT[sportSel]||'match',later=(S.later||[]).find(e=>e.sport===sportSel);
+const laterText=e=>e.race?`Next race: ${e.title}${e.detail?', '+e.detail:''}. First practice is on ${dm(e.at)} at ${clock(e.at)} IST, the race on ${dm(e.race)} at ${clock(e.race)} IST.`:`Next: ${e.title}, from ${dm(e.at)}. ${e.detail}.`;
+const none=sportSel==='all'?['Nothing is live right now.','No results yet today.','Nothing scheduled in the next two days.']
+ :[`No ${low} ${unit} is on right now.`,`No ${low} result in the last two days.`,later?laterText(later):sportSel==='IPL'?'No IPL match in the next two days. IPL scores appear here as soon as the season starts.':`No ${low} ${unit} in the next two days.`];
+const lists={live:liveL.filter(pass),res:resL.filter(pass),next:nextL.filter(pass)};
+[['#c-live','live'],['#c-res','res'],['#c-next','next']].forEach(([sel,k],i)=>{$(sel).innerHTML=lists[k].length?lists[k].map(sb).join(''):`<li class="none">${esc(none[i])}</li>`});
 const at=S.checked||S.updated;
-if(at)$('#stamp').innerHTML=`<i></i>${S.checked?'Live scores, checked':'Scores updated'} ${clock(at)} IST, ${fmt(at,{weekday:'long',day:'numeric',month:'long'})}`;
-{const t=tabsS.querySelector('[data-tab=live]');if(t)t.classList.toggle('on',(S.live||[]).length>0)}
-{const n={live:(S.live||[]).length,res:fxDone.length+(S.results||[]).length,next:coming.length};
- seg.querySelectorAll('button').forEach(b=>{b.querySelector('i').textContent=n[b.dataset.col]||''});
- if(!segSet){segSet=true;showCol(n.live?'live':n.res?'res':'next')}}
-const tk=[];
-(S.live||[]).slice(0,3).forEach(m=>tk.push([m.status||'Live',line(m)]));
-coming.slice(0,2).forEach(m=>tk.push([(dayOf(m.at)==='Today'?'':dayOf(m.at)+' ')+clock(m.at),m.fixture?`${m.sport}: ${m.league}, ${m.title.toLowerCase()}`:`${m.a.n} v ${m.b.n}`]));
-fxDone.slice(0,1).forEach(m=>tk.push(['Result',`${m.sport}: ${m.title}`]));
-const seen={},res=(S.results||[]);
-res.filter(m=>!seen[m.sport]&&(seen[m.sport]=1)).concat(res.filter(m=>seen[m.sport]++>1)).slice(0,4).forEach(m=>tk.push([m.status||'Result',line(m)]));
-$('#tick').innerHTML=tk.map(([a,b])=>`<li><b>${esc(a)}</b>${esc(b)}</li>`).join('');
+if(at)$('#stamp').textContent=`${S.checked?'Straight from ESPN, last checked at':'Scores from ESPN, updated at'} ${clock(at)} IST on ${fmt(at,{weekday:'long',day:'numeric',month:'long'})}.${live?' The scores refresh by themselves while you read.':''}`;
+{const t=tabsS.querySelector('[data-tab=live]');if(t)t.classList.toggle('on',liveL.length>0)}
+seg.querySelectorAll('button').forEach(b=>{b.querySelector('i').textContent=lists[b.dataset.col].length||''});
+cols.querySelectorAll('.col').forEach(c=>{c.querySelector('h3 i').textContent=lists[c.dataset.col].length||''});
+if(!segSet||same==='chip'){segSet=true;showCol(lists.live.length?'live':lists.res.length?'res':'next')}
+cols.classList.toggle('quiet',!lists.live.length);{const q=$('#quiet');q.classList.toggle('show',!lists.live.length);q.textContent=lists.live.length?'':none[0]+` A ${unit} moves to the top of this desk the moment it starts.`}
+drawTick();
 }
 /* on a phone the three lists share one place, and a switch picks which one shows */
 const seg=$('#seg'),cols=$('#cols');let segSet=false;
 function showCol(k){cols.dataset.show=k;seg.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.col===k)))}
 seg.addEventListener('click',e=>{const b=e.target.closest('button');if(b)showCol(b.dataset.col)});
-drawDesk(S);
-/* A page that stays open re-reads data/scores.js every 3 minutes. Where the site build switched live
-   scores on (window.TSB_LIVE, not in the preview copy), live.js also asks ESPN once a minute. */
-let stampAt=S.updated,live=null;
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sportSel=b.dataset.sport;drawDesk(deskNow,'chip');const n=chips.querySelector('[aria-pressed=true]');if(n)n.focus({preventScroll:true})});
+drawWire();drawDesk(S);
 setInterval(()=>{if(document.hidden)return;
- fetch('data/scores.js',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const i=t.indexOf('window.TSB.scores=');if(i<0)return;
-  const s=JSON.parse(t.slice(i+18).trim().replace(/;$/,''));if(s.updated&&s.updated!==stampAt){stampAt=s.updated;live?live.adopt(s):drawDesk(s)}}).catch(()=>{})},180000);
-if(window.TSB_LIVE&&S.pool)import('./live.js').then(m=>{live=m.start(S,drawDesk)}).catch(()=>{});
+ document.querySelectorAll('[data-at]').forEach(e=>{const t=soon(e.dataset.at);if(e.textContent!==t)e.textContent=t;e.classList.toggle('soon',/^Start/.test(t))});
+ document.querySelectorAll('#nw time').forEach(e=>{const t=ago(e.dateTime);if(e.textContent!==t)e.textContent=t})},30000);
+/* A page that stays open re-reads data/scores.js and data/wire.js every 3 minutes. Where the site build switched
+   the live layer on (window.TSB_LIVE, not in the preview copy), live.js also asks ESPN itself: every 20 seconds
+   while a match is on, and for the wire every 3 minutes. */
+const reread=(file,name,then)=>fetch('data/'+file,{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const k='window.TSB.'+name+'=',i=t.indexOf(k);if(i>=0)then(JSON.parse(t.slice(i+k.length).trim().replace(/;$/,'')))}).catch(()=>{});
+let stampAt=S.updated,wireAt=W.updated;
+setInterval(()=>{if(document.hidden)return;
+ reread('scores.js','scores',s=>{if(s.updated&&s.updated!==stampAt){stampAt=s.updated;live?live.adopt(s):drawDesk(s)}});
+ if(!live)reread('wire.js','wire',w=>{if(w.updated&&w.updated!==wireAt){wireAt=w.updated;drawWire(w)}})},180000);
+if(window.TSB_LIVE&&S.pool)import('./live.js').then(m=>{live=m.start(S,{desk:drawDesk,wire:drawWire,have:W});drawDesk(deskNow,true)}).catch(()=>{});
+
+/* player ratings: a card for each key game, and every mark of a game in a pop-up */
+const HOW={Football:'How we mark: every player starts on 6. Goals, assists, shots on target, saves and clean sheets add to it; cards, own goals, goals conceded and a defeat take away. A substitute who played under ten minutes is not marked. The formula reads ESPN’s match figures, so it cannot see passing, tackling or work off the ball.',
+ Cricket:'How we mark: every player starts on 6. Runs count for more when they came quickly, wickets for more when they came cheaply, and catches and stumpings add a little; a win adds, a defeat takes away. The scale changes with the length of the match. The formula reads ESPN’s scorecard, so it cannot see the pitch, the pressure or a dropped catch.'};
+const gTitle=g=>`${g.a.n} ${split(g.a.s)[0]}, ${g.b.n} ${split(g.b.s)[0]}`;
+const gRes=g=>(g.st==='FT'?'Full time':g.st)+(g.state==='post'?', '+dayLow(g.at):'');
+const gRow=x=>{const v=split(x.s);return `<span${x.w?' class="w"':''}>${esc(x.n)}${v[1]?`<small>${esc(v[1])}</small>`:''}</span><b${x.w?' class="w"':''}>${esc(v[0])}</b>`};
+function gameCard(g){
+ const s=g.star;if(!s)return '';
+ const rest=g.a.pl.map(p=>[p,g.a]).concat(g.b.pl.map(p=>[p,g.b])).filter(x=>x[0].r!=null&&x[0].n!==s.n).sort((x,y)=>y[0].r-x[0].r).slice(0,3);
+ return `<article class="game"><p class="lg">${esc(g.comp)}${g.note?', '+esc(g.note):''}</p><div class="score">${gRow(g.a)}${gRow(g.b)}</div><p class="res">${esc(gRes(g))}</p>
+<div class="star">${mk(s.r,0)}<div><strong>${esc(s.n)}</strong><span>${esc([s.team,s.l].filter(Boolean).join(', '))}</span></div></div>
+<ol class="top4">${rest.map((x,j)=>`<li><div>${esc(x[0].n)} <span>${esc(x[0].l||x[1].n)}</span></div>${mk(x[0].r,j+1)}</li>`).join('')}</ol>
+<button type="button" class="go" data-game="${esc(g.id)}">All the marks</button></article>`}
+$('#ratings').hidden=!RT.games.length;
+$('#games').innerHTML=RT.games.map(gameCard).join('');
+const mdl=$('#match'),mIn=$('#match-in');
+function showGame(g){
+ const sideH=x=>`<div class="side"><h4>${esc(x.n)}</h4><ol>${x.pl.map(p=>`<li><div><b>${esc(p.n)}${p.g?`<i>${esc(p.g)}</i>`:''}${p.sub?'<i>SUB</i>':''}</b>${p.l?`<span>${esc(p.l)}</span>`:''}</div>${mk(p.r)}</li>`).join('')}</ol></div>`;
+ mIn.innerHTML=`<p class="lg">${esc(g.comp)}${g.note?', '+esc(g.note):''}</p><h3>${esc(gTitle(g))}</h3><p class="res">${g.state==='post'?esc(gRes(g)):'Still being played. These are the marks so far.'}</p><div class="sides">${sideH(g.a)}${sideH(g.b)}</div><p class="how">${HOW[g.sport]||''}</p>`;
+ if(!mdl.open&&mdl.showModal)mdl.showModal();mdl.scrollTop=0}
+const wait=t=>{mIn.innerHTML=`<p class="wait">${t}</p>`;if(!mdl.open&&mdl.showModal)mdl.showModal()};
+function openMarks(id){
+ if(!mdl.showModal)return;
+ if(gameOf[id])return showGame(gameOf[id]);
+ const m=(deskNow.live||[]).concat(deskNow.results||[],deskNow.pool||[]).find(x=>x.id===id);
+ if(!m||!live||!live.rate)return;
+ wait('Working out the marks…');
+ live.rate(m).then(g=>{if(!mdl.open)return;if(!g)return wait('ESPN has not published the figures for this match yet. Try again in a few minutes.');if(g.state==='post')gameOf[id]=g;showGame(g)},()=>{if(mdl.open)wait('The marks could not be worked out just now. Try again in a minute.')})}
+addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-rate],[data-game]');if(b)openMarks(b.dataset.rate||b.dataset.game)});
+const shutM=()=>{if(mdl.open)mdl.close()};
+mdl.addEventListener('click',e=>{if(e.target===mdl||e.target.closest('.x'))shutM()});
+
+/* team of the week (football, on a pitch) and team of the series (cricket, on a team sheet): picked from the marks by tools/update-extras.mjs */
+{let n=0;
+ const pitch=x=>`<div><h3 class="xi-h">${esc(x.title)}</h3><p class="xi-s">${esc(x.sub)} Each player’s best match of the week counts, in a <span class="nb">${esc(x.shape)}</span>.</p>
+<div class="pitch"><i class="pbox t"></i><i class="pbox b"></i>${x.rows.map(r=>`<div class="prow">${r.map(p=>`<div class="pl" style="--i:${n++}">${mk(p.r)}<b>${esc(p.n)}</b><span>${esc(p.ab||p.club)}</span></div>`).join('')}</div>`).join('')}</div>
+<ol class="why">${[].concat(...x.rows).map(p=>`<li><div>${esc(p.n)} <span>${esc(p.club)}, ${esc(p.l)}</span></div><em>${Number(p.r).toFixed(1)}</em></li>`).join('')}</ol></div>`;
+ const sheet=x=>`<div><h3 class="xi-h">${esc(x.title)}</h3><p class="xi-s">${esc(x.sub)} The mark is each player’s average over the series.</p>
+<ol class="card11">${x.list.map((p,i)=>`<li><i>${i+1}</i><div><b>${esc(p.n)}<small>${esc(p.ab||p.team)}</small></b><span>${esc(p.role)}, ${esc(p.l)}</span></div>${mk(p.r,i)}</li>`).join('')}</ol></div>`;
+ $('#team').hidden=!xiF&&!xiC;$('#team-h').textContent=teamName;
+ $('#xi').className='xi-grid'+(xiF&&xiC?'':' one');
+ $('#xi').innerHTML=(xiF?pitch(xiF):'')+(xiC?sheet(xiC):'')}
 
 /* reels: the rail plays a reel in place; a highlight opens its reel in the player */
 const mmss=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
@@ -620,28 +936,34 @@ player.addEventListener('close',()=>{pv.pause();pv.removeAttribute('src');pv.loa
  $('#sports').innerHTML=full.map(k=>`<section class="blk" id="${k}"><div class="wrap"><h2 class="hd"><span>${esc(secName(k))}</span></h2><div class="sec">${lead(bySec[k][0])}<div><div class="rows">${bySec[k].slice(1,6).map(row).join('')}</div>${more(k,6)}</div></div></div></section>`).join('')
   +(mini.length?`<div class="blk"><div class="wrap minis" style="--n:${Math.min(mini.length,4)}">${mini.map(k=>`<section class="mini" id="${k}"><h2 class="hd"><span>${esc(secName(k))}</span></h2>${lead(bySec[k][0])}${bySec[k].length>1?`<div class="rows">${bySec[k].slice(1,4).map(row).join('')}</div>`:''}</section>`).join('')}</div></div>`:'')}
 
-/* unseen india */
+/* unseen india: saffron, white and green bands, as on the series' covers */
 const facts=u=>u.facts?`<div class="facts">${u.facts.map(f=>`<div><b>${esc(f[0])}</b><span>${esc(f[1])}</span></div>`).join('')}</div>`:'';
 const u0=I.unseen[0];
-$('#ui').innerHTML=`<h2 class="hd"><span>Unseen India</span></h2><p class="hd-sub">The Indian athletes you should already know. A new one every day, presented by Aditya Soni.</p>
-<div class="ui-top"><div class="ui-lead"><h3>${esc(u0.hl)}</h3>${meta('No. '+u0.n,u0.name+'. '+u0.tag)}<p class="sf">${esc(u0.sf)}</p>${facts(u0)}<a class="go" href="#${u0.id}">Read No. ${u0.n}</a></div>
-<div class="flag" aria-hidden="true"><div class="s"><p class="no">No. ${u0.n}</p></div><div class="w"><div><p class="nm">${esc(u0.name)}</p><p class="tg">${esc(u0.tag)}</p></div></div><div class="g"><p>${u0.facts?esc(u0.facts[0][0]+' '+u0.facts[0][1]):''}</p></div></div></div>
+$('#ui').innerHTML=`<div class="band s"><div class="wrap"><span class="ui-kick">Presented by Aditya Soni</span>
+<div class="ui-head"><h2 class="ui-title">Unseen<br>India</h2><p class="ui-no" aria-hidden="true"><small>NO.</small><b>${u0.n}</b></p></div>
+<p class="ui-sub">The Indian athletes you should already know. A new one every day.</p></div></div>
+<div class="band w"><div class="wrap ui-top"><div class="ui-lead"><p class="ui-name">${esc(u0.name)}</p><span class="ui-tag">No. ${u0.n}, ${esc(u0.tag)}</span><h3>${esc(u0.hl)}</h3><p class="sf">${esc(u0.sf)}</p>${facts(u0)}<a class="btn" href="#${u0.id}">Read No. ${u0.n}</a></div>
+<div class="flag" aria-hidden="true"><div class="s"><p class="no">No. ${u0.n}</p></div><div class="w"><div><p class="nm">${esc(u0.name)}</p><p class="tg">${esc(u0.tag)}</p></div></div><div class="g"><p>${u0.facts?esc(u0.facts[0][0]+' '+u0.facts[0][1]):''}</p></div></div></div></div>
+<div class="band g"><div class="wrap"><p class="ui-more">Earlier in the series</p>
 <div class="ui-list">${I.unseen.slice(1).map(u=>`<a href="#${u.id}"><span class="k">${u.n}</span><strong>${esc(u.hl)}</strong><span>${esc(u.name)}. ${esc(u.tag)}</span></a>`).join('')}</div>
-<details class="arch"><summary>Every earlier athlete, No. ${I.archive[0][0]} to No. ${I.archive[I.archive.length-1][0]}</summary><ol>${I.archive.map(a=>`<li><b>${a[0]}</b><div>${esc(a[1])} <span>${esc(a[2])}</span></div></li>`).join('')}</ol></details>`;
+<details class="arch"><summary>Every earlier athlete, No. ${I.archive[0][0]} to No. ${I.archive[I.archive.length-1][0]}</summary><ol>${I.archive.map(a=>`<li><b>${a[0]}</b><div>${esc(a[1])} <span>${esc(a[2])}</span></div></li>`).join('')}</ol></details></div></div>`;
 
-/* over and out */
+/* over and out: night sky, the red ball, yellow for the ball in play */
 const O=I.oao,cur=O.tracker.find(o=>o.now)||O.tracker[0],ov=cur.b.split('.')[0],b0=O.balls[0];
 const tcls=o=>o.now?'now':o.t==='next'?'next':o.t==='open'?'open':'done';
-$('#oao').innerHTML=`<h2 class="hd"><span>Over and Out</span></h2><p class="hd-sub">Vinol’s cricket series, one ball at a time: a vote on India’s World Cup XI, a googly, then a true story told over two balls.</p>
-<ol class="trk" aria-label="Over ${ov}">${O.tracker.filter(o=>o.b.split('.')[0]===ov).map(o=>`<li class="${tcls(o)}"><span class="ball">${esc(o.b)}</span><b>${esc(o.now?'This ball: '+o.ty:o.ty)}</b><span>${esc(o.tp)}</span></li>`).join('')}</ol>
-<div class="oao-grid"><div><h3 class="q">${esc(b0.hl)}</h3>${meta(b0.chip,b0.when)}${b0.clues?`<ol class="clues">${b0.clues.map(c=>`<li><span>${esc(c)}</span></li>`).join('')}</ol>`:''}<p class="after">${b0.body.map(esc).join(' ')}</p><a class="go" href="#${ballId(b0.b)}">Open ball ${esc(b0.b)}</a></div>
-<aside class="sheet"><h3>Janta Ki XI: India’s 2027 World Cup team, as voted</h3><ol>${O.xi.map(r=>`<li class="${esc(r[4])}"><b>${esc(r[0])}</b><strong>${esc(r[2])}</strong><em>${esc(r[1])}${r[3]?'. '+esc(r[3]):''}</em></li>`).join('')}</ol></aside></div>
+const kinds=O.tracker.map(o=>String(o.ty||'').replace(/,?\s*part\s*\d+$/i,'')).filter((t,i,a)=>t&&a.indexOf(t)===i).slice(0,3);
+$('#oao').innerHTML=`<div class="oao-head"><span class="cball" aria-hidden="true"></span><div><h2 class="oao-title">Over and Out</h2><p class="oao-with">Vinol’s cricket series, one ball at a time</p>
+<div class="oao-tags">${kinds.map(k=>`<span>${esc(k)}</span>`).join('')}</div></div></div>
+<p class="oao-line">Over ${esc(ov)}, <b>ball ${esc(cur.b.split('.')[1]||cur.b)}</b></p>
+<ol class="trk" aria-label="Over ${esc(ov)}">${O.tracker.filter(o=>o.b.split('.')[0]===ov).map(o=>`<li class="${tcls(o)}"><span class="ball">${esc(o.b)}</span><b>${esc(o.now?'This ball: '+o.ty:o.ty)}</b><span>${esc(o.tp)}</span></li>`).join('')}</ol>
+<div class="oao-grid"><div><h3 class="q">${esc(b0.hl)}</h3>${meta(b0.chip,b0.when)}${b0.clues?`<ol class="clues">${b0.clues.map(c=>`<li><span>${esc(c)}</span></li>`).join('')}</ol>`:''}<p class="after">${b0.body.map(esc).join(' ')}</p><a class="btn" href="#${ballId(b0.b)}">Open ball ${esc(b0.b)}</a></div>
+<aside class="sheet"><h3><b>Janta Ki XI</b><small>India’s 2027 World Cup team, as voted</small></h3><ol>${O.xi.map(r=>`<li class="${esc(r[4])}"><b>${esc(r[0])}</b><strong>${esc(r[2])}</strong><em>${esc(r[1])}${r[3]?'. '+esc(r[3]):''}</em></li>`).join('')}</ol></aside></div>
 <div class="balls">${O.balls.slice(1).map(b=>`<a href="#${ballId(b.b)}"><span class="k">${esc(b.b)}</span><strong>${esc(b.hl)}</strong><span>${esc([b.chip,b.when.replace(/^Ball [\d.]+,?\s*/,'')].filter(Boolean).join('. '))}</span></a>`).join('')}</div>`;
 
 /* story pages, and the page that lists every story of one sport */
 const SND=`<button type="button" class="snd" aria-pressed="true" aria-label="Page-turn sound" title="Sound is on"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.6h2.8L10 4v12l-4.2-3.6H3z"/><path class="w" d="M12.8 7.3c.9.7 1.4 1.6 1.4 2.7s-.5 2-1.4 2.7M15 5.1c1.5 1.3 2.3 2.9 2.3 4.9s-.8 3.6-2.3 4.9"/><path class="x" d="m13.2 7.6 4.8 4.8m0-4.8-4.8 4.8"/></svg></button>`;
 const mag=$('#mag'),art=$('#art');
-const mark=`<a href="#top" aria-label="Back to the front page"><img class="d-only" src="img/wordmark.png" alt="The Sports Binge" width="544" height="363"><img class="n-only" src="img/wordmark-night.png" alt="The Sports Binge" width="544" height="363"></a>`;
+const mark=`<a href="#top" aria-label="Back to the front page"><img src="img/wordmark.png" alt="The Sports Binge" width="544" height="363"></a>`;
 const srcline=s=>`<p class="srcline">${s.status?`<b>${esc(s.status)}.</b> `:''}Sources: ${esc(s.src)}</p>`;
 /* a story's extras: an over ball by ball, and a box of figures. They sit on the story ("extra"), or on the cover block for the cover story */
 const extra=id=>st[id].extra||(id===C.story?C:null)||{};
@@ -675,7 +997,7 @@ let prevH=hashNow(),leftH='',leftY=0;
 function route(){
  const h=hashNow();
  if(isArt(h)){if(!mag.hidden){leftY=scrollY;leftH=prevH}
-  stopAll();shut();mag.hidden=true;art.hidden=false;art.innerHTML=page(h);paintSnd();jump(0);root.classList.add('opened');prevH=h;return}
+  stopAll();shut();shutM();mag.hidden=true;art.hidden=false;art.innerHTML=page(h);paintSnd();jump(0);root.classList.add('opened');prevH=h;return}
  const was=mag.hidden;art.hidden=true;mag.hidden=false;
  if(was){const t=h&&h!==leftH&&document.getElementById(h);
   if(t)t.scrollIntoView({behavior:'instant'});else jump(h===leftH?leftY:0)}
@@ -740,7 +1062,11 @@ if('IntersectionObserver' in window){
   if(on===a.hasAttribute('aria-current'))return;
   if(on){a.setAttribute('aria-current','true');tabsS.scrollTo({left:a.offsetLeft-tabsS.offsetLeft-(tabsS.clientWidth-a.offsetWidth)/2,behavior:calm.matches?'auto':'smooth'})}else a.removeAttribute('aria-current')})};
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)setTab(where.get(e.target))}),{rootMargin:'-40% 0px -59% 0px'});
- where.forEach((id,el)=>io.observe(el))}
+ where.forEach((id,el)=>io.observe(el));
+ /* the marks and the players of a block arrive as it scrolls into view */
+ const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');so.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px'});
+ document.querySelectorAll('.see').forEach(el=>so.observe(el))}
+else document.querySelectorAll('.see').forEach(el=>el.classList.add('seen'));
 })();
 
 </script>

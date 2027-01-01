@@ -24,12 +24,15 @@ export function slim(m) {
     t: m.tier === 'vimp' ? 2 : m.tier === 'imp' ? 1 : 0,
     // Only a match played over several days has this: when play began on its last day.
     ...(m.ended ? { end: m.ended } : {}),
+    // Cricket only: ESPN's number for the series, which the page needs to ask for the scorecard.
+    ...(m.sport === 'cricket' && m.source === 'espn' && /^cricket-espn\/\d+$/.test(m.league.path || '') ? { sid: m.league.path.split('/')[1] } : {}),
   };
 }
 
 // Bring a stored line up to date from a fresh record of the same match. True if anything changed.
 export function refresh(line, m, now = Date.now()) {
   const n = slim(m);
+  if (n.sid && !line.sid) line.sid = n.sid;
   const was = JSON.stringify([line.state, line.status, line.a, line.b, line.at, line.end]);
   // A match in its second day or later that finishes while the page is open: it ended just now.
   const end = n.end || line.end || (line.state === 'in' && n.state === 'post' && now - at(line) > 24 * H ? new Date(now).toISOString() : '');

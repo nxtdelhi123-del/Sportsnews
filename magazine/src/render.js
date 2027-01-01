@@ -1,5 +1,8 @@
 (function(){
 const T=window.TSB||{},I=T.issue,S=T.scores||{live:[],results:[],next:[]},D=T.desk||{notes:[],fixtures:[]},R=T.reels||[];
+/* the wire and the ratings are extras: a copy of the site without those two files still draws */
+let W=T.wire&&Array.isArray(T.wire.items)?T.wire:{items:[]};
+const RT=T.ratings&&Array.isArray(T.ratings.games)?T.ratings:{games:[],xi:{}};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const SEC={cricket:'Cricket',football:'Football',basketball:'Basketball',chess:'Chess',tennis:'Tennis',f1:'Formula 1',hockey:'Hockey',badminton:'Badminton',athletics:'Athletics',boxing:'Boxing',mma:'UFC',pickleball:'Pickleball'};
@@ -19,6 +22,15 @@ const clock=d=>fmt(d,{hour:'numeric',minute:'2-digit',hour12:true}).replace(/\s?
 const dkey=d=>fmt(d,{year:'numeric',month:'2-digit',day:'2-digit'});
 const dayOf=d=>{const n=Date.now(),k=dkey(d);return k===dkey(n)?'Today':k===dkey(n+864e5)?'Tomorrow':k===dkey(n-864e5)?'Yesterday':fmt(d,{weekday:'short',day:'numeric',month:'short'})};
 const when=d=>dayOf(d)+', '+clock(d)+' IST';
+const dayLow=d=>{const x=dayOf(d);return /^(Today|Tomorrow|Yesterday)$/.test(x)?x.toLowerCase():x};
+const dm=d=>fmt(d,{weekday:'short',day:'numeric',month:'short'});
+const ago=d=>{const m=Math.round((Date.now()-new Date(d))/6e4);return m<1?'Just now':m<60?m+' min ago':m<720?Math.round(m/60)+' hr ago':dayOf(d)};
+/* a match about to start counts down */
+const soon=at=>{const d=new Date(at)-Date.now();return d>0&&d<=36e5?'Starts in '+Math.max(1,Math.round(d/6e4))+' min':d<=0&&d>-6e5?'Starting now':when(at)};
+/* a cricket score carries its overs in brackets: "159/2 (17.4/20 ov, target 156)" is shown as the score, with the rest small */
+const split=s=>{const m=/^(.*?)\s*\((.*)\)\s*$/.exec(String(s||''));return m?[m[1],m[2]]:[String(s||''),'']};
+/* marks out of ten: green for an 8 or better, pale green from 7, plain from 6, pale red below */
+const mk=(r,i)=>`<span class="mk${r==null?' none':r>=8?' a':r>=7?' b':r<6?' d':''}"${i!=null?` style="--i:${i}"`:''}>${r==null?'–':Number(r).toFixed(1)}</span>`;
 const img=(name,alt,cls)=>`<img src="img/${esc(name)}.jpg" alt="${esc(alt||'')}" loading="lazy"${cls?` class="${cls}"`:''}>`;
 const meta=(b,rest)=>`<p class="meta"><b>${esc(b)}</b>${esc(rest)}</p>`;
 const ps=a=>a.map(p=>`<p>${esc(p)}</p>`).join('');
@@ -39,7 +51,9 @@ const isArt=h=>!!(st[h]||ui[h]||balls[h]||isList(h));
 /* masthead */
 $('#issue').innerHTML=`<b>${esc(I.day)}</b>${esc(I.dmy)}<span>Sports beyond the game</span>`;
 {const sd=$('#splash-d');if(sd)sd.textContent=I.day+' '+I.dmy}
-const TABS=[['top','Home'],['highlights','Highlights'],['live','Live scores'],['watch','Reels']].concat(secs.map(k=>[k,secName(k)]),[['unseen-india','Unseen India'],['over-and-out','Over and Out']]).filter(t=>t[0]!=='highlights'||notes.length);
+const xiF=RT.xi&&RT.xi.football,xiC=RT.xi&&RT.xi.cricket,teamName=xiF||!xiC?'Team of the week':'Team of the series';
+const TABS=[['top','Home'],['live','Live scores'],['highlights',notes.length?'Highlights':'The wire'],['ratings','Player ratings'],['team',teamName],['watch','Reels']].concat(secs.map(k=>[k,secName(k)]),[['unseen-india','Unseen India'],['over-and-out','Over and Out']])
+ .filter(t=>(t[0]!=='highlights'||notes.length||W.items.length)&&(t[0]!=='ratings'||RT.games.length)&&(t[0]!=='team'||xiF||xiC));
 const tabsS=$('#tabs-s');
 tabsS.innerHTML=TABS.map(([id,n],i)=>`<a href="#${id}" data-tab="${id}"${i?'':' aria-current="true"'}>${esc(n)}</a>`).join('');
 
@@ -61,50 +75,152 @@ $('#tn').innerHTML=leadTop(top[0])+`<div class="rows">${top.slice(1,9).map(row).
 const PLAY='<svg viewBox="0 0 11 12" aria-hidden="true"><path d="M0 0l11 6-11 6z"/></svg>';
 {const used={};
  const reelOf=n=>{const r=n.reel?R.find(x=>x.id===n.reel):R.find(x=>x.to&&x.to===n.to&&!used[x.id]);if(r)used[r.id]=1;return r};
- if(!notes.length)$('#highlights').hidden=true;
+ $('#hl-box').hidden=!notes.length;
  $('#wire').innerHTML=notes.slice(0,8).map(n=>{const r=reelOf(n);
   return `<li><time datetime="${esc(n.at)}">${clock(n.at)}<span>${dayOf(n.at)}</span></time>${n.to&&isArt(n.to)?`<a class="t" href="#${esc(n.to)}">${esc(n.text)}</a>`:`<span class="t">${esc(n.text)}</span>`}${r?`<button type="button" class="hp" data-reel="${esc(r.id)}" aria-label="Play the reel: ${esc(r.title)}"><img src="reels/${esc(r.id)}.jpg" alt="" loading="lazy" width="54" height="96"><i>${PLAY}</i></button>`:''}</li>`}).join('')}
 
-/* live scores: drawn from data/scores.js, and drawn again whenever that file changes */
-function drawDesk(S){
-const now=Date.now();
+/* the ticker: what is live, our own lines, the wire's headlines, results and what is coming, moving right to left.
+   It is written twice over so that it can loop; the second copy is hidden from screen readers. */
+const tickEl=$('#tick'),tickBox=$('#ticker');let deskNow=S,tickKey='';
+const okUrl=u=>/^https:\/\/([a-z0-9-]+\.)*(espn\.com|espn\.in|espncricinfo\.com)\//.test(u||'');
+function drawTick(){
+ const S=deskNow,now=Date.now(),out=[];
+ const line=(m,full)=>m.fixture?`${m.league}: ${m.title}${m.detail&&m.state&&m.state!=='pre'?', '+m.detail:''}`:`${m.a.n} ${full?m.a.s:split(m.a.s)[0]}, ${m.b.n} ${full?m.b.s:split(m.b.s)[0]}`;
+ (S.live||[]).slice(0,4).forEach(m=>out.push(['Live',line(m,1)+(m.status&&!/^live$/i.test(m.status)?' ('+m.status+')':''),'#live']));
+ const news=notes.slice(0,4).map(n=>({at:n.at,k:'Sports Binge',t:n.text,u:n.to&&isArt(n.to)?'#'+n.to:''})).concat(W.items.filter(x=>okUrl(x.u)).slice(0,8).map(x=>({at:x.at,k:x.by||'ESPN',t:x.t,u:x.u,ext:1}))).sort((a,b)=>new Date(b.at)-new Date(a.at));
+ const fxDone=(D.fixtures||[]).filter(f=>f.done&&+new Date(f.at)>now-36*36e5).map(f=>Object.assign({fixture:1,state:'post'},f));
+ const seen={},res0=(S.results||[]),res=fxDone.concat(res0.filter(m=>!seen[m.sport]&&(seen[m.sport]=1)),res0.filter(m=>seen[m.sport]++>1)).slice(0,6);
+ const coming=(S.next||[]).concat((D.fixtures||[]).filter(f=>!f.done&&+new Date(f.at)>now).map(f=>Object.assign({fixture:1},f))).sort((a,b)=>new Date(a.at)-new Date(b.at)).slice(0,4);
+ for(let i=0;i<8;i++){
+  const n=news[i],r=res[i],c=coming[i];
+  if(n)out.push([n.k,n.t,n.u,n.ext]);
+  if(r)out.push(['Result',line(r),'#live']);
+  if(c)out.push([(dayOf(c.at)==='Today'?'':dayOf(c.at)+' ')+clock(c.at),c.fixture?`${c.sport}: ${c.league}, ${c.title}`:`${c.a.n} v ${c.b.n}`,'#live'])}
+ /* the label says Live only while something is */
+ {const lab=$('#tick-lab'),on=(S.live||[]).length>0;lab.classList.toggle('on',on);lab.lastElementChild.textContent=on?'Live':'Latest'}
+ const key=JSON.stringify(out);if(key===tickKey)return;tickKey=key;
+ const item=(x,again)=>`<li${again?' class="again" aria-hidden="true"':''}><b>${esc(x[0])}</b>${x[2]?`<a href="${esc(x[2])}"${x[3]?' target="_blank" rel="noopener"':''}${again?' tabindex="-1"':''}>${esc(x[1])}</a>`:esc(x[1])}</li>`;
+ /* the place the ticker has reached is kept when its lines change */
+ const an=tickEl.getAnimations?tickEl.getAnimations()[0]:null,was=parseFloat(tickEl.style.getPropertyValue('--dur'))||0;
+ const at=an&&was&&an.currentTime!=null?(an.currentTime/1000%was)/was:0;
+ tickEl.innerHTML=out.map(x=>item(x)).join('')+out.map(x=>item(x,1)).join('');
+ const dur=Math.max(40,Math.round(tickEl.scrollWidth/2/52)||60);
+ tickEl.style.setProperty('--dur',dur+'s');tickEl.classList.toggle('run',out.length>1);
+ if(an&&at)try{an.currentTime=at*dur*1000}catch(e){}
+ tickBox.hidden=!out.length}
+{const pb=$('#tick-pause');pb.addEventListener('click',()=>{const p=tickBox.classList.toggle('paused');pb.setAttribute('aria-pressed',String(p));pb.setAttribute('aria-label',p?'Start the ticker again':'Pause the ticker')})}
+
+/* the wire: ESPN's and ESPNcricinfo's newest headlines. Every one opens on their site, in a new tab. */
+let wireSeen=null;
+function drawWire(w){
+ if(w&&Array.isArray(w.items))W=w;
+ const items=W.items.filter(x=>okUrl(x.u)).slice(0,9);
+ $('#nw-box').hidden=!items.length;$('#two').classList.toggle('solo',!items.length||!notes.length);
+ $('#highlights').hidden=!items.length&&!notes.length;
+ $('#nw').innerHTML=items.map(x=>`<li${wireSeen&&!wireSeen.has(x.id)?' class="new"':''}><time datetime="${esc(x.at)}">${ago(x.at)}</time><div><a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a><small><b>${esc(x.s)}</b>${esc(x.by||'ESPN')}</small></div></li>`).join('');
+ wireSeen=new Set(W.items.map(x=>x.id));drawTick()}
+
+/* live scores: drawn from data/scores.js, and drawn again whenever a score changes */
+const CHIPS=['Cricket','Football','F1','Tennis','IPL'],LOW={F1:'Formula 1',IPL:'IPL',UFC:'UFC'},UNIT={F1:'session',Chess:'game'};
+const chips=$('#chips'),seenScore=new Map();let sportSel='all',live=null;
+const isIPL=m=>/indian premier league|\bipl\b/i.test(m.league||'');
+const pass=m=>sportSel==='all'||(sportSel==='IPL'?isIPL(m):m.sport===sportSel);
+const gameOf=Object.fromEntries(RT.games.map(g=>[g.id,g]));
+function drawDesk(S,same){
+deskNow=S;const now=Date.now();
 /* hand-written fixtures: one still to come sits under Coming up until 3 hours after its start; one marked "done" is a result and sits on top of Results for 36 hours */
 const fxAll=(D.fixtures||[]).map(f=>Object.assign({fixture:1},f));
 const fx=fxAll.filter(f=>!f.done&&+new Date(f.at)>now-3*36e5),fxDone=fxAll.filter(f=>f.done&&+new Date(f.at)>now-36*36e5);
-const coming=(S.next||[]).concat(fx).sort((a,b)=>new Date(a.at)-new Date(b.at));
-const line=m=>`${m.a.n} ${m.a.s}, ${m.b.n} ${m.b.s}`;
-const sb=m=>m.fixture?`<li class="sb"><span class="lg">${esc(m.sport)}, ${esc(m.league)}</span><span class="tm w">${esc(m.title)}</span><span class="sc"></span><span class="st">${m.done?'Result, '+dayOf(m.at).toLowerCase():when(m.at)}. ${esc(m.detail)}${m.to?`. <a href="#${esc(m.to)}">Read more</a>`:''}</span></li>`
- :`<li class="sb"><span class="lg">${esc(m.sport)}, ${esc(m.league)}</span><span class="tm${m.a.w?' w':''}">${esc(m.a.n)}</span><span class="sc${m.a.w?' w':''}">${esc(m.a.s)}</span><span class="tm${m.b.w?' w':''}">${esc(m.b.n)}</span><span class="sc${m.b.w?' w':''}">${esc(m.b.s)}</span><span class="st">${m.state==='pre'?when(m.at):esc(m.status||(m.state==='in'?'Live':'Result'))+(m.state==='post'?', '+dayOf(m.end||m.at).toLowerCase():'')}</span></li>`;
-const fill=(sel,list,empty)=>{$(sel).innerHTML=list.length?list.map(sb).join(''):`<li class="none">${empty}</li>`};
-fill('#c-live',S.live||[],'Nothing is live right now.');
-fill('#c-res',fxDone.concat(S.results||[]),'No results yet today.');
-fill('#c-next',coming,'Nothing scheduled in the next two days.');
+const liveL=S.live||[],resL=fxDone.concat(S.results||[]),nextL=(S.next||[]).concat(fx).sort((a,b)=>new Date(a.at)-new Date(b.at)),every=liveL.concat(resL,nextL);
+/* a line whose score has changed since it was last drawn flashes once */
+const key=m=>m.id+'|'+(m.p||''),changed=new Set();
+if(!same)every.forEach(m=>{if(m.fixture||!m.id)return;const v=m.a.s+'|'+m.b.s+'|'+m.state;if(seenScore.has(key(m))&&seenScore.get(key(m))!==v)changed.add(key(m));seenScore.set(key(m),v)});
+/* the marks can be opened for a football or cricket match that has started: from data/ratings.js, or worked out on the spot by live.js */
+const rateable=m=>!m.fixture&&m.state!=='pre'&&!!(gameOf[m.id]||(live&&live.rate&&(/^soccer\//.test(m.p||'')||(m.sport==='Cricket'&&m.sid))));
+const side=x=>{const v=split(x.s);return `<span class="tm${x.w?' w':''}">${esc(x.n)}${v[1]?`<small>${esc(v[1])}</small>`:''}</span><span class="sc${x.w?' w':''}">${esc(v[0])}</span>`};
+const fxStat=m=>m.done||m.state==='post'?'Result, '+dayLow(m.at):m.state==='in'?'On now':when(m.at);
+const sb=m=>m.fixture?`<li class="sb${m.state==='in'?' on':''}"><span class="lg">${esc(m.sport)}, ${esc(m.league)}</span><span class="tm w">${esc(m.title)}</span><span class="sc"></span><span class="st">${m.state==='in'?'<i class="dot"></i>':''}${fxStat(m)}${m.detail?'. '+esc(m.detail):''}${m.to?`.<a href="#${esc(m.to)}">Read more</a>`:''}</span></li>`
+ :`<li class="sb${m.state==='in'?' on':''}${changed.has(key(m))?' flash':''}"><span class="lg">${esc(m.sport)}, ${esc(m.league)}</span>${side(m.a)}${side(m.b)}<span class="st">${m.state==='in'?'<i class="dot"></i>':''}${m.state==='pre'?`<span data-at="${esc(m.at)}"${/^Start/.test(soon(m.at))?' class="soon"':''}>${soon(m.at)}</span>`:esc(m.status||(m.state==='in'?'Live':'Result'))+(m.state==='post'?', '+dayLow(m.end||m.at):'')}${rateable(m)?`<button type="button" class="rt" data-rate="${esc(m.id)}">Player ratings</button>`:''}</span></li>`;
+/* the sport chips: the five the desk always carries, then any other sport that has a line today */
+const sports=CHIPS.concat(every.map(m=>m.sport).filter((s,i,a)=>CHIPS.indexOf(s)<0&&a.indexOf(s)===i));
+if(sportSel!=='all'&&sports.indexOf(sportSel)<0)sportSel='all';
+chips.innerHTML=['all'].concat(sports).map(s=>`<button type="button" data-sport="${esc(s)}" aria-pressed="${s===sportSel}">${s==='all'?'All sport':esc(s)}${s!=='all'&&liveL.some(m=>s==='IPL'?isIPL(m):m.sport===s)?'<i class="dot"></i>':''}</button>`).join('');
+const low=LOW[sportSel]||sportSel.toLowerCase(),unit=UNIT[sportSel]||'match',later=(S.later||[]).find(e=>e.sport===sportSel);
+const laterText=e=>e.race?`Next race: ${e.title}${e.detail?', '+e.detail:''}. First practice is on ${dm(e.at)} at ${clock(e.at)} IST, the race on ${dm(e.race)} at ${clock(e.race)} IST.`:`Next: ${e.title}, from ${dm(e.at)}. ${e.detail}.`;
+const none=sportSel==='all'?['Nothing is live right now.','No results yet today.','Nothing scheduled in the next two days.']
+ :[`No ${low} ${unit} is on right now.`,`No ${low} result in the last two days.`,later?laterText(later):sportSel==='IPL'?'No IPL match in the next two days. IPL scores appear here as soon as the season starts.':`No ${low} ${unit} in the next two days.`];
+const lists={live:liveL.filter(pass),res:resL.filter(pass),next:nextL.filter(pass)};
+[['#c-live','live'],['#c-res','res'],['#c-next','next']].forEach(([sel,k],i)=>{$(sel).innerHTML=lists[k].length?lists[k].map(sb).join(''):`<li class="none">${esc(none[i])}</li>`});
 const at=S.checked||S.updated;
-if(at)$('#stamp').innerHTML=`<i></i>${S.checked?'Live scores, checked':'Scores updated'} ${clock(at)} IST, ${fmt(at,{weekday:'long',day:'numeric',month:'long'})}`;
-{const t=tabsS.querySelector('[data-tab=live]');if(t)t.classList.toggle('on',(S.live||[]).length>0)}
-{const n={live:(S.live||[]).length,res:fxDone.length+(S.results||[]).length,next:coming.length};
- seg.querySelectorAll('button').forEach(b=>{b.querySelector('i').textContent=n[b.dataset.col]||''});
- if(!segSet){segSet=true;showCol(n.live?'live':n.res?'res':'next')}}
-const tk=[];
-(S.live||[]).slice(0,3).forEach(m=>tk.push([m.status||'Live',line(m)]));
-coming.slice(0,2).forEach(m=>tk.push([(dayOf(m.at)==='Today'?'':dayOf(m.at)+' ')+clock(m.at),m.fixture?`${m.sport}: ${m.league}, ${m.title.toLowerCase()}`:`${m.a.n} v ${m.b.n}`]));
-fxDone.slice(0,1).forEach(m=>tk.push(['Result',`${m.sport}: ${m.title}`]));
-const seen={},res=(S.results||[]);
-res.filter(m=>!seen[m.sport]&&(seen[m.sport]=1)).concat(res.filter(m=>seen[m.sport]++>1)).slice(0,4).forEach(m=>tk.push([m.status||'Result',line(m)]));
-$('#tick').innerHTML=tk.map(([a,b])=>`<li><b>${esc(a)}</b>${esc(b)}</li>`).join('');
+if(at)$('#stamp').textContent=`${S.checked?'Straight from ESPN, last checked at':'Scores from ESPN, updated at'} ${clock(at)} IST on ${fmt(at,{weekday:'long',day:'numeric',month:'long'})}.${live?' The scores refresh by themselves while you read.':''}`;
+{const t=tabsS.querySelector('[data-tab=live]');if(t)t.classList.toggle('on',liveL.length>0)}
+seg.querySelectorAll('button').forEach(b=>{b.querySelector('i').textContent=lists[b.dataset.col].length||''});
+cols.querySelectorAll('.col').forEach(c=>{c.querySelector('h3 i').textContent=lists[c.dataset.col].length||''});
+if(!segSet||same==='chip'){segSet=true;showCol(lists.live.length?'live':lists.res.length?'res':'next')}
+cols.classList.toggle('quiet',!lists.live.length);{const q=$('#quiet');q.classList.toggle('show',!lists.live.length);q.textContent=lists.live.length?'':none[0]+` A ${unit} moves to the top of this desk the moment it starts.`}
+drawTick();
 }
 /* on a phone the three lists share one place, and a switch picks which one shows */
 const seg=$('#seg'),cols=$('#cols');let segSet=false;
 function showCol(k){cols.dataset.show=k;seg.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.col===k)))}
 seg.addEventListener('click',e=>{const b=e.target.closest('button');if(b)showCol(b.dataset.col)});
-drawDesk(S);
-/* A page that stays open re-reads data/scores.js every 3 minutes. Where the site build switched live
-   scores on (window.TSB_LIVE, not in the preview copy), live.js also asks ESPN once a minute. */
-let stampAt=S.updated,live=null;
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sportSel=b.dataset.sport;drawDesk(deskNow,'chip');const n=chips.querySelector('[aria-pressed=true]');if(n)n.focus({preventScroll:true})});
+drawWire();drawDesk(S);
 setInterval(()=>{if(document.hidden)return;
- fetch('data/scores.js',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const i=t.indexOf('window.TSB.scores=');if(i<0)return;
-  const s=JSON.parse(t.slice(i+18).trim().replace(/;$/,''));if(s.updated&&s.updated!==stampAt){stampAt=s.updated;live?live.adopt(s):drawDesk(s)}}).catch(()=>{})},180000);
-if(window.TSB_LIVE&&S.pool)import('./live.js').then(m=>{live=m.start(S,drawDesk)}).catch(()=>{});
+ document.querySelectorAll('[data-at]').forEach(e=>{const t=soon(e.dataset.at);if(e.textContent!==t)e.textContent=t;e.classList.toggle('soon',/^Start/.test(t))});
+ document.querySelectorAll('#nw time').forEach(e=>{const t=ago(e.dateTime);if(e.textContent!==t)e.textContent=t})},30000);
+/* A page that stays open re-reads data/scores.js and data/wire.js every 3 minutes. Where the site build switched
+   the live layer on (window.TSB_LIVE, not in the preview copy), live.js also asks ESPN itself: every 20 seconds
+   while a match is on, and for the wire every 3 minutes. */
+const reread=(file,name,then)=>fetch('data/'+file,{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const k='window.TSB.'+name+'=',i=t.indexOf(k);if(i>=0)then(JSON.parse(t.slice(i+k.length).trim().replace(/;$/,'')))}).catch(()=>{});
+let stampAt=S.updated,wireAt=W.updated;
+setInterval(()=>{if(document.hidden)return;
+ reread('scores.js','scores',s=>{if(s.updated&&s.updated!==stampAt){stampAt=s.updated;live?live.adopt(s):drawDesk(s)}});
+ if(!live)reread('wire.js','wire',w=>{if(w.updated&&w.updated!==wireAt){wireAt=w.updated;drawWire(w)}})},180000);
+if(window.TSB_LIVE&&S.pool)import('./live.js').then(m=>{live=m.start(S,{desk:drawDesk,wire:drawWire,have:W});drawDesk(deskNow,true)}).catch(()=>{});
+
+/* player ratings: a card for each key game, and every mark of a game in a pop-up */
+const HOW={Football:'How we mark: every player starts on 6. Goals, assists, shots on target, saves and clean sheets add to it; cards, own goals, goals conceded and a defeat take away. A substitute who played under ten minutes is not marked. The formula reads ESPN’s match figures, so it cannot see passing, tackling or work off the ball.',
+ Cricket:'How we mark: every player starts on 6. Runs count for more when they came quickly, wickets for more when they came cheaply, and catches and stumpings add a little; a win adds, a defeat takes away. The scale changes with the length of the match. The formula reads ESPN’s scorecard, so it cannot see the pitch, the pressure or a dropped catch.'};
+const gTitle=g=>`${g.a.n} ${split(g.a.s)[0]}, ${g.b.n} ${split(g.b.s)[0]}`;
+const gRes=g=>(g.st==='FT'?'Full time':g.st)+(g.state==='post'?', '+dayLow(g.at):'');
+const gRow=x=>{const v=split(x.s);return `<span${x.w?' class="w"':''}>${esc(x.n)}${v[1]?`<small>${esc(v[1])}</small>`:''}</span><b${x.w?' class="w"':''}>${esc(v[0])}</b>`};
+function gameCard(g){
+ const s=g.star;if(!s)return '';
+ const rest=g.a.pl.map(p=>[p,g.a]).concat(g.b.pl.map(p=>[p,g.b])).filter(x=>x[0].r!=null&&x[0].n!==s.n).sort((x,y)=>y[0].r-x[0].r).slice(0,3);
+ return `<article class="game"><p class="lg">${esc(g.comp)}${g.note?', '+esc(g.note):''}</p><div class="score">${gRow(g.a)}${gRow(g.b)}</div><p class="res">${esc(gRes(g))}</p>
+<div class="star">${mk(s.r,0)}<div><strong>${esc(s.n)}</strong><span>${esc([s.team,s.l].filter(Boolean).join(', '))}</span></div></div>
+<ol class="top4">${rest.map((x,j)=>`<li><div>${esc(x[0].n)} <span>${esc(x[0].l||x[1].n)}</span></div>${mk(x[0].r,j+1)}</li>`).join('')}</ol>
+<button type="button" class="go" data-game="${esc(g.id)}">All the marks</button></article>`}
+$('#ratings').hidden=!RT.games.length;
+$('#games').innerHTML=RT.games.map(gameCard).join('');
+const mdl=$('#match'),mIn=$('#match-in');
+function showGame(g){
+ const sideH=x=>`<div class="side"><h4>${esc(x.n)}</h4><ol>${x.pl.map(p=>`<li><div><b>${esc(p.n)}${p.g?`<i>${esc(p.g)}</i>`:''}${p.sub?'<i>SUB</i>':''}</b>${p.l?`<span>${esc(p.l)}</span>`:''}</div>${mk(p.r)}</li>`).join('')}</ol></div>`;
+ mIn.innerHTML=`<p class="lg">${esc(g.comp)}${g.note?', '+esc(g.note):''}</p><h3>${esc(gTitle(g))}</h3><p class="res">${g.state==='post'?esc(gRes(g)):'Still being played. These are the marks so far.'}</p><div class="sides">${sideH(g.a)}${sideH(g.b)}</div><p class="how">${HOW[g.sport]||''}</p>`;
+ if(!mdl.open&&mdl.showModal)mdl.showModal();mdl.scrollTop=0}
+const wait=t=>{mIn.innerHTML=`<p class="wait">${t}</p>`;if(!mdl.open&&mdl.showModal)mdl.showModal()};
+function openMarks(id){
+ if(!mdl.showModal)return;
+ if(gameOf[id])return showGame(gameOf[id]);
+ const m=(deskNow.live||[]).concat(deskNow.results||[],deskNow.pool||[]).find(x=>x.id===id);
+ if(!m||!live||!live.rate)return;
+ wait('Working out the marks…');
+ live.rate(m).then(g=>{if(!mdl.open)return;if(!g)return wait('ESPN has not published the figures for this match yet. Try again in a few minutes.');if(g.state==='post')gameOf[id]=g;showGame(g)},()=>{if(mdl.open)wait('The marks could not be worked out just now. Try again in a minute.')})}
+addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-rate],[data-game]');if(b)openMarks(b.dataset.rate||b.dataset.game)});
+const shutM=()=>{if(mdl.open)mdl.close()};
+mdl.addEventListener('click',e=>{if(e.target===mdl||e.target.closest('.x'))shutM()});
+
+/* team of the week (football, on a pitch) and team of the series (cricket, on a team sheet): picked from the marks by tools/update-extras.mjs */
+{let n=0;
+ const pitch=x=>`<div><h3 class="xi-h">${esc(x.title)}</h3><p class="xi-s">${esc(x.sub)} Each player’s best match of the week counts, in a <span class="nb">${esc(x.shape)}</span>.</p>
+<div class="pitch"><i class="pbox t"></i><i class="pbox b"></i>${x.rows.map(r=>`<div class="prow">${r.map(p=>`<div class="pl" style="--i:${n++}">${mk(p.r)}<b>${esc(p.n)}</b><span>${esc(p.ab||p.club)}</span></div>`).join('')}</div>`).join('')}</div>
+<ol class="why">${[].concat(...x.rows).map(p=>`<li><div>${esc(p.n)} <span>${esc(p.club)}, ${esc(p.l)}</span></div><em>${Number(p.r).toFixed(1)}</em></li>`).join('')}</ol></div>`;
+ const sheet=x=>`<div><h3 class="xi-h">${esc(x.title)}</h3><p class="xi-s">${esc(x.sub)} The mark is each player’s average over the series.</p>
+<ol class="card11">${x.list.map((p,i)=>`<li><i>${i+1}</i><div><b>${esc(p.n)}<small>${esc(p.ab||p.team)}</small></b><span>${esc(p.role)}, ${esc(p.l)}</span></div>${mk(p.r,i)}</li>`).join('')}</ol></div>`;
+ $('#team').hidden=!xiF&&!xiC;$('#team-h').textContent=teamName;
+ $('#xi').className='xi-grid'+(xiF&&xiC?'':' one');
+ $('#xi').innerHTML=(xiF?pitch(xiF):'')+(xiC?sheet(xiC):'')}
 
 /* reels: the rail plays a reel in place; a highlight opens its reel in the player */
 const mmss=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
@@ -135,28 +251,34 @@ player.addEventListener('close',()=>{pv.pause();pv.removeAttribute('src');pv.loa
  $('#sports').innerHTML=full.map(k=>`<section class="blk" id="${k}"><div class="wrap"><h2 class="hd"><span>${esc(secName(k))}</span></h2><div class="sec">${lead(bySec[k][0])}<div><div class="rows">${bySec[k].slice(1,6).map(row).join('')}</div>${more(k,6)}</div></div></div></section>`).join('')
   +(mini.length?`<div class="blk"><div class="wrap minis" style="--n:${Math.min(mini.length,4)}">${mini.map(k=>`<section class="mini" id="${k}"><h2 class="hd"><span>${esc(secName(k))}</span></h2>${lead(bySec[k][0])}${bySec[k].length>1?`<div class="rows">${bySec[k].slice(1,4).map(row).join('')}</div>`:''}</section>`).join('')}</div></div>`:'')}
 
-/* unseen india */
+/* unseen india: saffron, white and green bands, as on the series' covers */
 const facts=u=>u.facts?`<div class="facts">${u.facts.map(f=>`<div><b>${esc(f[0])}</b><span>${esc(f[1])}</span></div>`).join('')}</div>`:'';
 const u0=I.unseen[0];
-$('#ui').innerHTML=`<h2 class="hd"><span>Unseen India</span></h2><p class="hd-sub">The Indian athletes you should already know. A new one every day, presented by Aditya Soni.</p>
-<div class="ui-top"><div class="ui-lead"><h3>${esc(u0.hl)}</h3>${meta('No. '+u0.n,u0.name+'. '+u0.tag)}<p class="sf">${esc(u0.sf)}</p>${facts(u0)}<a class="go" href="#${u0.id}">Read No. ${u0.n}</a></div>
-<div class="flag" aria-hidden="true"><div class="s"><p class="no">No. ${u0.n}</p></div><div class="w"><div><p class="nm">${esc(u0.name)}</p><p class="tg">${esc(u0.tag)}</p></div></div><div class="g"><p>${u0.facts?esc(u0.facts[0][0]+' '+u0.facts[0][1]):''}</p></div></div></div>
+$('#ui').innerHTML=`<div class="band s"><div class="wrap"><span class="ui-kick">Presented by Aditya Soni</span>
+<div class="ui-head"><h2 class="ui-title">Unseen<br>India</h2><p class="ui-no" aria-hidden="true"><small>NO.</small><b>${u0.n}</b></p></div>
+<p class="ui-sub">The Indian athletes you should already know. A new one every day.</p></div></div>
+<div class="band w"><div class="wrap ui-top"><div class="ui-lead"><p class="ui-name">${esc(u0.name)}</p><span class="ui-tag">No. ${u0.n}, ${esc(u0.tag)}</span><h3>${esc(u0.hl)}</h3><p class="sf">${esc(u0.sf)}</p>${facts(u0)}<a class="btn" href="#${u0.id}">Read No. ${u0.n}</a></div>
+<div class="flag" aria-hidden="true"><div class="s"><p class="no">No. ${u0.n}</p></div><div class="w"><div><p class="nm">${esc(u0.name)}</p><p class="tg">${esc(u0.tag)}</p></div></div><div class="g"><p>${u0.facts?esc(u0.facts[0][0]+' '+u0.facts[0][1]):''}</p></div></div></div></div>
+<div class="band g"><div class="wrap"><p class="ui-more">Earlier in the series</p>
 <div class="ui-list">${I.unseen.slice(1).map(u=>`<a href="#${u.id}"><span class="k">${u.n}</span><strong>${esc(u.hl)}</strong><span>${esc(u.name)}. ${esc(u.tag)}</span></a>`).join('')}</div>
-<details class="arch"><summary>Every earlier athlete, No. ${I.archive[0][0]} to No. ${I.archive[I.archive.length-1][0]}</summary><ol>${I.archive.map(a=>`<li><b>${a[0]}</b><div>${esc(a[1])} <span>${esc(a[2])}</span></div></li>`).join('')}</ol></details>`;
+<details class="arch"><summary>Every earlier athlete, No. ${I.archive[0][0]} to No. ${I.archive[I.archive.length-1][0]}</summary><ol>${I.archive.map(a=>`<li><b>${a[0]}</b><div>${esc(a[1])} <span>${esc(a[2])}</span></div></li>`).join('')}</ol></details></div></div>`;
 
-/* over and out */
+/* over and out: night sky, the red ball, yellow for the ball in play */
 const O=I.oao,cur=O.tracker.find(o=>o.now)||O.tracker[0],ov=cur.b.split('.')[0],b0=O.balls[0];
 const tcls=o=>o.now?'now':o.t==='next'?'next':o.t==='open'?'open':'done';
-$('#oao').innerHTML=`<h2 class="hd"><span>Over and Out</span></h2><p class="hd-sub">Vinol’s cricket series, one ball at a time: a vote on India’s World Cup XI, a googly, then a true story told over two balls.</p>
-<ol class="trk" aria-label="Over ${ov}">${O.tracker.filter(o=>o.b.split('.')[0]===ov).map(o=>`<li class="${tcls(o)}"><span class="ball">${esc(o.b)}</span><b>${esc(o.now?'This ball: '+o.ty:o.ty)}</b><span>${esc(o.tp)}</span></li>`).join('')}</ol>
-<div class="oao-grid"><div><h3 class="q">${esc(b0.hl)}</h3>${meta(b0.chip,b0.when)}${b0.clues?`<ol class="clues">${b0.clues.map(c=>`<li><span>${esc(c)}</span></li>`).join('')}</ol>`:''}<p class="after">${b0.body.map(esc).join(' ')}</p><a class="go" href="#${ballId(b0.b)}">Open ball ${esc(b0.b)}</a></div>
-<aside class="sheet"><h3>Janta Ki XI: India’s 2027 World Cup team, as voted</h3><ol>${O.xi.map(r=>`<li class="${esc(r[4])}"><b>${esc(r[0])}</b><strong>${esc(r[2])}</strong><em>${esc(r[1])}${r[3]?'. '+esc(r[3]):''}</em></li>`).join('')}</ol></aside></div>
+const kinds=O.tracker.map(o=>String(o.ty||'').replace(/,?\s*part\s*\d+$/i,'')).filter((t,i,a)=>t&&a.indexOf(t)===i).slice(0,3);
+$('#oao').innerHTML=`<div class="oao-head"><span class="cball" aria-hidden="true"></span><div><h2 class="oao-title">Over and Out</h2><p class="oao-with">Vinol’s cricket series, one ball at a time</p>
+<div class="oao-tags">${kinds.map(k=>`<span>${esc(k)}</span>`).join('')}</div></div></div>
+<p class="oao-line">Over ${esc(ov)}, <b>ball ${esc(cur.b.split('.')[1]||cur.b)}</b></p>
+<ol class="trk" aria-label="Over ${esc(ov)}">${O.tracker.filter(o=>o.b.split('.')[0]===ov).map(o=>`<li class="${tcls(o)}"><span class="ball">${esc(o.b)}</span><b>${esc(o.now?'This ball: '+o.ty:o.ty)}</b><span>${esc(o.tp)}</span></li>`).join('')}</ol>
+<div class="oao-grid"><div><h3 class="q">${esc(b0.hl)}</h3>${meta(b0.chip,b0.when)}${b0.clues?`<ol class="clues">${b0.clues.map(c=>`<li><span>${esc(c)}</span></li>`).join('')}</ol>`:''}<p class="after">${b0.body.map(esc).join(' ')}</p><a class="btn" href="#${ballId(b0.b)}">Open ball ${esc(b0.b)}</a></div>
+<aside class="sheet"><h3><b>Janta Ki XI</b><small>India’s 2027 World Cup team, as voted</small></h3><ol>${O.xi.map(r=>`<li class="${esc(r[4])}"><b>${esc(r[0])}</b><strong>${esc(r[2])}</strong><em>${esc(r[1])}${r[3]?'. '+esc(r[3]):''}</em></li>`).join('')}</ol></aside></div>
 <div class="balls">${O.balls.slice(1).map(b=>`<a href="#${ballId(b.b)}"><span class="k">${esc(b.b)}</span><strong>${esc(b.hl)}</strong><span>${esc([b.chip,b.when.replace(/^Ball [\d.]+,?\s*/,'')].filter(Boolean).join('. '))}</span></a>`).join('')}</div>`;
 
 /* story pages, and the page that lists every story of one sport */
 const SND=`<button type="button" class="snd" aria-pressed="true" aria-label="Page-turn sound" title="Sound is on"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.6h2.8L10 4v12l-4.2-3.6H3z"/><path class="w" d="M12.8 7.3c.9.7 1.4 1.6 1.4 2.7s-.5 2-1.4 2.7M15 5.1c1.5 1.3 2.3 2.9 2.3 4.9s-.8 3.6-2.3 4.9"/><path class="x" d="m13.2 7.6 4.8 4.8m0-4.8-4.8 4.8"/></svg></button>`;
 const mag=$('#mag'),art=$('#art');
-const mark=`<a href="#top" aria-label="Back to the front page"><img class="d-only" src="img/wordmark.png" alt="The Sports Binge" width="544" height="363"><img class="n-only" src="img/wordmark-night.png" alt="The Sports Binge" width="544" height="363"></a>`;
+const mark=`<a href="#top" aria-label="Back to the front page"><img src="img/wordmark.png" alt="The Sports Binge" width="544" height="363"></a>`;
 const srcline=s=>`<p class="srcline">${s.status?`<b>${esc(s.status)}.</b> `:''}Sources: ${esc(s.src)}</p>`;
 /* a story's extras: an over ball by ball, and a box of figures. They sit on the story ("extra"), or on the cover block for the cover story */
 const extra=id=>st[id].extra||(id===C.story?C:null)||{};
@@ -190,7 +312,7 @@ let prevH=hashNow(),leftH='',leftY=0;
 function route(){
  const h=hashNow();
  if(isArt(h)){if(!mag.hidden){leftY=scrollY;leftH=prevH}
-  stopAll();shut();mag.hidden=true;art.hidden=false;art.innerHTML=page(h);paintSnd();jump(0);root.classList.add('opened');prevH=h;return}
+  stopAll();shut();shutM();mag.hidden=true;art.hidden=false;art.innerHTML=page(h);paintSnd();jump(0);root.classList.add('opened');prevH=h;return}
  const was=mag.hidden;art.hidden=true;mag.hidden=false;
  if(was){const t=h&&h!==leftH&&document.getElementById(h);
   if(t)t.scrollIntoView({behavior:'instant'});else jump(h===leftH?leftY:0)}
@@ -255,5 +377,9 @@ if('IntersectionObserver' in window){
   if(on===a.hasAttribute('aria-current'))return;
   if(on){a.setAttribute('aria-current','true');tabsS.scrollTo({left:a.offsetLeft-tabsS.offsetLeft-(tabsS.clientWidth-a.offsetWidth)/2,behavior:calm.matches?'auto':'smooth'})}else a.removeAttribute('aria-current')})};
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)setTab(where.get(e.target))}),{rootMargin:'-40% 0px -59% 0px'});
- where.forEach((id,el)=>io.observe(el))}
+ where.forEach((id,el)=>io.observe(el));
+ /* the marks and the players of a block arrive as it scrolls into view */
+ const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');so.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px'});
+ document.querySelectorAll('.see').forEach(el=>so.observe(el))}
+else document.querySelectorAll('.see').forEach(el=>el.classList.add('seen'));
 })();

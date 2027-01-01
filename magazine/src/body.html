@@ -1,13 +1,13 @@
 </style>
 </head>
 <body>
-<div class="splash" id="splash" aria-hidden="true"><i></i><div><img class="d-only" src="img/wordmark.png" alt="" width="544" height="363"><img class="n-only" src="img/wordmark-night.png" alt="" width="544" height="363"><p id="splash-d"></p></div></div>
+<div class="splash" id="splash" aria-hidden="true"><i></i><div><img src="img/wordmark.png" alt="" width="544" height="363"><p id="splash-d"></p></div></div>
 <script>document.documentElement.classList.add('hold');window.TSB_T0=performance.now();setTimeout(function(){document.documentElement.classList.remove('hold')},4000)</script>
 
 <main id="mag">
 <header class="mast" id="top"><div class="wrap mast-in">
  <p class="issue" id="issue"></p>
- <a class="logo" href="#top"><img class="d-only" src="img/wordmark.png" alt="The Sports Binge, online magazine" width="544" height="363"><img class="n-only" src="img/wordmark-night.png" alt="The Sports Binge, online magazine" width="544" height="363"></a>
+ <a class="logo" href="#top"><img src="img/wordmark.png" alt="The Sports Binge, online magazine" width="544" height="363"></a>
  <a class="fol" href="https://www.instagram.com/thesportsbinge/" rel="noopener">Follow<span> on Instagram</span></a>
 </div></header>
 
@@ -17,8 +17,10 @@
  <button type="button" class="snd" aria-pressed="true" aria-label="Page-turn sound" title="Sound is on"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.6h2.8L10 4v12l-4.2-3.6H3z"/><path class="w" d="M12.8 7.3c.9.7 1.4 1.6 1.4 2.7s-.5 2-1.4 2.7M15 5.1c1.5 1.3 2.3 2.9 2.3 4.9s-.8 3.6-2.3 4.9"/><path class="x" d="m13.2 7.6 4.8 4.8m0-4.8-4.8 4.8"/></svg></button>
 </div></nav>
 
-<section class="tick" aria-label="Latest scores"><div class="wrap tick-in">
- <span class="lab">Stop press</span><ul id="tick"></ul><a class="all" href="#live">All scores</a>
+<section class="tick" id="ticker" aria-label="Latest scores and headlines"><div class="wrap tick-in">
+ <span class="lab" id="tick-lab"><i class="dot"></i><span>Latest</span></span>
+ <div class="tick-run"><ul id="tick"></ul></div>
+ <button type="button" class="tick-pause" id="tick-pause" aria-pressed="false" aria-label="Pause the ticker"><svg class="stop-i" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg><svg class="go-i" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 0l10 6-10 6z"/></svg></button>
 </div></section>
 
 <section class="blk" id="top-news"><div class="wrap">
@@ -26,21 +28,42 @@
  <div class="tn" id="tn"></div>
 </div></section>
 
-<section class="blk hl" id="highlights"><div class="wrap">
- <h2 class="hd"><span>Highlights of the day</span></h2>
- <p class="hd-sub">The big moments, newest first. Where we made a reel, tap it to watch.</p>
- <ol class="hl-list" id="wire"></ol>
-</div></section>
-
 <section class="desk" id="live"><div class="wrap">
  <h2 class="hd"><span>Live scores</span></h2>
  <p class="stamp" id="stamp"></p>
+ <div class="chips" id="chips" role="group" aria-label="Which sport to show"></div>
  <div class="seg" id="seg" role="group" aria-label="Which scores to show"><button type="button" data-col="live" aria-pressed="true">On now<i></i></button><button type="button" data-col="res" aria-pressed="false">Results<i></i></button><button type="button" data-col="next" aria-pressed="false">Coming up<i></i></button></div>
+ <p class="quiet-note" id="quiet"></p>
  <div class="cols" id="cols" data-show="live">
-  <div class="col" data-col="live"><h3>On now</h3><ul id="c-live"></ul></div>
-  <div class="col" data-col="res"><h3>Results</h3><ul id="c-res"></ul></div>
-  <div class="col" data-col="next"><h3>Coming up</h3><ul id="c-next"></ul></div>
+  <div class="col" data-col="live"><h3>On now<i></i></h3><ul id="c-live"></ul></div>
+  <div class="col" data-col="res"><h3>Results<i></i></h3><ul id="c-res"></ul></div>
+  <div class="col" data-col="next"><h3>Coming up<i></i></h3><ul id="c-next"></ul></div>
  </div>
+</div></section>
+
+<section class="blk" id="highlights"><div class="wrap two" id="two">
+ <div id="hl-box">
+  <h2 class="hd"><span>Highlights of the day</span></h2>
+  <p class="hd-sub">The big moments, newest first. Where we made a reel, tap it to watch.</p>
+  <ol class="hl-list" id="wire"></ol>
+ </div>
+ <div id="nw-box">
+  <h2 class="hd"><span>The wire</span></h2>
+  <p class="hd-sub">Headlines as they land, from ESPN and ESPNcricinfo. Each one opens on their site.</p>
+  <ol class="nw" id="nw"></ol>
+ </div>
+</div></section>
+
+<section class="blk see" id="ratings"><div class="wrap">
+ <h2 class="hd"><span>Player ratings</span></h2>
+ <p class="hd-sub">Marks out of ten for the key games. They are our own marks, worked out by one formula from the match figures ESPN publishes, not an official rating.</p>
+ <div class="games" id="games"></div>
+</div></section>
+
+<section class="blk see" id="team"><div class="wrap">
+ <h2 class="hd"><span id="team-h">Team of the week</span></h2>
+ <p class="hd-sub">Picked by the numbers: the highest marks in each position from our player ratings. It is the formula’s pick, not a vote.</p>
+ <div class="xi-grid" id="xi"></div>
 </div></section>
 
 <section class="reels" id="watch"><div class="wrap">
@@ -53,15 +76,15 @@
 
 <div id="sports"></div>
 
-<section class="ui" id="unseen-india"><div class="wrap" id="ui"></div></section>
+<section class="ui" id="unseen-india"><div id="ui"></div></section>
 <section class="oao" id="over-and-out"><div class="wrap" id="oao"></div></section>
 
 <footer class="back" id="back"><div class="wrap back-in">
- <a href="#top"><img class="d-only" src="img/wordmark.png" alt="The Sports Binge" width="544" height="363"><img class="n-only" src="img/wordmark-night.png" alt="The Sports Binge" width="544" height="363"></a>
+ <a href="#top"><img src="img/wordmark.png" alt="The Sports Binge" width="544" height="363"></a>
  <div>
   <p>The Sports Binge is an online sports magazine. Sports beyond the game.</p>
   <p>Every story here comes from a post we checked against its sources, and the sources are listed on the story. Follow us on Instagram at <a href="https://www.instagram.com/thesportsbinge/" rel="noopener">@thesportsbinge</a>.</p>
-  <p class="small">Scores come from ESPN and are shown in Indian time. Photographs and video belong to the owners credited beside them.</p>
+  <p class="small">Scores come from ESPN and are shown in Indian time. The wire lists ESPN’s and ESPNcricinfo’s own headlines, which open on their sites. Player ratings, the team of the week and the team of the series are our own marks, worked out from ESPN’s match figures by one fixed formula for each sport; they cannot see what the figures leave out. Photographs and video belong to the owners credited beside them.</p>
  </div>
 </div></footer>
 </main>
@@ -74,8 +97,15 @@
  <p id="player-t"></p>
 </dialog>
 
+<dialog class="match" id="match" aria-label="Player ratings for one game">
+ <button type="button" class="x" aria-label="Close the ratings"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="m4 4 10 10M14 4 4 14"/></svg></button>
+ <div class="match-in" id="match-in"></div>
+</dialog>
+
 <script src="data/issue.js"></script>
 <script src="data/scores.js"></script>
 <script src="data/desk.js"></script>
 <script src="data/reels.js"></script>
+<script src="data/wire.js"></script>
+<script src="data/ratings.js"></script>
 <script>
