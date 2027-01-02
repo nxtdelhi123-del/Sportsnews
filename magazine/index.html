@@ -841,14 +841,17 @@ if(at)$('#stamp').textContent=`${S.checked?'Straight from ESPN, last checked at'
 {const t=tabsS.querySelector('[data-tab=live]');if(t)t.classList.toggle('on',liveL.length>0)}
 seg.querySelectorAll('button').forEach(b=>{b.querySelector('i').textContent=lists[b.dataset.col].length||''});
 cols.querySelectorAll('.col').forEach(c=>{c.querySelector('h3 i').textContent=lists[c.dataset.col].length||''});
-if(!segSet||same==='chip'){segSet=true;showCol(lists.live.length?'live':lists.res.length?'res':'next')}
+if(!segSet||same==='chip'){segSet=true;segMine=false;showCol(lists.live.length?'live':lists.res.length?'res':'next')}
+else if(lists.live.length&&!hadLive&&!segMine)showCol('live');
+hadLive=lists.live.length>0;
 cols.classList.toggle('quiet',!lists.live.length);{const q=$('#quiet');q.classList.toggle('show',!lists.live.length);q.textContent=lists.live.length?'':none[0]+` A ${unit} moves to the top of this desk the moment it starts.`}
 drawTick();
 }
-/* on a phone the three lists share one place, and a switch picks which one shows */
-const seg=$('#seg'),cols=$('#cols');let segSet=false;
+/* on a phone the three lists share one place, and a switch picks which one shows. A match that starts while the
+   page is open brings up On now, unless the reader has picked a list themselves (segMine) */
+const seg=$('#seg'),cols=$('#cols');let segSet=false,segMine=false,hadLive=false;
 function showCol(k){cols.dataset.show=k;seg.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.col===k)))}
-seg.addEventListener('click',e=>{const b=e.target.closest('button');if(b)showCol(b.dataset.col)});
+seg.addEventListener('click',e=>{const b=e.target.closest('button');if(b){segMine=true;showCol(b.dataset.col)}});
 chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sportSel=b.dataset.sport;drawDesk(deskNow,'chip');const n=chips.querySelector('[aria-pressed=true]');if(n)n.focus({preventScroll:true})});
 drawWire();drawDesk(S);
 setInterval(()=>{if(document.hidden)return;
