@@ -1,6 +1,7 @@
 // The reels rail. Newest first. Add a reel: put <id>.mp4 and <id>.jpg (540x960) in reels/, then add a line here.
 window.TSB=window.TSB||{};
 window.TSB.reels=[
+ {"id":"2027-01-02-jaiswal-fifth-hundred","date":"2027-01-02","title":"Five hundreds. Still no ODI place.","secs":12,"credit":"Photos: K. Murali Kumar / Sportstar (file)"},
  {"id":"2027-01-01-draymond-traded","date":"2027-01-01","title":"Traded away. Minutes later: 23 to be retired.","secs":12,"to":"draymond-traded","credit":"Photos: AP, Getty Images"},
  {"id":"2027-01-01-jj-gabriel-real-madrid","date":"2027-01-01","title":"He is 16. Real Madrid just signed him.","secs":12,"to":"jj-gabriel-real-madrid","credit":"Photos: Getty Images"},
  {"id":"2027-01-01-unseen-india-33-chinmay-sutar","date":"2027-01-01","title":"Unseen India No. 33: Chinmay Sutar.","secs":55,"to":"unseen-india-33","credit":"Presented by Aditya Soni. Video: BCCI. Photos: PTI, Star Sports, Wisden"},
