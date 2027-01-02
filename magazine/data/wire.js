@@ -1,0 +1,16 @@
+// Written by tools/update-extras.mjs. Do not edit by hand: run the script again.
+window.TSB=window.TSB||{};
+window.TSB.wire={"updated":"2027-01-01T17:48:13.271Z","items":[
+{"id":"50936181","t":"Premier League striker goes AWOL, manager: 'I haven't seen him'","at":"2027-01-01T17:30:14Z","u":"https://www.espn.com/soccer/story/_/id/50936181/hull-city-robinio-vaz-sergej-jakirovic","s":"Football","by":"ESPN"},
+{"id":"50028196","t":"NBA buzz: Latest on trades, news, roster moves and intel for the 2026-27 season","at":"2027-01-01T16:41:58Z","u":"https://www.espn.com/nba/story/_/id/50028196/2026-27-nba-buzz-latest-live-updates-news-intel-trades-deals","s":"Basketball","by":"ESPN"},
+{"id":"50938585","t":"Kanitkar has 'total faith' in Iyer's ability against the short ball","at":"2027-01-01T16:33:03Z","u":"https://www.espn.com/cricket/story/_/id/50938585/ind-vs-zim-hrishikesh-kanitkar-backs-shreyas-iyer-ability-short-ball","s":"Cricket","by":"ESPNcricinfo"},
+{"id":"50920566","t":"Seven big questions that will shape the NBA season in 2027","at":"2027-01-01T16:32:24Z","u":"https://www.espn.com/nba/story/_/id/50920566/questions-wemby-flagg-76ers-celtics","s":"Basketball","by":"ESPN"},
+{"id":"50938573","t":"Atkinson ready to shoulder load as England approach series summit","at":"2027-01-01T16:30:04Z","u":"https://www.espn.com/cricket/story/_/id/50938573/gus-atkinson-shoulder-load-england-approach-series-summit","s":"Cricket","by":"ESPNcricinfo"},
+{"id":"50938339","t":"South Africa aiming to peak at right time again in Test summer finale","at":"2027-01-01T15:32:23Z","u":"https://www.espn.com/cricket/story/_/id/50938339/south-africa-aiming-peak-right-test-summer-finale","s":"Cricket","by":"ESPNcricinfo"},
+{"id":"50938329","t":"Pathirana named in Sri Lanka's T20I squad for the first time since February 2026","at":"2027-01-01T15:29:51Z","u":"https://www.espn.com/cricket/story/_/id/50938329/matheesha-pathirana-pavan-rathnayake-led-sri-lanka-t20i-squad-new-zealand-tour","s":"Cricket","by":"ESPNcricinfo"},
+{"id":"50937879","t":"Ayub registers highest Pakistan List A score with 264*","at":"2027-01-01T14:04:53Z","u":"https://www.espn.com/cricket/story/_/id/50937879/saim-ayub-equals-rohit-sharma-registers-highest-pakistan-list-score-264","s":"Cricket","by":"ESPNcricinfo"},
+{"id":"50937581","t":"Wesley Fofana apology 'important,' Chelsea exit ruled out - Xabi Alonso","at":"2027-01-01T13:00:57Z","u":"https://www.espn.com/soccer/story/_/id/50937581/wesley-fofana-xabi-alonso-chelsea-apology","s":"Football","by":"ESPN"},
+{"id":"50937570","t":"Ashley de Silva steps down as SLC CEO after 14 years","at":"2027-01-01T12:37:16Z","u":"https://www.espn.com/cricket/story/_/id/50937570/ashley-de-silva-steps-slc-ceo-14-years","s":"Cricket","by":"ESPNcricinfo"},
+{"id":"50929132","t":"Man United 'don't deserve' lowly league position - Brighton boss","at":"2027-01-01T11:24:52Z","u":"https://www.espn.com/soccer/story/_/id/50929132/hurzeler-man-united-brighton","s":"Football","by":"ESPN"},
+{"id":"50750936","t":"Early 2027 FIFA Puskás, Marta award contenders? Jude Bellingham, Kylian Mbappé, Lily Yohannes","at":"2027-01-01T08:39:00Z","u":"https://www.espn.com/soccer/story/_/id/50750936/fifa-puskas-marta-award-goal-season-contenders-2027","s":"Football","by":"ESPN"}
+]};

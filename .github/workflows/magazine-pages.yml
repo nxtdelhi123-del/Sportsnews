@@ -3,7 +3,8 @@
 # result. Nothing is committed back to the repo, so this job never sets off a Vercel build.
 # The schedule asks for every 10 minutes, but GitHub starts scheduled runs when it has room: on this
 # repo that has meant every few hours. That is fine, because the page itself asks ESPN for live
-# scores once a minute (magazine/live.js); this job only keeps the list of matches current.
+# scores (every 20 seconds while a match is on) and for the wire's headlines (magazine/live.js); this
+# job keeps the list of matches, the player ratings and the teams picked from them current.
 # To run it now: Actions > Magazine > Run workflow.
 # One-time setup: Settings > Pages > Build and deployment > Source: "GitHub Actions".
 name: Magazine
@@ -54,6 +55,12 @@ jobs:
       # If every feed is down this step fails and the site keeps its last good scores.
       - name: Refresh the live scores
         run: node magazine/tools/update-live.mjs
+      # The wire's headlines, the player ratings, the team of the week and the team of the series.
+      # It reads the scores file written just above. If ESPN does not answer, the step is marked
+      # failed but the site still goes out, with the copies of those two files kept in the repo.
+      - name: Refresh the wire and the player ratings
+        continue-on-error: true
+        run: node magazine/tools/update-extras.mjs
       # The page, its data and media, plus the parsers live.js needs for in-browser live scores.
       - name: Put the site together
         env:

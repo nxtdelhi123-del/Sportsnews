@@ -1,17 +1,19 @@
 // The reels rail. Newest first. Add a reel: put <id>.mp4 and <id>.jpg (540x960) in reels/, then add a line here.
 window.TSB=window.TSB||{};
 window.TSB.reels=[
- {"id":"2026-12-29-jaiswal-four-hundreds","date":"2026-12-29","title":"Four hundreds. No ODI place.","secs":12,"to":"jaiswal-four-hundreds","credit":"Photos: K. Murali Kumar / Sportstar (file)"},
- {"id":"2026-12-29-ronaldo-992","date":"2026-12-29","title":"8 goals from 1,000.","secs":14,"to":"ronaldo-992","credit":"Video: Globe Soccer via ESPN. Photo: Yasser Bakhsh / Getty Images"},
- {"id":"2026-12-29-india-women-one-win","date":"2026-12-29","title":"“We have 17 match-winners.”","secs":15,"to":"india-women-one-win","credit":"Video and photos: BCCI"},
- {"id":"2026-12-29-pranav-45th-seed","date":"2026-12-29","title":"45th seed. World champion.","secs":12,"to":"pranav-45th-seed","credit":"Photos: FIDE"},
- {"id":"2026-12-29-india-2026-t20i","date":"2026-12-29","title":"439 sixes. 29 wins. One year.","secs":14,"to":"india-2026-t20i","credit":"Video and photo: BCCI"},
- {"id":"2026-12-28-pranav-world-rapid-champion","date":"2026-12-28","title":"World rapid champion. 13 games, 0 defeats.","secs":12,"to":"world-rapid-final-day","credit":"Photos: FIDE (file)"},
- {"id":"2026-12-28-sooryavanshi-33","date":"2026-12-28","title":"One over. 33 runs. Aged 15.","secs":25,"to":"sooryavanshi-33","credit":"Video: BCCI"},
- {"id":"2026-12-28-rashford-756-days","date":"2026-12-28","title":"756 days. Then this.","secs":15,"to":"rashford-756-days","credit":"Video: ESPN. Photo: Jan Kruger / Getty Images"},
- {"id":"2026-12-28-world-rapid-final-day","date":"2026-12-28","title":"Two Indians on top.","secs":12,"to":"world-rapid-final-day","credit":"Photos: FIDE (file)"},
- {"id":"2026-12-27-india-sweep-sri-lanka","date":"2026-12-27","title":"India sweep Sri Lanka 3-0.","secs":12,"to":"sooryavanshi-33","credit":"Photo: Pankaj Nangia / CREIMAS for BCCI. Video: BCCI"},
- {"id":"2026-12-27-uday-saharan-18-sixes","date":"2026-12-27","title":"18 sixes. A new record.","secs":12,"to":"uday-saharan-18-sixes","credit":"Photo: Getty Images via Sportstar (file)"},
- {"id":"2026-12-27-kohli-kabini","date":"2026-12-27","title":"“Calling it fandom doesn’t make it acceptable.”","secs":12,"to":"kohli-kabini","credit":"Photo: BCCI (file)"},
- {"id":"2026-12-27-palace-arsenal","date":"2026-12-27","title":"Arsenal held at Selhurst Park.","secs":12,"to":"palace-arsenal","credit":"Photos: Getty Images via ESPN"}
+ {"id":"2027-01-01-draymond-traded","date":"2027-01-01","title":"Traded away. Minutes later: 23 to be retired.","secs":12,"to":"draymond-traded","credit":"Photos: AP, Getty Images"},
+ {"id":"2027-01-01-jj-gabriel-real-madrid","date":"2027-01-01","title":"He is 16. Real Madrid just signed him.","secs":12,"to":"jj-gabriel-real-madrid","credit":"Photos: Getty Images"},
+ {"id":"2027-01-01-unseen-india-33-chinmay-sutar","date":"2027-01-01","title":"Unseen India No. 33: Chinmay Sutar.","secs":55,"to":"unseen-india-33","credit":"Presented by Aditya Soni. Video: BCCI. Photos: PTI, Star Sports, Wisden"},
+ {"id":"2027-01-01-india-olympics-2028","date":"2027-01-01","title":"Indian cricket is going to the Olympics.","secs":12,"to":"india-la28-cricket","credit":"Photos: BCCI, AP"},
+ {"id":"2027-01-01-ten-dates-2027","date":"2027-01-01","title":"Happy New Year. Clear your calendar.","secs":15,"to":"ten-dates-2027","credit":"Photos: BCCI, IPL"},
+ {"id":"2027-01-01-india-women-lose-series","date":"2027-01-01","title":"12 wins in a row. Then India lost the series.","secs":54,"to":"india-women-one-win","credit":"Presented by Vinol. Photos: BCCI, Getty Images"},
+ {"id":"2026-12-31-arsenal-six-clear","date":"2026-12-31","title":"The goalkeeper started it. Six clear.","secs":12,"to":"city-can-cut-lead","credit":"Photos: Getty Images, Reuters"},
+ {"id":"2026-12-31-rashford-lifts-united","date":"2026-12-31","title":"Bottom at Christmas. 15th now.","secs":12,"to":"united-15th","credit":"Photos: AP, Getty Images"},
+ {"id":"2026-12-31-sooryavanshi-up-27","date":"2026-12-31","title":"He is 15. He just jumped 27 places.","secs":12,"to":"sooryavanshi-up-27","credit":"Photos: BCCI"},
+ {"id":"2026-12-31-sir-kane-williamson","date":"2026-12-31","title":"He thought it was a scam. Sir Kane.","secs":12,"to":"sir-kane-williamson","credit":"Photos: ESPNcricinfo, Getty Images (file)"},
+ {"id":"2026-12-31-abhishek-farhan-no-1","date":"2026-12-31","title":"One Indian. One Pakistani. Both No. 1.","secs":12,"to":"abhishek-farhan-no-1","credit":"Photos: BCCI, ESPNcricinfo"},
+ {"id":"2026-12-31-over-and-out-2-6","date":"2026-12-31","title":"Over and Out 2.6: 146 for 5, chasing 326.","secs":81,"to":"ball-2-6","credit":"Presented by Vinol. Photos: ICC on Twitter via India TV, Sky Sports, Sportskeeda"},
+ {"id":"2026-12-30-carlsen-10th-blitz-title","date":"2026-12-30","title":"Carlsen. 10 blitz titles.","secs":12,"to":"carlsen-10th-blitz","credit":"Photos: FIDE"},
+ {"id":"2026-12-30-bodhana-world-medal","date":"2026-12-30","title":"She is 11. A world medal.","secs":12,"to":"bodhana-blitz-silver","credit":"Photos: FIDE"},
+ {"id":"2026-12-30-pragg-beats-carlsen","date":"2026-12-30","title":"Pragg beats Carlsen. With black.","secs":12,"to":"carlsen-10th-blitz","credit":"Photos: FIDE"}
 ];
